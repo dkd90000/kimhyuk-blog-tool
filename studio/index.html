@@ -99,7 +99,7 @@ body.recording .recbtn .r{animation:pulse 1.1s infinite}
 #ink.act{pointer-events:auto;cursor:crosshair}
 #laserLayer{position:absolute;inset:0;pointer-events:none;z-index:6;display:none}
 #laserLayer.on{display:block;pointer-events:auto;cursor:none}
-.l-dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;
+.l-dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;opacity:0;
   background:radial-gradient(circle,#fff 0 20%,#ff2f2f 45%,rgba(255,47,47,0) 72%);
   box-shadow:0 0 20px 5px rgba(255,50,50,.5);will-change:transform}
 .l-trail{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(255,70,70,.35);filter:blur(2px)}
@@ -395,9 +395,14 @@ body.dragging{cursor:grabbing}
 body.dragging .pane{transition:none!important}
 
 /* 분할선 — 손가락으로 잡기 쉽게 두껍게 */
-.splitter{flex:0 0 20px;z-index:30;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.splitter .grip{width:58px;height:7px;border-radius:4px;background:#3c5a78}
-.stage.row .splitter .grip{width:7px;height:58px}
+.splitter{flex:0 0 44px;z-index:30;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#0a1119}
+.splitter::before{background:none}
+.splitter .grip{width:64px;height:10px;border-radius:5px;background:#3c5a78;position:relative;z-index:2}
+.stage.row .splitter .grip{width:10px;height:64px}
+.splitter .grip::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:100%;height:2px;border-radius:2px;background:rgba(60,90,120,.45)}
+.stage.row .splitter .grip::before{width:2px;height:100%}
+.splitter.hot .grip::before{background:rgba(47,212,184,.55)}
 .splitter.hot .grip{background:var(--accent);box-shadow:0 0 14px rgba(47,212,184,.7)}
 
 .stage{will-change:width,height}
@@ -1014,7 +1019,7 @@ var st = {
   pipPos: null,
   recording: false
 };
-var SPLIT_PX = 20;          /* 분할선 두께(px) — 손가락으로 잡기 쉽게 */
+var SPLIT_PX = 44;          /* 분할선 터치 영역(px) — 레이아웃 폭이라 버튼을 가리지 않음 */
 
 /* ══ 5. 레이아웃 ══════════════════════════════════════════════ */
 function stageAspect(){
@@ -1159,7 +1164,10 @@ function withAnim(fn){
     stage.classList.add('anim');
     fn();
     clearTimeout(animT);
-    animT = setTimeout(function(){ stage.classList.remove('anim'); }, 280);
+    animT = setTimeout(function(){
+      stage.classList.remove('anim');
+      applyLayout();          /* 전환이 끝난 뒤 실제 크기로 교안·실습을 다시 맞춘다 */
+    }, 300);
   }catch(e){ note('anim', e); fn(); }
 }
 
@@ -1562,6 +1570,7 @@ on($('#btnLaser'), 'click', function(){
   if(bp) bp.classList.toggle('on', st.pen);
   if(ink) ink.classList.toggle('act', st.pen);
   if(laserLayer) laserLayer.classList.toggle('on', st.laser);
+  if(st.laser && laserDot){ laserDot.style.opacity = '0'; }
   if(st.laser) toast('레이저 포인터 — 화면을 눌러 짚으세요');
 });
 var trail = [], laserRAF = 0;
@@ -1581,6 +1590,7 @@ function laserMove(e){
     var p = ptOf(e); if(!p) return;
     var r = laserLayer.getBoundingClientRect();
     var x = p.x - r.left, y = p.y - r.top;
+    laserDot.style.opacity = '1';
     laserDot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     trail.unshift({ x:x, y:y });
     trail.length = Math.min(trail.length, 6);
