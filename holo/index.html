@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#040a12" />
+<title>HOLO DECK · 손동작 제어 데모</title>
+<meta name="description" content="웹캠으로 손동작을 읽어 화면 패널을 직접 잡고 옮기고 확대하는 홀로그램 데모." />
+<link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+<div id="app" class="boot">
+
+  <!-- 카메라 영상 -->
+  <video id="cam" playsinline muted autoplay></video>
+  <div class="cam-tone" aria-hidden="true"></div>
+  <div class="cam-grid" aria-hidden="true"></div>
+  <div class="cam-vignette" aria-hidden="true"></div>
+  <div class="cam-sweep" aria-hidden="true"></div>
+
+  <!-- 화면 프레임 장식 -->
+  <div class="frame" aria-hidden="true">
+    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    <i class="reticle"></i>
+  </div>
+
+  <!-- 패널 무대 -->
+  <main class="stage" id="stage" aria-label="홀로그램 패널">
+
+    <section class="panel" id="panel-brief" data-z="3">
+      <div class="panel-glow" aria-hidden="true"></div>
+      <header class="p-head">
+        <span class="p-tag">상권 브리핑</span>
+        <span class="p-chip">DEMO</span>
+      </header>
+      <h2 class="p-title">문봉동 · 12.12 (토)</h2>
+      <div class="p-metric">
+        <div class="m-value" data-count="118">118</div>
+        <div class="m-unit">유동인구 지수</div>
+        <div class="m-delta up">+6.2<span>%</span></div>
+      </div>
+      <ul class="p-rows">
+        <li><span>18–20시 집중도</span><b>34.1%</b></li>
+        <li><span>외식 검색량</span><b>+11.0%</b></li>
+        <li><span>기상 요인</span><b class="warn">한파 · 저녁 둔화</b></li>
+      </ul>
+      <div class="p-foot">주간 대비 지수 · 샘플 데이터</div>
+    </section>
+
+    <section class="panel" id="panel-sales" data-z="2">
+      <div class="panel-glow" aria-hidden="true"></div>
+      <header class="p-head">
+        <span class="p-tag">매출 요약</span>
+        <span class="p-chip">DEMO</span>
+      </header>
+      <h2 class="p-title">감일점 · 오늘</h2>
+      <div class="p-metric">
+        <div class="m-value" data-count="2846000">2,846,000</div>
+        <div class="m-unit">오늘 매출 (원)</div>
+        <div class="m-delta up">+18.4<span>%</span></div>
+      </div>
+      <ul class="p-rows">
+        <li><span>객단가</span><b>41,200원</b></li>
+        <li><span>테이블 회전</span><b>2.4회</b></li>
+        <li><span>포장 비중</span><b>17%</b></li>
+      </ul>
+      <div class="p-foot">전주 동요일 대비 · 샘플 데이터</div>
+    </section>
+
+    <section class="panel" id="panel-pnl" data-z="1">
+      <div class="panel-glow" aria-hidden="true"></div>
+      <header class="p-head">
+        <span class="p-tag">손익 카드</span>
+        <span class="p-chip">DEMO</span>
+      </header>
+      <h2 class="p-title">영업이익률 12.8%</h2>
+      <div class="bars">
+        <div class="bar-row"><span>식자재</span><div class="bar"><i style="--w:68%"></i></div><b>34.2%</b></div>
+        <div class="bar-row"><span>인건비</span><div class="bar"><i style="--w:43%"></i></div><b>21.5%</b></div>
+        <div class="bar-row"><span>임차·기타</span><div class="bar"><i style="--w:24%"></i></div><b>12.0%</b></div>
+        <div class="bar-row"><span>영업이익</span><div class="bar"><i class="pos" style="--w:26%"></i></div><b>12.8%</b></div>
+      </div>
+      <div class="p-foot">이번 달 누적 · 샘플 데이터</div>
+    </section>
+
+    <section class="panel" id="panel-ai" data-z="4">
+      <div class="panel-glow" aria-hidden="true"></div>
+      <header class="p-head">
+        <span class="p-tag">AI 제안</span>
+        <span class="p-chip">DEMO</span>
+      </header>
+      <h2 class="p-title">오늘 손볼 것 3가지</h2>
+      <ul class="p-tips">
+        <li><em>01</em><span>18–20시 홀 인력 1명 추가 → 대기 이탈 −23% 추정</span></li>
+        <li><em>02</em><span>주말 세트 A/B 테스트, 객단가 +3,000원 목표</span></li>
+        <li><em>03</em><span>20시까지 리뷰 답글 3건 처리</span></li>
+      </ul>
+      <div class="p-foot">상권·매출 데이터 기준 제안 · 샘플</div>
+    </section>
+
+    <canvas id="fx" aria-hidden="true"></canvas>
+  </main>
+
+  <!-- 상단 HUD -->
+  <header class="hud hud-top">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.6 21 7.4v9.2L12 21.4 3 16.6V7.4z" />
+        <path d="M12 7.2 16.8 9.8v4.4L12 16.8 7.2 14.2V9.8z" />
+      </svg>
+      <div class="brand-text">
+        <strong>HOLO DECK</strong>
+        <span>손동작 제어 데모 · 샘플 데이터</span>
+      </div>
+    </div>
+    <div class="status" id="status">
+      <span class="stat" id="stat-track"><i class="dot"></i>손 추적 대기</span>
+      <span class="stat" id="stat-fps">— fps</span>
+      <span class="stat" id="stat-res">640 × 480</span>
+    </div>
+  </header>
+
+  <!-- 하단 HUD -->
+  <footer class="hud hud-bottom">
+    <div class="legend">
+      <span><b>핀치</b> 잡기 · 이동</span>
+      <span><b>두 손 핀치</b> 확대 · 회전</span>
+      <span><b>검지</b> 가리키기</span>
+      <span><b>주먹</b> 놓기</span>
+    </div>
+    <div class="tools">
+      <button type="button" class="ghost-btn" id="btn-reset">패널 초기화</button>
+      <button type="button" class="ghost-btn" id="btn-help">사용법</button>
+    </div>
+  </footer>
+
+  <!-- 시작 화면 -->
+  <div class="overlay" id="overlay-start">
+    <div class="ov-card">
+      <div class="ov-kicker">HOLO DECK · 웹캠 손동작 제어</div>
+      <h1>손으로 화면을<br />집고, 옮기고, 펼친다</h1>
+      <p class="ov-sub">설치 없이 브라우저에서 바로 동작합니다. 카메라 영상은 기기 밖으로 나가지 않습니다.</p>
+      <ol class="steps">
+        <li><em>01</em><div><b>Chrome에서 이 페이지를 연다</b><span>주소창이 자물쇠(https)인지 확인</span></div></li>
+        <li><em>02</em><div><b>카메라를 허용한다</b><span>아래 버튼을 누르고 '허용' 선택</span></div></li>
+        <li><em>03</em><div><b>손바닥을 카메라 50–70cm 앞에 둔다</b><span>손끝이 화면에 보이면 준비 끝</span></div></li>
+      </ol>
+      <button type="button" class="primary-btn" id="btn-start">
+        <span class="btn-label">카메라 켜고 시작</span>
+        <span class="btn-load" aria-hidden="true"><i></i></span>
+      </button>
+      <p class="ov-note" id="start-note">밝은 곳에서, 얼굴과 손이 함께 보이게 두면 인식이 좋아집니다.</p>
+    </div>
+  </div>
+
+  <!-- 안내(도움말) -->
+  <div class="overlay overlay-soft hidden" id="overlay-help">
+    <div class="ov-card small">
+      <div class="ov-kicker">사용법</div>
+      <h1 class="h1-sm">동작 4가지</h1>
+      <ul class="help-list">
+        <li><b>핀치</b> 엄지와 검지를 붙여 패널을 잡고, 그대로 움직이면 패널이 따라옵니다.</li>
+        <li><b>두 손 핀치</b> 양손으로 동시에 집으면 벌리는 만큼 커지고, 돌리는 만큼 회전합니다.</li>
+        <li><b>검지</b> 검지만 펴서 가리키면 해당 패널이 앞으로 나옵니다.</li>
+        <li><b>주먹</b> 쥐면 잡고 있던 패널을 그 자리에 놓습니다.</li>
+      </ul>
+      <p class="ov-note">마우스로도 패널을 끌 수 있습니다. 문제가 생기면 '패널 초기화'를 누르세요.</p>
+      <button type="button" class="primary-btn thin" id="btn-help-close">닫기</button>
+    </div>
+  </div>
+
+  <!-- 오류 / 대체 안내 -->
+  <div class="overlay hidden" id="overlay-error">
+    <div class="ov-card">
+      <div class="ov-kicker warn-kicker">카메라를 열 수 없습니다</div>
+      <h1 id="err-title">권한이 막혀 있습니다</h1>
+      <p class="ov-sub" id="err-body">주소창 왼쪽 자물쇠 아이콘 → 카메라 → 허용으로 바꾼 뒤 다시 시도하세요.</p>
+      <ul class="err-list" id="err-list">
+        <li>Chrome이 아닌 브라우저(사파리·엣지 일부 버전)에서는 손 추적이 느릴 수 있습니다.</li>
+        <li>카메라를 쓰는 다른 앱(Zoom, Teams)이 켜져 있으면 장치가 잠길 수 있습니다.</li>
+        <li>회사·학교 네트워크에서 카메라를 막는 경우가 있습니다.</li>
+      </ul>
+      <button type="button" class="primary-btn" id="btn-retry">다시 시도</button>
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
