@@ -1,0 +1,2371 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2단 강의 스튜디오</title>
+<style>
+:root{
+  --bg:#070a0f; --bg2:#0d141d; --panel:#131d29; --panel2:#1b2734; --line:#26374b;
+  --ink:#eaf1f9; --muted:#8ea0b6; --accent:#2fd4b8; --accent2:#ffb454; --rec:#ff4d4d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  background:
+    radial-gradient(1100px 560px at 50% -8%, #14212f 0%, rgba(20,33,47,0) 62%),
+    radial-gradient(760px 460px at 102% 104%, #0f2230 0%, rgba(15,34,48,0) 58%),
+    var(--bg);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  overflow:hidden; overscroll-behavior:none; -webkit-user-select:none; user-select:none;
+  display:flex; flex-direction:column; height:100dvh;
+  font-size:14px;
+}
+button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block}
+
+/* ── top bar ───────────────────────────── */
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 10px 6px;height:54px}
+.brand{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.brand .cam{font-size:17px;line-height:1}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--rec);box-shadow:0 0 10px 2px rgba(255,77,77,.5);display:none}
+body.recording .brand .dot{display:block;animation:pulse 1.1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.brand-sub{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.02em;border-left:1px solid var(--line);padding-left:7px}
+.seg{display:flex;background:#101a25;border:1px solid var(--line);border-radius:11px;padding:2px;gap:2px;margin-left:auto}
+.seg button{height:32px;min-width:42px;padding:0 8px;border-radius:9px;font-size:12px;font-weight:700;color:#9fb2c7}
+.seg button.on{background:var(--accent);color:#04231d}
+.iconbtn{width:40px;height:40px;border-radius:11px;background:#131d29;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:15px;color:#cfddea;flex:0 0 auto}
+.iconbtn:active{background:#1d2c3c}
+.recbtn{height:40px;min-width:44px;padding:0 12px;border-radius:11px;background:#2a1a1e;border:1px solid #5b2830;color:#ffb3b3;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700}
+.recbtn .r{width:11px;height:11px;border-radius:50%;background:var(--rec);box-shadow:0 0 8px rgba(255,77,77,.7)}
+body.recording .recbtn{background:#3a1216;border-color:#8e2b33;color:#ffdcdc}
+body.recording .recbtn .r{animation:pulse 1.1s infinite}
+
+/* ── stage ─────────────────────────────── */
+.stagewrap{flex:1 1 auto;min-height:0;display:grid;place-items:center;padding:2px 8px 0;position:relative}
+.stage{
+  position:relative;display:flex;overflow:hidden;border-radius:16px;
+  background:#080c12;border:1px solid #1e2c3c;
+  box-shadow:0 18px 44px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.02);
+}
+.stage.col{flex-direction:column}
+.stage.row{flex-direction:row}
+
+.pane{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:#080c12;overflow:hidden}
+.pane.pip{z-index:35;position:absolute;border-radius:12px;border:1px solid #2f88ff;box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 0 4px rgba(47,136,255,.12);overflow:hidden}
+.p-head{flex:0 0 auto;display:flex;align-items:center;gap:5px;height:44px;padding:0 5px 0 9px;
+  background:linear-gradient(180deg,#151f2b,#0e161f);border-bottom:1px solid #1f2c3b;position:relative;z-index:2}
+.pane.pip .p-head{height:34px;padding:0 2px 0 7px;background:#0d1826;border-bottom-color:#2f88ff}
+.p-tag{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--accent);white-space:nowrap}
+.p-tag.b{color:var(--accent2)}
+.pane.pip .p-tag{font-size:9.5px;letter-spacing:.04em}
+.p-tools{margin-left:auto;display:flex;align-items:center;gap:4px;min-width:0}
+.tb{height:40px;min-width:40px;padding:0 7px;border-radius:10px;background:#1a2633;border:1px solid transparent;
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;font-size:13px;color:#c8d8e9;flex:0 0 auto}
+.tb:active{background:#25384b}
+.tb.on{background:var(--accent);color:#04231d;border-color:#8ff3e2}
+.tb.sm{font-size:11.5px;font-weight:700;padding:0 9px}
+.pane.pip .p-tools .hide-pip{display:none}
+.only-pip{display:none}
+.pane.pip .only-pip{display:inline-flex}
+.pager{display:flex;align-items:center;gap:1px;background:#131e29;border-radius:10px;padding:1px}
+.pager button{width:34px;height:38px;border-radius:9px;font-size:17px;color:#b9cbe0;line-height:1}
+.pager .num{font-size:11px;font-weight:700;color:#cfe0f0;min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+.pane.pip .pager{display:none}
+
+.p-body{position:relative;flex:1 1 auto;min-height:0;display:grid;place-items:center;overflow:hidden;background:#05080c}
+.splitter{flex:0 0 12px;background:#0d1520;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:row-resize;position:relative;z-index:20}
+.stage.row .splitter{cursor:col-resize}
+.splitter::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(47,212,184,.0),rgba(47,212,184,.06),rgba(47,212,184,0))}
+.splitter .grip{width:44px;height:5px;border-radius:3px;background:#33465c;transition:background .15s}
+.stage.row .splitter .grip{width:5px;height:44px}
+.splitter:active .grip,.splitter.hot .grip{background:var(--accent);box-shadow:0 0 12px rgba(47,212,184,.55)}
+.splitter.hidden{display:none}
+
+/* ── deck / slides ────────────────────── */
+.deckwrap{position:relative;flex:0 0 auto;background:#05080c}
+.deckwrap.shadow,.dashwrap.shadow{box-shadow:0 10px 34px rgba(0,0,0,.55)}
+.deck{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#0a1320}
+.deck>.layer{position:absolute;inset:0;display:none}
+.deck>.layer.on{display:block}
+#deckPdf,#deckUrl{background:#0b1119}
+#deckPdf iframe{width:100%;height:100%;border:0;background:#0b1119}
+#deckUrl iframe{width:100%;height:100%;border:0;background:#fff}
+#deckImg img{width:100%;height:100%;object-fit:contain;background:#05070a}
+
+#ink{position:absolute;inset:0;touch-action:none;pointer-events:none;z-index:5}
+#ink.act{pointer-events:auto;cursor:crosshair}
+#laserLayer{position:absolute;inset:0;pointer-events:none;z-index:6;display:none}
+#laserLayer.on{display:block;pointer-events:auto;cursor:none}
+.l-dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 20%,#ff2f2f 45%,rgba(255,47,47,0) 72%);
+  box-shadow:0 0 20px 5px rgba(255,50,50,.5);will-change:transform}
+.l-trail{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(255,70,70,.35);filter:blur(2px)}
+
+.note{position:absolute;left:8px;right:8px;bottom:8px;z-index:8;display:none;gap:8px;align-items:flex-start;
+  background:rgba(10,17,25,.93);border:1px solid #2c4055;border-radius:11px;padding:9px 11px;font-size:11.5px;color:#c3d4e6;line-height:1.5;backdrop-filter:blur(6px)}
+.note.on{display:flex}
+.note b{color:#fff}
+.note .x{margin-left:auto;color:#8ea0b6;font-size:14px;padding:0 2px;flex:0 0 auto}
+.note a{color:var(--accent);font-weight:700;text-decoration:none}
+
+/* ── sample slides ────────────────────── */
+.slide{position:absolute;inset:0;display:none;overflow:hidden;background:#0a1320;color:#eaf2fb}
+.slide.on{display:block}
+.slide *{box-sizing:border-box}
+
+.s-cover{background:
+  radial-gradient(900px 560px at 80% 14%, #16394a 0%, rgba(22,57,74,0) 62%),
+  radial-gradient(720px 520px at 8% 98%, #152c26 0%, rgba(21,44,38,0) 60%), #08111c}
+.s-cover .grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(120,180,200,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,200,.055) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(80% 80% at 30% 40%,#000 30%,transparent 100%)}
+.s-cover .map{position:absolute;right:-60px;top:0;width:720px;height:720px;opacity:.55}
+.s-cover .inner{position:absolute;left:78px;top:96px;right:520px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:800;letter-spacing:.12em;color:#2fd4b8;text-transform:uppercase}
+.kicker::before{content:"";width:26px;height:2px;background:#2fd4b8;border-radius:2px}
+.s-cover h1{font-family:"Black Han Sans",Pretendard,sans-serif;font-size:88px;line-height:1.08;margin:22px 0 0;letter-spacing:-.02em;font-weight:400}
+.s-cover h1 .hl{color:#2fd4b8}
+.s-cover .sub{margin:26px 0 0;font-size:21px;line-height:1.55;color:#a9bed3;font-weight:500;max-width:640px}
+.s-cover .foot{position:absolute;left:78px;bottom:64px;display:flex;align-items:center;gap:16px}
+.s-cover .who{font-size:24px;font-weight:800}
+.s-cover .who span{font-weight:500;color:#9db2c8}
+.s-cover .dept{font-size:13.5px;color:#8fa6bd;font-weight:600;border-left:1px solid #2b3f54;padding-left:16px;line-height:1.5}
+.s-cover .badge{position:absolute;right:74px;top:74px;font-size:13px;font-weight:800;letter-spacing:.08em;color:#0a1a17;background:#2fd4b8;border-radius:999px;padding:9px 18px}
+
+.s-def{padding:64px 78px;background:radial-gradient(760px 420px at 88% 100%,#132436 0%,rgba(19,36,54,0) 60%),#0a1320}
+.s-def .lead{font-size:27px;color:#8fa6bd;font-weight:600;letter-spacing:-.01em}
+.s-def h2{font-size:52px;line-height:1.26;margin:12px 0 0;font-weight:800;letter-spacing:-.025em;max-width:1060px}
+.s-def h2 em{font-style:normal;color:#2fd4b8}
+.s-def .four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.fcard{background:rgba(255,255,255,.035);border:1px solid #22374b;border-radius:16px;padding:20px 18px}
+.fcard .n{font-family:"JetBrains Mono",monospace;font-size:12px;color:#2fd4b8;font-weight:700;letter-spacing:.1em}
+.fcard .t{font-size:23px;font-weight:800;margin-top:8px}
+.fcard .d{font-size:13.5px;line-height:1.55;color:#93a9c0;margin-top:7px}
+.s-def .warn{margin-top:30px;font-size:16.5px;color:#ffb454;font-weight:700}
+.s-def .warn span{color:#8fa6bd;font-weight:500}
+
+.s-flow{padding:58px 78px;background:radial-gradient(680px 380px at 12% 8%,#12283a 0%,rgba(18,40,58,0) 60%),#0a1320}
+.s-flow h2{font-size:44px;font-weight:800;margin:0;letter-spacing:-.02em}
+.s-flow .sub{font-size:16px;color:#93a9c0;margin-top:9px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.step{position:relative;background:rgba(255,255,255,.035);border:1px solid #22374b;border-radius:14px;padding:16px 18px}
+.step .no{position:absolute;right:14px;top:10px;font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;color:#1e3b4f}
+.step .t{font-size:20px;font-weight:800;position:relative}
+.step .d{font-size:13px;color:#93a9c0;margin-top:6px;line-height:1.5;position:relative}
+.step.hot{border-color:#2c7d72;background:rgba(47,212,184,.08)}
+.step.hot .t{color:#7ff0dd}
+.case{margin-top:26px;display:flex;gap:14px;align-items:center;background:rgba(255,180,84,.07);border:1px solid #6a4c22;border-radius:14px;padding:16px 20px}
+.case .lab{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#ffb454;white-space:nowrap}
+.case .txt{font-size:15.5px;color:#dbe7f3;line-height:1.5}
+.case .txt b{color:#ffd39b}
+
+.s-ai{padding:56px 78px;background:radial-gradient(720px 420px at 82% 6%,#17293f 0%,rgba(23,41,63,0) 62%),#0a1320}
+.s-ai h2{font-size:42px;font-weight:800;margin:0;letter-spacing:-.02em}
+.s-ai .sub{font-size:15.5px;color:#93a9c0;margin-top:8px}
+.ais{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.ai{background:rgba(255,255,255,.035);border:1px solid #22374b;border-radius:14px;padding:15px 16px;position:relative}
+.ai .st{font-size:11px;font-weight:800;letter-spacing:.08em;color:#8fa6bd}
+.ai .t{font-size:18.5px;font-weight:800;margin-top:6px}
+.ai .d{font-size:12.5px;color:#93a9c0;line-height:1.5;margin-top:6px}
+.ai.now{border-color:#2c7d72;background:rgba(47,212,184,.09)}
+.ai.now .t{color:#7ff0dd}
+.ai .arrow{position:absolute;right:-11px;top:50%;color:#33506a;font-size:15px}
+.ai:last-child .arrow{display:none}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.role{border-radius:14px;padding:15px 18px;border:1px solid #22374b;background:rgba(255,255,255,.03)}
+.role.h{border-color:#2c7d72;background:rgba(47,212,184,.07)}
+.role .t{font-size:16px;font-weight:800;color:#2fd4b8}
+.role .l{font-size:14px;color:#c9d8e7;margin-top:7px;line-height:1.6}
+.s-ai .foot{margin-top:18px;font-size:14px;color:#ffb454;font-weight:700}
+
+.s-act{padding:58px 78px;background:radial-gradient(760px 460px at 86% 96%,#12283a 0%,rgba(18,40,58,0) 62%),#0a1320}
+.s-act .kicker{font-size:13px}
+.s-act h2{font-size:46px;font-weight:800;margin:14px 0 0;letter-spacing:-.02em}
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.ask{background:rgba(47,212,184,.06);border:1px dashed #2f7d72;border-radius:16px;padding:20px}
+.ask .n{font-family:"JetBrains Mono",monospace;font-size:12px;color:#2fd4b8;font-weight:700}
+.ask .t{font-size:20px;font-weight:800;margin-top:9px;color:#eaf2fb}
+.ask .b{font-size:12.5px;color:#93a9c0;margin-top:8px;line-height:1.5}
+.homework{position:absolute;left:78px;right:78px;bottom:48px;display:flex;align-items:center;gap:18px;
+  background:#12202e;border:1px solid #26374b;border-radius:16px;padding:18px 22px}
+.homework .ic{font-size:26px}
+.homework .t{font-size:17px;font-weight:800}
+.homework .d{font-size:13px;color:#93a9c0;margin-top:4px}
+.homework .cnt{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;color:#0a1a17;background:#2fd4b8;border-radius:8px;padding:7px 12px;font-weight:700}
+
+/* ── sample practice dashboard ────────── */
+.dashwrap{position:relative;flex:0 0 auto}
+.dash{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;background:#f4f6fa;color:#1b2530;
+  font-family:Pretendard,-apple-system,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.d-top{flex:0 0 62px;display:flex;align-items:center;gap:26px;padding:0 26px;background:#fff;border-bottom:1px solid #e3e8ef}
+.d-logo{font-size:17px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;color:#0f2540}
+.d-logo .mk{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#1f6bff,#12c6a8);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.d-logo b{color:#1f6bff}
+.d-tabs{display:flex;gap:4px}
+.d-tabs button{height:36px;padding:0 14px;border-radius:9px;font-size:14px;font-weight:700;color:#6b7a8c}
+.d-tabs button.on{background:#eef4ff;color:#1f6bff}
+.d-user{margin-left:auto;font-size:13px;color:#6b7a8c;display:flex;align-items:center;gap:8px}
+.d-user .av{width:26px;height:26px;border-radius:50%;background:#1f6bff;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.d-body{flex:1;position:relative;overflow:hidden}
+.d-page{position:absolute;inset:0;padding:24px 26px;display:none;overflow:hidden}
+.d-page.on{display:block}
+.d-h{display:flex;align-items:flex-end;gap:12px}
+.d-h h3{font-size:22px;margin:0;letter-spacing:-.02em;color:#0f2540}
+.d-h .badge{font-size:11px;font-weight:800;color:#0a8f76;background:#e2f8f2;border-radius:6px;padding:4px 8px}
+.d-h .right{margin-left:auto;font-size:12px;color:#93a0b0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.kpi{background:#fff;border:1px solid #e3e8ef;border-radius:13px;padding:15px 16px}
+.kpi .l{font-size:12px;color:#7b8a9c;font-weight:700}
+.kpi .v{font-size:27px;font-weight:800;letter-spacing:-.02em;margin-top:6px;color:#0f2540;font-family:"JetBrains Mono",Pretendard,monospace}
+.kpi .v small{font-size:13px;font-weight:700;color:#7b8a9c;margin-left:3px;font-family:Pretendard}
+.kpi .c{font-size:11.5px;margin-top:5px;font-weight:700;color:#0a8f76}
+.kpi .c.warn{color:#e07b12}
+.row2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:14px}
+.card{background:#fff;border:1px solid #e3e8ef;border-radius:13px;padding:16px 18px;overflow:hidden}
+.card h4{font-size:13.5px;margin:0 0 4px;color:#0f2540}
+.card .cap{font-size:11px;color:#9aa7b7}
+.chart{margin-top:8px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px;margin-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+.bar i{width:100%;border-radius:5px 5px 2px 2px;background:#cfe0f7;display:block}
+.bar.pk i{background:linear-gradient(180deg,#1f6bff,#4b8dff)}
+.bar span{font-size:9.5px;color:#93a0b0;font-weight:700}
+.legend{display:flex;gap:14px;font-size:11px;color:#7b8a9c;margin-top:6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.ai-card{background:linear-gradient(160deg,#0f2540,#133a5c);color:#dfeaf7;border:0}
+.ai-card h4{color:#fff}
+.ai-card .cap{color:#93b3d0}
+.ai-note{font-size:12.5px;line-height:1.65;color:#c8dcef;margin-top:10px}
+.ai-note b{color:#7ff0dd}
+.d-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.d-table th{text-align:left;font-size:11.5px;color:#8b99a9;font-weight:700;padding:8px 10px;border-bottom:1px solid #e3e8ef}
+.d-table td{padding:11px 10px;border-bottom:1px solid #eef2f7;color:#26323f}
+.d-table td.b{font-weight:800;color:#0f2540}
+.d-table .tag{font-size:10.5px;font-weight:800;border-radius:5px;padding:3px 7px;background:#eef4ff;color:#1f6bff}
+.gauge{height:14px;border-radius:8px;background:#eef2f7;overflow:hidden;margin-top:10px;position:relative}
+.gauge i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#12c6a8,#1f6bff)}
+.bep{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.bep div{background:#f7f9fc;border:1px solid #e8edf4;border-radius:10px;padding:11px 13px}
+.bep .l{font-size:11px;color:#7b8a9c;font-weight:700}
+.bep .v{font-size:19px;font-weight:800;margin-top:4px;color:#0f2540;font-family:"JetBrains Mono",Pretendard,monospace}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:12px;height:calc(100% - 92px)}
+.msgs{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.6}
+.msg.q{align-self:flex-end;background:#1f6bff;color:#fff;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:#f2f5fa;color:#23303d;border-bottom-left-radius:4px;border:1px solid #e6ebf2}
+.msg.a b{color:#0a8f76}
+.msg.a ul{margin:6px 0 0;padding-left:16px}
+.msg.a li{margin:3px 0}
+.askbar{display:flex;gap:8px}
+.askbar input{flex:1;height:42px;border-radius:10px;border:1px solid #dfe5ee;padding:0 13px;font-size:13px;font-family:inherit;background:#fff;color:#17222e}
+.askbar button{height:42px;padding:0 16px;border-radius:10px;background:#1f6bff;color:#fff;font-weight:800;font-size:13px}
+.d-foot{position:absolute;left:26px;bottom:10px;font-size:10.5px;color:#a3aebb}
+.d-notice{padding:14px 26px;background:#fff8e8;border-top:1px solid #f0e0bd;font-size:12px;color:#8a6412}
+
+/* screen share / url */
+.pracview{position:absolute;inset:0;display:none;background:#000}
+.pracview.on{display:block}
+.pracview video{width:100%;height:100%;object-fit:contain;background:#000}
+.pracview.cover video{object-fit:cover}
+.pracview iframe{width:100%;height:100%;border:0;background:#fff}
+.pv-bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:6px 8px;
+  background:linear-gradient(180deg,rgba(6,10,15,.92),rgba(6,10,15,0));font-size:10.5px;color:#cfe0f0;z-index:3}
+.pv-bar .sp{margin-left:auto}
+.pv-bar button{height:32px;padding:0 9px;border-radius:8px;background:rgba(20,32,45,.85);border:1px solid #2b3f55;font-size:10.5px;font-weight:700;color:#d5e4f3}
+.pv-empty{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#8ea0b6;font-size:12px;line-height:1.6}
+
+/* ── face pip ─────────────────────────── */
+.face{position:absolute;z-index:40;touch-action:none;cursor:grab;display:block}
+.face:active{cursor:grabbing}
+.face .win{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:radial-gradient(120% 120% at 28% 18%,#20415f 0%,#0c1826 68%);
+  border:2px solid rgba(47,212,184,.5);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 0 3px rgba(8,12,18,.5)}
+.face.rect .win{border-radius:17%}
+.face video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none;background:#0a121b}
+.face.cam video{display:block}
+.face.cam .av{display:none}
+.av{position:absolute;inset:0;display:grid;place-items:center}
+.av svg{width:78%;height:78%}
+.face .live{position:absolute;left:8%;bottom:8%;display:flex;align-items:center;gap:5px;
+  background:rgba(6,12,18,.7);border-radius:999px;padding:3px 7px 3px 5px;font-size:9px;font-weight:800;letter-spacing:.06em;color:#c9f7ee}
+.face .live i{width:5px;height:5px;border-radius:50%;background:#2fd4b8;animation:pulse 1.4s infinite}
+.face .nm{position:absolute;right:6%;top:7%;font-size:9px;font-weight:800;color:#bff7ec;background:rgba(6,12,18,.6);padding:2px 6px;border-radius:6px;display:none}
+.face .chip{position:absolute;top:calc(100% + 8px);left:0;display:none;gap:3px;padding:4px;border-radius:12px;max-width:calc(100vw - 14px);overflow-x:auto;
+  background:rgba(11,18,26,.94);border:1px solid #2b3f55;box-shadow:0 8px 20px rgba(0,0,0,.5);white-space:nowrap;backdrop-filter:blur(8px)}
+.face.chip-up .chip{top:auto;bottom:calc(100% + 8px)}
+.face.showchip .chip{display:flex}
+.face .chip button{width:40px;height:40px;border-radius:9px;font-size:12px;font-weight:800;color:#c7d8e9;display:grid;place-items:center}
+.face .chip button:active{background:#22323f}
+.face .chip button.on{background:var(--accent);color:#04231d}
+.face .chip .sep{width:1px;background:#2b3f55;margin:6px 2px}
+.face .grip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;
+  background:rgba(6,12,18,.55);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;opacity:0;transition:opacity .18s;font-size:13px;color:#dceaf7}
+.face:hover .grip,.face.dragging .grip{opacity:1}
+body.facehidden .face{display:none}
+
+/* ── dock ─────────────────────────────── */
+.dock{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.dock .facebtn{height:46px;width:46px;border-radius:13px;background:#16232f;border:1px solid var(--line);font-size:17px;flex:0 0 auto;display:grid;place-items:center;position:relative}
+.dock .facebtn.off{color:#5d6e80}
+.dock .facebtn .st{position:absolute;right:3px;bottom:3px;width:8px;height:8px;border-radius:50%;background:#2fd4b8;border:2px solid #0b1118}
+.dock .facebtn.off .st{background:#5d6e80}
+.presets{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.presets::-webkit-scrollbar{display:none}
+.chipbtn{flex:0 0 auto;height:46px;padding:0 13px;border-radius:13px;background:#131e2a;border:1px solid var(--line);
+  font-size:12.5px;font-weight:700;color:#c9d8e8;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.chipbtn:active{background:#1c2b3a}
+.chipbtn.on{background:var(--accent);border-color:#8ff3e2;color:#04231d}
+.chipbtn .k{font-size:10px;font-weight:800;opacity:.55;font-family:"JetBrains Mono",monospace}
+
+/* ── sheet / toast ────────────────────── */
+.sheetbg{position:fixed;inset:0;background:rgba(2,5,9,.6);z-index:120;display:none;backdrop-filter:blur(3px)}
+.sheetbg.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:121;max-width:560px;margin:0 auto;
+  background:#0f1823;border:1px solid #24364a;border-bottom:0;border-radius:20px 20px 0 0;
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .24s cubic-bezier(.2,.8,.2,1);
+  max-height:86dvh;overflow:auto;box-shadow:0 -16px 40px rgba(0,0,0,.55)}
+.sheet.on{transform:none}
+.sheet h3{font-size:16px;margin:0 0 4px;letter-spacing:-.01em}
+.sheet .lead{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+.sheet .row{display:flex;gap:8px;margin-top:10px}
+.sheet .btn{flex:1;height:48px;border-radius:12px;background:#1a2736;border:1px solid #2b4056;font-size:13.5px;font-weight:800;color:#dceaf8;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.sheet .btn:active{background:#233549}
+.sheet .btn.pri{background:var(--accent);border-color:#8ff3e2;color:#04231d}
+.sheet .btn.danger{background:#3a1216;border-color:#8e2b33;color:#ffd7d7}
+.sheet input[type=text],.sheet input[type=url]{width:100%;height:48px;border-radius:12px;background:#0a121b;border:1px solid #2b4056;
+  color:#e6f0f9;padding:0 13px;font-size:14px;font-family:inherit;margin-top:10px;outline:none;-webkit-user-select:text;user-select:text}
+.sheet input:focus{border-color:var(--accent)}
+.sheet .opt{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;border:1px solid #24364a;border-radius:12px;margin-top:8px;background:#0c151f}
+.sheet .opt.on{border-color:#2c7d72;background:rgba(47,212,184,.07)}
+.sheet .opt .rd{width:18px;height:18px;border-radius:50%;border:2px solid #3c5266;flex:0 0 auto;margin-top:2px}
+.sheet .opt.on .rd{border-color:var(--accent);box-shadow:inset 0 0 0 4px var(--accent)}
+.sheet .opt .t{font-size:13.5px;font-weight:800}
+.sheet .opt .d{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+.sheet ul.kv{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.75;color:#bfd0e2}
+.sheet ul.kv b{color:#fff}
+.sheet .hr{height:1px;background:#1e2e40;margin:14px 0}
+.sheet .tiny{font-size:11.5px;color:#7d90a5;line-height:1.6}
+.sheet a{color:var(--accent);font-weight:700;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:122;
+  background:rgba(16,26,38,.97);border:1px solid #2f465e;border-radius:12px;padding:11px 16px;font-size:12.5px;font-weight:600;
+  color:#e2eefa;max-width:min(92vw,520px);text-align:center;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.stagehint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11.5px;color:#6b7f95;line-height:1.55;pointer-events:none;padding:0 18px}
+.stagehint b{color:#9db3c9}
+
+/* small stage (미니 미리보기) — 헤더를 줄여 내용 공간 확보 */
+.stage.tight .p-head{height:32px;padding:0 3px 0 7px}
+.stage.tight .p-tag{font-size:9px;letter-spacing:.04em}
+.stage.tight .tb{height:30px;min-width:30px;padding:0 5px;font-size:11px;border-radius:8px}
+.stage.tight .opt{display:none}
+.stage.tight .pager button{height:28px;width:26px;font-size:14px}
+.stage.tight .pager .num{font-size:10px;min-width:26px}
+
+.brand-short{display:none}
+@media (max-width:520px){
+  .brand-text{display:none}
+  .brand-short{display:inline;font-size:13px}
+  .brand-sub{display:none}
+  .seg button{min-width:38px;padding:0 6px;font-size:11.5px}
+  .topbar{gap:6px;padding:8px 8px 4px}
+  .recbtn{padding:0;min-width:44px;justify-content:center}
+  .recbtn #recLabel{display:none}
+  body.recording .recbtn #recLabel{display:inline;font-size:11px}
+}
+@media (max-width:379px){
+  .brand-short{display:none}
+}
+@media (max-height:520px){ .topbar{height:46px;padding-top:4px} .dock{padding-top:6px;padding-bottom:6px}
+  .chipbtn,.dock .facebtn{height:42px} }
+
+/* ══ 2026-12-13 보완: 터치·영상·상태 배지 ══════════════════ */
+html{height:100%;overflow:hidden;overscroll-behavior:none;background:#070a0f}
+body{
+  position:fixed; left:0; right:0; top:0;
+  height:var(--app-h,100%); min-height:0;
+  overflow:hidden; overscroll-behavior:none;
+  touch-action:manipulation;
+}
+html.noscroll,body.noscroll{overflow:hidden}
+body.dragging{cursor:grabbing}
+body.dragging .pane{transition:none!important}
+
+/* 분할선 — 손가락으로 잡기 쉽게 두껍게 */
+.splitter{flex:0 0 20px;z-index:30;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.splitter .grip{width:58px;height:7px;border-radius:4px;background:#3c5a78}
+.stage.row .splitter .grip{width:7px;height:58px}
+.splitter.hot .grip{background:var(--accent);box-shadow:0 0 14px rgba(47,212,184,.7)}
+
+.stage{will-change:width,height}
+.stage.anim .pane{transition:height .2s cubic-bezier(.2,.8,.2,1),width .2s cubic-bezier(.2,.8,.2,1),left .2s ease,top .2s ease}
+.presets,.dock,.topbar{touch-action:manipulation}
+.presets{touch-action:pan-x;overscroll-behavior-x:contain}
+.chipbtn,.dock .facebtn,.tb,.seg button,.iconbtn,.recbtn,.pager button{touch-action:manipulation}
+
+/* 얼굴 PIP 드래그 */
+.face{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.face .win{touch-action:none}
+.face .chip{touch-action:pan-x;-webkit-user-select:none;user-select:none}
+.face .chip button{touch-action:manipulation}
+.face.dragging .win{box-shadow:0 0 0 3px rgba(47,212,184,.55),0 16px 34px rgba(0,0,0,.7)}
+
+/* 아바타 — 살아 움직이는 표시 */
+.av .ring{position:absolute;inset:4%;border-radius:50%;border:1px dashed rgba(47,212,184,.4);animation:spin 22s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.av svg rect{transform-box:fill-box;transform-origin:bottom}
+.av svg rect:nth-of-type(2){animation:eq .95s ease-in-out infinite}
+.av svg rect:nth-of-type(3){animation:eq 1.15s ease-in-out .18s infinite}
+.av svg rect:nth-of-type(4){animation:eq .85s ease-in-out .32s infinite}
+.av svg rect:nth-of-type(5){animation:eq 1.3s ease-in-out .46s infinite}
+@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1.05)}}
+
+/* 카메라 켜기 버튼 */
+.camcta{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:5;
+  display:none;align-items:center;gap:4px;height:27px;padding:0 10px;border-radius:999px;
+  background:rgba(9,17,26,.88);border:1px solid rgba(47,212,184,.6);color:#c9f7ee;
+  font-size:9.5px;font-weight:800;white-space:nowrap;backdrop-filter:blur(6px)}
+.camcta:active{background:rgba(20,40,50,.95)}
+.face.needcam .camcta{display:flex}
+.face.needcam .live{display:none}
+.face.needcam .grip{bottom:34px}
+
+/* 부드러운 상태 배지 */
+.softbadge{position:absolute;left:50%;bottom:30px;transform:translate(-50%,10px);z-index:60;
+  max-width:min(94%,460px);text-align:center;font-size:11.5px;line-height:1.5;font-weight:600;color:#d3e4f4;
+  background:rgba(14,24,35,.95);border:1px solid #2b4056;border-radius:12px;padding:9px 13px;
+  box-shadow:0 10px 26px rgba(0,0,0,.55);backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+.softbadge.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.softbadge b{color:#8ff7e4;font-weight:800}
+
+/* 동영상 */
+#deckVideo{background:#000}
+#deckVideo video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+#pracVideoWrap{background:#000}
+#pracVideoWrap video{width:100%;height:100%;object-fit:contain;background:#000}
+#videoInput{display:none}
+
+/* 실시간 스트림 막대 */
+.livebar{display:flex;align-items:center;gap:9px;margin-top:12px;background:#0c1b2b;border:1px solid #17324a;
+  border-radius:11px;padding:7px 11px;color:#bcd6ec}
+.livebar .lv{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#8ff7e4}
+.livebar .lv i{width:6px;height:6px;border-radius:50%;background:#2fd4b8;box-shadow:0 0 8px rgba(47,212,184,.8);animation:pulse 1.2s infinite}
+.livebar #liveClock{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.livebar .lvtx{font-size:10.5px;font-weight:700;color:#7fa2bf;white-space:nowrap}
+.livebar canvas{flex:1 1 auto;min-width:50px;height:30px;display:block}
+.livebar .lvv{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:#7ff0dd}
+
+/* 작은 화면에서 인물 확대 */
+@media (max-width:430px){
+  .camcta{font-size:9px;height:24px;padding:0 8px}
+  .softbadge{font-size:11px;bottom:26px}
+  .dock{padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:5px}
+  .dock .facebtn{width:44px;height:44px}
+  .chipbtn{height:44px;padding:0 10px;font-size:11px;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="cam">🎥</span><span class="dot"></span>
+    <span class="brand-text">2단 강의 스튜디오</span>
+    <span class="brand-short">강의 스튜디오</span>
+    <span class="brand-sub" id="axisLabel">세로 분할</span>
+  </div>
+  <div class="seg" id="modeSeg">
+    <button data-mode="auto" class="on">자동</button>
+    <button data-mode="portrait">세로</button>
+    <button data-mode="landscape">가로</button>
+  </div>
+  <button class="iconbtn" id="btnFill" title="화면 꽉 채우기">⤢</button>
+  <button class="recbtn" id="recBtn"><span class="r"></span><span id="recLabel">녹화</span></button>
+  <button class="iconbtn" id="btnHelp" title="사용법">?</button>
+</header>
+
+<main class="stagewrap" id="stagewrap">
+  <div class="stagehint" id="stageHint"></div>
+  <div class="softbadge" id="softBadge"></div>
+  <div class="stage" id="stage">
+
+    <section class="pane pane-a" id="paneA">
+      <div class="p-head">
+        <span class="p-tag">교안</span>
+        <div class="p-tools">
+          <button class="tb hide-pip" id="btnFile" title="교안 파일">📕</button>
+          <button class="tb hide-pip opt" id="btnSlideUrl" title="교안 URL">🔗</button>
+          <button class="tb hide-pip opt" id="btnPen" title="형광펜">🖍</button>
+          <button class="tb hide-pip opt" id="btnLaser" title="레이저 포인터">🔴</button>
+          <div class="pager hide-pip">
+            <button id="btnPrev" aria-label="이전">‹</button>
+            <span class="num" id="pageNum">1/5</span>
+            <button id="btnNext" aria-label="다음">›</button>
+          </div>
+          <button class="tb only-pip" data-restore="slides" title="원래대로">⤢</button>
+        </div>
+      </div>
+      <div class="p-body" id="slideBody">
+        <div class="deckwrap" id="deckWrap">
+          <div class="deck" id="deck">
+            <div class="layer on" id="deckSlides">
+              <!-- S1 표지 -->
+              <section class="slide s-cover on">
+                <div class="grid"></div>
+                <svg class="map" viewBox="0 0 720 720" fill="none" aria-hidden="true">
+                  <g stroke="#2fd4b8" stroke-opacity=".28" stroke-width="1.3">
+                    <path d="M60 250c90-70 210-60 300 10s200 70 300 10"/>
+                    <path d="M40 300c110-80 230-64 330 14s210 66 320 4"/>
+                    <path d="M30 350c120-86 250-66 350 16s220 60 330-6"/>
+                    <path d="M24 400c130-88 260-64 366 20s224 54 334-18"/>
+                    <path d="M30 452c120-80 260-58 366 22s216 44 320-26"/>
+                    <path d="M48 504c110-70 250-46 350 26s210 36 300-30"/>
+                  </g>
+                  <g stroke="#2fd4b8" stroke-opacity=".16" stroke-width="1">
+                    <path d="M120 120c60 40 40 120 100 160s140 20 180 90"/>
+                    <path d="M300 80c40 60 10 130 70 180s150 40 180 120"/>
+                    <path d="M420 60c20 70 90 110 120 170"/>
+                  </g>
+                  <g fill="#ffb454"><circle cx="228" cy="330" r="7"/><circle cx="452" cy="268" r="9"/><circle cx="560" cy="430" r="6"/></g>
+                  <g fill="#ffb454" fill-opacity=".18"><circle cx="228" cy="330" r="24"/><circle cx="452" cy="268" r="30"/><circle cx="560" cy="430" r="20"/></g>
+                  <g stroke="#eaf2fb" stroke-opacity=".25"><circle cx="452" cy="268" r="86"/><circle cx="452" cy="268" r="150" stroke-dasharray="6 8"/></g>
+                </svg>
+                <div class="inner">
+                  <div class="kicker">스마트 상권분석 · 1주차</div>
+                  <h1>상권분석의 이해와<br><span class="hl">AI 시대의 변화</span></h1>
+                  <p class="sub">좋은 자리를 찾는 기술이 아니라,<br>사업의 문제를 찾아 해결하는 방법론</p>
+                </div>
+                <div class="badge">13주 실습형 과정</div>
+                <div class="foot">
+                  <div class="who">김혁 <span>원장</span></div>
+                  <div class="dept">외식창업프랜차이즈학과 겸임교수<br>외식산업 30년 · 상권분석 팀장 15년</div>
+                </div>
+              </section>
+
+              <!-- S2 정의 -->
+              <section class="slide s-def">
+                <div class="lead">상권분석은</div>
+                <h2>좋은 자리를 찾는 기술이 아니라,<br><em>사업의 문제를 찾아 해결하는 방법론</em>이다</h2>
+                <div class="four">
+                  <div class="fcard"><div class="n">01 CUSTOMER</div><div class="t">고객</div><div class="d">누가, 언제, 얼마에 오는가. 배후지와 체류인구를 나눠 본다.</div></div>
+                  <div class="fcard"><div class="n">02 RIVAL</div><div class="t">경쟁점</div><div class="d">같은 업태 3곳의 가격·영업시간·회전을 실제로 센다.</div></div>
+                  <div class="fcard"><div class="n">03 PLACE</div><div class="t">지역환경</div><div class="d">동선·주차·층·전면 길이. 숫자로 안 되는 것을 본다.</div></div>
+                  <div class="fcard"><div class="n">04 MODEL</div><div class="t">사업모델</div><div class="d">상품·가격·운영이 그 자리에서 성립하는가.</div></div>
+                </div>
+                <div class="warn">하나만 봐도, 하나만 틀려도 결론이 틀어진다. <span>— 4요소는 같이 읽는 지도다.</span></div>
+              </section>
+
+              <!-- S3 6단계 -->
+              <section class="slide s-flow">
+                <h2>6단계로 푼다</h2>
+                <div class="sub">조사에서 끝나지 않고, 성과 검증까지 한 줄로 이어야 상권분석이다</div>
+                <div class="steps">
+                  <div class="step"><div class="no">01</div><div class="t">상권·사업 이해</div><div class="d">업태·목표·현재 고민을 한 문장으로 정리</div></div>
+                  <div class="step"><div class="no">02</div><div class="t">데이터 수집</div><div class="d">유동·매출·경쟁·임대료, 출처를 남긴다</div></div>
+                  <div class="step"><div class="no">03</div><div class="t">해석·진단</div><div class="d">숫자를 원인 가설로 바꾼다</div></div>
+                  <div class="step hot"><div class="no">04</div><div class="t">전략·전술</div><div class="d">가격·메뉴·시간·동선으로 실행안을 만든다</div></div>
+                  <div class="step"><div class="no">05</div><div class="t">실행</div><div class="d">매장에서 실제로 바꾼다</div></div>
+                  <div class="step"><div class="no">06</div><div class="t">성과 검증</div><div class="d">전후 매출·객단가·전환율로 확인</div></div>
+                </div>
+                <div class="case">
+                  <div class="lab">CASE</div>
+                  <div class="txt">서현역 고깃집 — 주말 매출이 평일의 <b>1.9배</b>, 객단가 <b>11.5만 원</b>. 같은 상권도 업태가 다르면 결론이 반대가 된다.</div>
+                </div>
+              </section>
+
+              <!-- S4 AI 4단계 -->
+              <section class="slide s-ai">
+                <h2>전통적 분석에서 피지컬 AI까지</h2>
+                <div class="sub">도구가 바뀐 것이 아니라, 분석의 속도와 범위가 바뀌었다</div>
+                <div class="ais">
+                  <div class="ai"><div class="st">STEP 1</div><div class="t">전통적 분석</div><div class="d">사람이 조사하고 해석한다. 주 단위.</div><div class="arrow">→</div></div>
+                  <div class="ai"><div class="st">STEP 2</div><div class="t">AI 기반</div><div class="d">조사·요약·비교를 AI가 확장한다.</div><div class="arrow">→</div></div>
+                  <div class="ai now"><div class="st">STEP 3</div><div class="t">AI 에이전트</div><div class="d">목표를 주면 조사·분석·보고를 진행. 사람이 승인.</div><div class="arrow">→</div></div>
+                  <div class="ai"><div class="st">STEP 4</div><div class="t">피지컬 AI</div><div class="d">매장 동선·센서·로봇이 현장에서 움직인다.</div></div>
+                </div>
+                <div class="roles">
+                  <div class="role h"><div class="t">AI가 잘하는 일</div><div class="l">수집 · 정리 · 비교 · 요약 · 초안</div></div>
+                  <div class="role"><div class="t">사람이 책임질 일</div><div class="l">출처 검증 · 현장 확인 · 최종 판단</div></div>
+                </div>
+                <div class="foot">AI의 답은 ‘가설’로 받고, ‘근거’는 내가 붙인다.</div>
+              </section>
+
+              <!-- S5 실습 -->
+              <section class="slide s-act">
+                <div class="kicker">오늘의 실습 · 15분</div>
+                <h2>내 사업으로 바꿔 적는다</h2>
+                <div class="asks">
+                  <div class="ask"><div class="n">01</div><div class="t">내 사업 1문장</div><div class="b">업태·규모·위치를 한 문장으로</div></div>
+                  <div class="ask"><div class="n">02</div><div class="t">이번 학기 질문 1개</div><div class="b">답이 숫자로 나오는 질문</div></div>
+                  <div class="ask"><div class="n">03</div><div class="t">판단 기준(숫자) 1개</div><div class="b">예: 저녁 1시간 연장 시 월 이익 +80만</div></div>
+                </div>
+                <div class="homework">
+                  <div class="ic">📄</div>
+                  <div>
+                    <div class="t">과제 · 사업목표 및 분석과제 (A4 1장)</div>
+                    <div class="d">① 사업 개요 ② 지금의 고민 ③ 이번 학기 질문 ④ 판단 기준 ⑤ 활용할 데이터</div>
+                  </div>
+                  <div class="cnt">2주차 전 제출</div>
+                </div>
+              </section>
+            </div>
+
+            <div class="layer" id="deckImg"><img id="imgSlide" alt=""></div>
+            <div class="layer" id="deckPdf"><iframe id="pdfFrame" title="PDF 교안"></iframe></div>
+            <div class="layer" id="deckUrl"><iframe id="slideUrlFrame" title="웹 교안"></iframe></div>
+            <div class="layer" id="deckVideo"><video id="slideVideo" playsinline controls preload="metadata"></video></div>
+          </div>
+          <canvas id="ink"></canvas>
+          <div id="laserLayer"><div class="l-dot" id="laserDot"></div></div>
+          <div class="note" id="slideNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="splitter" id="splitter"><div class="grip"></div></div>
+
+    <section class="pane pane-b" id="paneB">
+      <div class="p-head">
+        <span class="p-tag b">실습 화면</span>
+        <div class="p-tools">
+          <button class="tb sm hide-pip" data-prac="sample" id="btnSample">샘플</button>
+          <button class="tb hide-pip" id="btnVideo" title="동영상 파일">🎬</button>
+          <button class="tb hide-pip" data-prac="screen" id="btnShare" title="화면 공유">🖥</button>
+          <button class="tb hide-pip" data-prac="url" id="btnPracUrl" title="웹사이트">🔗</button>
+          <button class="tb only-pip" data-restore="practice" title="원래대로">⤢</button>
+        </div>
+      </div>
+      <div class="p-body" id="pracBody">
+        <div class="dashwrap" id="dashWrap">
+          <div class="dash" id="dash">
+            <header class="d-top">
+              <div class="d-logo"><span class="mk">◧</span> AI 상권분석 <b>실전</b></div>
+              <div class="d-tabs" id="dashTabs">
+                <button class="on" data-dpage="overview">상권 개요</button>
+                <button data-dpage="compete">경쟁 분석</button>
+                <button data-dpage="sales">매출·손익</button>
+                <button data-dpage="ai">AI 리포트</button>
+              </div>
+              <div class="d-user"><span class="av">혁</span>김혁 원장</div>
+            </header>
+            <div class="d-body">
+              <div class="d-page on" data-d="overview">
+                <div class="d-h">
+                  <h3>하남 감일동 · 고깃집 후보지 3곳</h3>
+                  <span class="badge">분석 완료</span>
+                  <span class="right">기준 분기 2026 Q3 · 반경 800m</span>
+                </div>
+                <div class="livebar">
+                  <span class="lv"><i></i>LIVE</span>
+                  <span id="liveClock">--:--:--</span>
+                  <span class="lvtx">감일동 유동인구 스트림</span>
+                  <canvas id="liveSpark" width="620" height="40"></canvas>
+                  <span class="lvv">+6.2%</span>
+                </div>
+                <div class="kpis">
+                  <div class="kpi"><div class="l">일 유동인구</div><div class="v">12,480<small>명</small></div><div class="c">전분기 +6.2%</div></div>
+                  <div class="kpi"><div class="l">경쟁 고깃집</div><div class="v">7<small>곳</small></div><div class="c warn">반경 500m 4곳</div></div>
+                  <div class="kpi"><div class="l">추정 객단가</div><div class="v">3.2<small>만</small></div><div class="c">업태 중위 3.1만</div></div>
+                  <div class="kpi"><div class="l">예상 월매출</div><div class="v">4,280<small>만</small></div><div class="c">BEP 대비 +43%</div></div>
+                </div>
+                <div class="row2">
+                  <div class="card">
+                    <h4>시간대별 유동인구</h4>
+                    <div class="cap">감일동 3개 지점 평균 · 단위 명/시간</div>
+                    <div class="chart"><div class="bars" id="dashBars"></div></div>
+                    <div class="legend"><span><i style="background:#1f6bff"></i>피크(점심·저녁)</span><span><i style="background:#cfe0f7"></i>일반</span></div>
+                  </div>
+                  <div class="card ai-card">
+                    <h4>AI 진단 요약</h4>
+                    <div class="cap">데이터 3계층 교차 검증</div>
+                    <div class="ai-note">
+                      평일 저녁 <b>18~20시 유동이 하루의 34%</b>인데, 경쟁 3곳 중 2곳이 21시에 닫습니다.
+                      회전을 1.2회로 잡으면 <b>저녁 1시간 연장 시 월 +412만</b>이 기대됩니다.<br><br>
+                      다만 주차 6면·전면 7m로 <b>주말 12시 회전은 제한</b>됩니다. 예약제로 푸는 쪽을 권합니다.
+                    </div>
+                  </div>
+                </div>
+                <div class="d-foot">예시 데이터 · 서울시 상권분석서비스(2026 Q3), 국토부 상권정보, 현장 조사 3회를 합성한 화면입니다.</div>
+              </div>
+
+              <div class="d-page" data-d="compete">
+                <div class="d-h"><h3>경쟁 분석 · 반경 500m</h3><span class="badge">현장 조사 3회</span><span class="right">영업시간·객단가 실측</span></div>
+                <div class="card" style="margin-top:14px">
+                  <table class="d-table">
+                    <thead><tr><th>점포</th><th>거리</th><th>영업시간</th><th>객단가</th><th>좌석</th><th>배달</th><th>회전(평일 저녁)</th></tr></thead>
+                    <tbody>
+                      <tr><td class="b">A 고깃집</td><td>180m</td><td>16:00–24:00</td><td>32,000</td><td>84</td><td><span class="tag">O</span></td><td>1.8회</td></tr>
+                      <tr><td class="b">B 화로</td><td>320m</td><td>17:00–01:00</td><td>28,000</td><td>60</td><td><span class="tag">O</span></td><td>2.1회</td></tr>
+                      <tr><td class="b">C 갈비</td><td>450m</td><td>11:30–22:00</td><td>41,000</td><td>120</td><td>—</td><td>1.2회</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="cap" style="margin-top:10px">21시 이후 영업 점포 1곳 · 평균 객단가 3.36만 · 좌석 평균 88석</div>
+                </div>
+                <div class="row2" style="grid-template-columns:1fr 1fr">
+                  <div class="card"><h4>가격대 분포</h4>
+                    <div class="bep">
+                      <div><div class="l">2만대</div><div class="v">1</div></div>
+                      <div><div class="l">3만대</div><div class="v">4</div></div>
+                      <div><div class="l">4만대+</div><div class="v">2</div></div>
+                    </div>
+                    <div class="ai-note" style="color:#4a5866">3만 원대가 몰려 있어 <b style="color:#0a8f76">3.4만·세트 구성</b>으로 사이드 포지션을 잡는 편이 안전합니다.</div>
+                  </div>
+                  <div class="card"><h4>차별 축 3개</h4>
+                    <div class="ai-note" style="color:#4a5866">
+                      ① 21시 이후 심야 회전 (경쟁 1곳뿐)<br>
+                      ② 4인 세트 + 혼밥 1인석 병행<br>
+                      ③ 예약·웨이팅 알림으로 주말 회전 확보
+                    </div>
+                  </div>
+                </div>
+                <div class="d-foot">예시 데이터 · 점포명은 분석 예시를 위해 일반화했습니다.</div>
+              </div>
+
+              <div class="d-page" data-d="sales">
+                <div class="d-h"><h3>매출·손익 시뮬레이션</h3><span class="badge">40평 · 84석 · 5인</span><span class="right">단위 만 원 / 월</span></div>
+                <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+                  <div class="kpi"><div class="l">고정비</div><div class="v">1,850</div><div class="c warn">임대 520 · 인건 980</div></div>
+                  <div class="kpi"><div class="l">변동비율</div><div class="v">38<small>%</small></div><div class="c">식자재 31 · 기타 7</div></div>
+                  <div class="kpi"><div class="l">손익분기 매출</div><div class="v">2,984</div><div class="c">1,850 ÷ (1−0.38)</div></div>
+                </div>
+                <div class="card" style="margin-top:14px">
+                  <h4>예상 매출 4,280만 대비</h4>
+                  <div class="gauge"><i style="width:100%"></i></div>
+                  <div class="bep" style="grid-template-columns:repeat(4,1fr)">
+                    <div><div class="l">BEP</div><div class="v">2,984</div></div>
+                    <div><div class="l">예상 매출</div><div class="v">4,280</div></div>
+                    <div><div class="l">영업이익</div><div class="v">654</div></div>
+                    <div><div class="l">이익률</div><div class="v">15.3%</div></div>
+                  </div>
+                </div>
+                <div class="card" style="margin-top:14px">
+                  <h4>의사결정 시나리오</h4>
+                  <table class="d-table" style="margin-top:6px">
+                    <thead><tr><th>시나리오</th><th>매출</th><th>영업이익</th><th>판단</th></tr></thead>
+                    <tbody>
+                      <tr><td class="b">현행 (22시 마감)</td><td>3,860</td><td>543</td><td>안정</td></tr>
+                      <tr><td class="b">저녁 1시간 연장</td><td>4,272</td><td>654</td><td><span class="tag">추천</span></td></tr>
+                      <tr><td class="b">주말 예약제 병행</td><td>4,610</td><td>748</td><td>회전 개선</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="d-foot">예시 데이터 · 가정: 평일 68객 · 주말 104객 · 객단가 32,000원</div>
+              </div>
+
+              <div class="d-page" data-d="ai">
+                <div class="d-h"><h3>AI 리포트</h3><span class="badge">근거 3건 연결</span><span class="right">질문하면 표·수치로 답합니다</span></div>
+                <div class="chat">
+                  <div class="msgs" id="chatMsgs">
+                    <div class="msg q">감일동 40평 고깃집, 평일 저녁 1시간 연장하면 남는 게 있어?</div>
+                    <div class="msg a">
+                      <b>결론: 월 +111만 원 (영업이익 543 → 654만).</b>
+                      <ul>
+                        <li>근거① 18~20시 유동 4,240명/일 → 21시대 잔여 수요 12%</li>
+                        <li>근거② 21시 이후 영업 경쟁 1곳, 회전 2.1회</li>
+                        <li>근거③ 추가 인건비 96만 · 전기·가스 18만 반영</li>
+                      </ul>
+                      단, 22시 이후 객수 14명 미만이면 손해로 전환됩니다.
+                    </div>
+                  </div>
+                  <div class="askbar">
+                    <input id="dashAsk" type="text" placeholder="예: 주말 예약제로 바꾸면?">
+                    <button id="dashAskBtn">질문</button>
+                  </div>
+                </div>
+                <div class="d-foot">예시 응답입니다. 실제 분석에서는 출처를 함께 확인하세요.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pracview" id="pracScreen">
+          <video id="screenVideo" autoplay playsinline muted></video>
+          <div class="pv-empty" id="screenEmpty">화면 공유를 시작하면 여기에 표시됩니다.</div>
+          <div class="pv-bar" id="screenBar">
+            <span>🖥 화면 공유</span>
+            <span class="sp"></span>
+            <button id="btnScreenFit">맞추기 / 채우기</button>
+            <button id="btnScreenStop">중지</button>
+          </div>
+        </div>
+
+        <div class="pracview" id="pracVideoWrap">
+          <video id="pracVideo" playsinline controls preload="metadata"></video>
+          <div class="pv-bar">
+            <span id="pracVideoName">동영상</span>
+            <span class="sp"></span>
+            <button id="btnPracVideoClose">닫기</button>
+          </div>
+        </div>
+
+        <div class="pracview" id="pracUrl">
+          <iframe id="pracFrame" title="실습 웹사이트"></iframe>
+          <div class="pv-bar">
+            <span id="pracUrlLabel">웹사이트</span>
+            <span class="sp"></span>
+            <a id="pracOpenLink" href="#" target="_blank" rel="noreferrer" style="text-decoration:none"><button>새 창에서 열기 ↗</button></a>
+            <button id="btnPracUrlEdit">주소 변경</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="face" id="face">
+      <div class="win" id="faceWin">
+        <video id="faceVideo" autoplay playsinline muted></video>
+        <div class="av">
+          <span class="ring" aria-hidden="true"></span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs><linearGradient id="avg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38e0c4"/><stop offset="1" stop-color="#2f8dff"/></linearGradient></defs>
+            <circle cx="50" cy="50" r="47" fill="none" stroke="url(#avg)" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <circle cx="50" cy="38" r="15" fill="url(#avg)" fill-opacity=".92"/>
+            <path d="M22 84c0-16 12-27 28-27s28 11 28 27" fill="url(#avg)" fill-opacity=".92"/>
+            <rect x="39" y="60" width="22" height="12" rx="5" fill="#0c1826" fill-opacity=".85"/>
+            <rect x="42" y="63" width="3" height="6" rx="1.5" fill="#2fd4b8"/>
+            <rect x="47" y="61" width="3" height="10" rx="1.5" fill="#2fd4b8"/>
+            <rect x="52" y="64" width="3" height="5" rx="1.5" fill="#2fd4b8"/>
+            <rect x="57" y="62" width="3" height="8" rx="1.5" fill="#2fd4b8"/>
+          </svg>
+        </div>
+        <div class="live"><i></i>LIVE</div>
+        <div class="nm">김혁 원장</div>
+        <div class="grip">✥</div>
+        <button class="camcta" id="btnCamCta" type="button">📷 내 영상 켜기</button>
+      </div>
+      <div class="chip" id="faceChip">
+        <button data-fs="s">소</button>
+        <button data-fs="m" class="on">중</button>
+        <button data-fs="l">대</button>
+        <div class="sep"></div>
+        <button data-fshape="1" id="btnShape">◯</button>
+        <button data-fcam="1" id="btnCam">📷</button>
+        <button data-fhide="1">✕</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<nav class="dock">
+  <button class="facebtn" id="btnFaceToggle" title="강사 얼굴"><span>👤</span><span class="st"></span></button>
+  <div class="presets" id="presets">
+    <button class="chipbtn" data-preset="half">5:5</button>
+    <button class="chipbtn" data-preset="slides">교안 75</button>
+    <button class="chipbtn" data-preset="practice">실습 75</button>
+    <button class="chipbtn" data-preset="slidesFull">교안 전체</button>
+    <button class="chipbtn" data-preset="practiceFull">실습 전체</button>
+  </div>
+</nav>
+
+<div class="sheetbg" id="sheetBg"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept="application/pdf,image/*" multiple hidden>
+<input type="file" id="videoInput" accept="video/*" hidden>
+
+<script>
+(function(){
+'use strict';
+
+/* ══ 0. 조용한 실행 — 어떤 오류도 화면에 띄우지 않는다 ══════════ */
+var log = [];
+function note(where, err){
+  try{
+    log.push({ w:where, m:String((err && (err.message || err.name)) || err) });
+    if(log.length > 60) log.shift();
+    if(window.console && console.warn) console.warn('[studio]', where, err);
+  }catch(e){}
+}
+function swallow(e){
+  try{
+    note('전역', (e && (e.error || e.message || e.reason)) || e);
+    if(e && e.preventDefault) e.preventDefault();
+  }catch(x){}
+  return true;
+}
+try{ window.addEventListener('error', swallow, true); }catch(e){}
+try{ window.addEventListener('unhandledrejection', swallow, false); }catch(e){}
+
+function guard(where, fn){
+  return function(){
+    try{
+      var r = fn.apply(this, arguments);
+      if(r && typeof r.then === 'function'){ r.then(null, function(err){ note(where, err); }); }
+      return r;
+    }catch(err){ note(where, err); }
+  };
+}
+function on(el, type, fn, opts){
+  if(!el || !el.addEventListener) return;
+  try{ el.addEventListener(type, guard((el.id || el.className || 'el') + '.' + type, fn), opts); }
+  catch(e){ note('bind ' + type, e); }
+}
+function $ (s, r){ try{ return (r || document).querySelector(s); }catch(e){ return null; } }
+function $$(s, r){ try{ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }catch(e){ return []; } }
+function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+function toggleBest(sel, want){
+  var el = typeof sel === 'string' ? $(sel) : sel;
+  if(!el) return null;
+  if(want === undefined) el.classList.toggle('on');
+  else el.classList.toggle('on', !!want);
+  return el;
+}
+
+/* ══ 1. 화면 높이 고정 (웹뷰에서 위아래 흔들림 방지) ═══════════ */
+function setAppHeight(){
+  try{
+    var vv = window.visualViewport;
+    var h = (vv && vv.height) ? vv.height : window.innerHeight;
+    if(h && h > 140) document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+  }catch(e){ note('height', e); }
+}
+setAppHeight();
+
+/* ══ 2. 이 기기에서 되는 것 / 안 되는 것 ═══════════════════════ */
+var cap = { cam:false, screen:false, rec:false, secure:true, file:false };
+try{ cap.cam = !!(navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function'); }catch(e){}
+try{ cap.screen = !!(navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function'); }catch(e){}
+try{ cap.rec = (typeof window.MediaRecorder === 'function'); }catch(e){}
+try{ cap.secure = (window.isSecureContext !== false); }catch(e){ cap.secure = true; }
+try{ cap.file = !!(window.URL && typeof URL.createObjectURL === 'function'); }catch(e){}
+
+var store = {
+  get:function(k, d){ try{ var v = localStorage.getItem('ls.' + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set:function(k, v){ try{ localStorage.setItem('ls.' + k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* 부드러운 상태 배지 — 빨간 에러 대신 조용한 안내 */
+var badgeT = 0;
+function softBadge(html, ms){
+  var el = $('#softBadge');
+  if(!el) return;
+  try{
+    el.innerHTML = html;
+    el.classList.add('on');
+    clearTimeout(badgeT);
+    badgeT = setTimeout(function(){ el.classList.remove('on'); }, ms || 5200);
+  }catch(e){ note('badge', e); }
+}
+on($('#softBadge'), 'click', function(){ try{ this.classList.remove('on'); }catch(e){} });
+
+var toastT = 0;
+function toast(msg){
+  var t = $('#toast');
+  if(!t) return;
+  try{
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+  }catch(e){ note('toast', e); }
+}
+
+/* ══ 3. 요소 ══════════════════════════════════════════════════ */
+var stage      = $('#stage'),
+    stagewrap  = $('#stagewrap'),
+    paneA      = $('#paneA'),
+    paneB      = $('#paneB'),
+    splitter   = $('#splitter'),
+    deckWrap   = $('#deckWrap'),
+    deck       = $('#deck'),
+    slideBody  = $('#slideBody'),
+    dashWrap   = $('#dashWrap'),
+    dash       = $('#dash'),
+    pracBody   = $('#pracBody'),
+    face       = $('#face'),
+    faceChip   = $('#faceChip'),
+    faceVideo  = $('#faceVideo'),
+    ink        = $('#ink'),
+    laserLayer = $('#laserLayer'),
+    laserDot   = $('#laserDot'),
+    sheet      = $('#sheet'),
+    sheetBg    = $('#sheetBg');
+
+var inkCtx = null;
+try{ inkCtx = ink ? ink.getContext('2d') : null; }catch(e){ note('ink', e); }
+
+/* ══ 4. 상태 ══════════════════════════════════════════════════ */
+var st = {
+  mode: store.get('mode', 'auto'),
+  fill: !!store.get('fill', false),
+  split: clamp(store.get('split', .5) || .5, 0, 1),
+  pip: null,
+  axis: 'col',
+  faceSize: store.get('faceSize', 'm'),
+  faceShape: store.get('faceShape', 'circle'),
+  faceHidden: !!store.get('faceHidden', false),
+  faceCX: store.get('faceCX', .84) || .84,
+  faceCY: store.get('faceCY', .74) || .74,
+  page: 0,
+  src: 'sample',            /* sample | images | pdf | url | video */
+  practice: 'sample',       /* sample | screen | url | video */
+  pen: false, laser: false, cam: false,
+  strokes: {},
+  images: [],
+  pdfUrl: '',
+  pdfPage: 1,
+  slideUrl: '',
+  practiceUrl: '',
+  pipPos: null,
+  recording: false
+};
+var SPLIT_PX = 20;          /* 분할선 두께(px) — 손가락으로 잡기 쉽게 */
+
+/* ══ 5. 레이아웃 ══════════════════════════════════════════════ */
+function stageAspect(){
+  if(st.mode === 'portrait') return 9 / 16;
+  if(st.mode === 'landscape') return 16 / 9;
+  return 0;
+}
+function layoutStage(){
+  try{
+    if(!stagewrap || !stage) return;
+    var cs = getComputedStyle(stagewrap);
+    var w = stagewrap.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    var h = stagewrap.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    if(!(w > 0) || !(h > 0)) return;
+    var ar = stageAspect();
+    var W = w, H = h;
+    if(!st.fill && ar){
+      if(w / h > ar){ H = h; W = h * ar; } else { W = w; H = w / ar; }
+    }
+    stage.style.width = Math.max(80, Math.round(W)) + 'px';
+    stage.style.height = Math.max(80, Math.round(H)) + 'px';
+    stage.classList.toggle('tight', W < 520 && H < 360);
+
+    var hint = $('#stageHint');
+    if(hint){
+      if((W < w - 3 || H < h - 3) && st.mode !== 'auto'){
+        hint.innerHTML = (st.mode === 'landscape'
+          ? '가로 16:9 미리보기 · ⤢ 를 누르면 지금 화면에 꽉 채웁니다.'
+          : '세로 9:16 미리보기 · ⤢ 를 누르면 지금 화면에 꽉 채웁니다.');
+      } else { hint.innerHTML = ''; }
+    }
+
+    var tall;
+    if(st.mode === 'auto' || st.fill) tall = (W / H) < 1.06;
+    else tall = (st.mode === 'portrait');
+    st.axis = tall ? 'col' : 'row';
+    stage.classList.toggle('col', tall);
+    stage.classList.toggle('row', !tall);
+    var lab = $('#axisLabel');
+    if(lab) lab.textContent = (tall ? '세로 분할' : '가로 분할') + (st.mode === 'auto' ? ' · 자동' : (st.fill ? ' · 화면 맞춤' : ''));
+    applyLayout();
+  }catch(e){ note('layoutStage', e); }
+}
+function applyLayout(){
+  try{
+    if(!stage || !paneA || !paneB) return;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var axis = st.axis;
+    if(st.pip){
+      var main  = (st.pip === 'practice') ? paneA : paneB;
+      var pipEl = (st.pip === 'practice') ? paneB : paneA;
+      paneA.classList.remove('pip'); paneB.classList.remove('pip');
+      pipEl.classList.add('pip');
+      main.style.flex = '1 1 auto'; main.style.width = ''; main.style.height = '';
+      main.style.left = ''; main.style.top = '';   /* 다른 쪽이 PIP 였을 때 남은 위치 제거 */
+      pipEl.style.flex = 'none';
+      if(splitter) splitter.classList.add('hidden');
+      placePip(pipEl);
+    } else {
+      paneA.classList.remove('pip'); paneB.classList.remove('pip');
+      /* 파이프 창에서 돌아올 때 남아 있는 left/top 을 반드시 지운다 */
+      paneA.style.left = ''; paneA.style.top = '';
+      paneB.style.left = ''; paneB.style.top = '';
+      if(splitter) splitter.classList.remove('hidden');
+      var total = (axis === 'col' ? H : W) - SPLIT_PX;
+      var a = Math.round(clamp(st.split, 0, 1) * total);
+      if(axis === 'col'){
+        paneA.style.height = a + 'px'; paneA.style.width = '100%';
+        paneB.style.height = 'auto';   paneB.style.width = '100%';
+      } else {
+        paneA.style.width = a + 'px';  paneA.style.height = '100%';
+        paneB.style.width = 'auto';    paneB.style.height = '100%';
+      }
+      paneA.style.flex = '0 0 auto';
+      paneB.style.flex = '1 1 0';
+    }
+    scaleDeck(); scaleDash(); placeFace();
+  }catch(e){ note('applyLayout', e); }
+}
+function placePip(el){
+  try{
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var pw, ph;
+    if(st.axis === 'col'){ pw = clamp(W * 0.42, 120, 300); ph = clamp(H * 0.3, 100, 260); }
+    else { pw = clamp(W * 0.32, 130, 340); ph = clamp(H * 0.52, 110, 320); }
+    if(!st.pipPos) st.pipPos = { x: 10, y: Math.max(0, H - ph - 10) };
+    st.pipPos.x = clamp(st.pipPos.x, 0, Math.max(0, W - pw));
+    st.pipPos.y = clamp(st.pipPos.y, 0, Math.max(0, H - ph));
+    el.style.width = Math.round(pw) + 'px';
+    el.style.height = Math.round(ph) + 'px';
+    el.style.left = Math.round(st.pipPos.x) + 'px';
+    el.style.top = Math.round(st.pipPos.y) + 'px';
+  }catch(e){ note('placePip', e); }
+}
+function scaleDeck(){
+  try{
+    if(!slideBody || !deckWrap || !deck) return;
+    var w = slideBody.clientWidth, h = slideBody.clientHeight;
+    var k = Math.min(w / 1280, h / 720);
+    if(!isFinite(k) || k <= 0) return;
+    deckWrap.style.width = Math.round(1280 * k) + 'px';
+    deckWrap.style.height = Math.round(720 * k) + 'px';
+    deck.style.transform = 'scale(' + k + ')';
+    sizeInk(); drawInk();
+  }catch(e){ note('scaleDeck', e); }
+}
+function scaleDash(){
+  try{
+    if(!pracBody || !dashWrap || !dash) return;
+    var w = pracBody.clientWidth, h = pracBody.clientHeight;
+    var k = Math.min(w / 1280, h / 800);
+    if(!isFinite(k) || k <= 0) return;
+    dashWrap.style.width = Math.round(1280 * k) + 'px';
+    dashWrap.style.height = Math.round(800 * k) + 'px';
+    dash.style.transform = 'scale(' + k + ')';
+  }catch(e){ note('scaleDash', e); }
+}
+function sizeInk(){
+  try{
+    if(!ink || !inkCtx || !deckWrap) return;
+    var w = deckWrap.clientWidth, h = deckWrap.clientHeight;
+    var dpr = window.devicePixelRatio || 1;
+    ink.width = Math.max(1, Math.round(w * dpr));
+    ink.height = Math.max(1, Math.round(h * dpr));
+    ink.style.width = w + 'px'; ink.style.height = h + 'px';
+    inkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }catch(e){ note('sizeInk', e); }
+}
+function sizeLaserHi(){
+  try{
+    if(!laserDot || !deckWrap) return;
+    var k = deckWrap.clientWidth / 1280;
+    var s = clamp(18 * k * 2.2, 12, 26);
+    laserDot.style.width = s + 'px'; laserDot.style.height = s + 'px';
+    laserDot.style.margin = (-s / 2) + 'px 0 0 ' + (-s / 2) + 'px';
+  }catch(e){ note('laser', e); }
+}
+
+var animT = 0;
+function withAnim(fn){
+  try{
+    stage.classList.add('anim');
+    fn();
+    clearTimeout(animT);
+    animT = setTimeout(function(){ stage.classList.remove('anim'); }, 280);
+  }catch(e){ note('anim', e); fn(); }
+}
+
+/* ══ 6. 드래그 엔진 (분할선 · 얼굴 · 작은 창) ══════════════════ */
+var drag = null, locks = 0;
+function lockScroll(onOff){
+  try{
+    locks = Math.max(0, locks + (onOff ? 1 : -1));
+    var lock = locks > 0;
+    document.documentElement.classList.toggle('noscroll', lock);
+    document.body.classList.toggle('noscroll', lock);
+    document.body.classList.toggle('dragging', lock);
+  }catch(e){ note('lock', e); }
+}
+function blockTouch(e){
+  if(locks > 0 && e.cancelable){ try{ e.preventDefault(); }catch(x){} }
+}
+try{ document.addEventListener('touchmove', blockTouch, { passive:false }); }catch(e){ try{ document.addEventListener('touchmove', blockTouch, false); }catch(x){} }
+
+function ptOf(e){
+  try{
+    if(e.touches && e.touches.length) return { x:e.touches[0].clientX, y:e.touches[0].clientY };
+    if(e.changedTouches && e.changedTouches.length) return { x:e.changedTouches[0].clientX, y:e.changedTouches[0].clientY };
+    if(typeof e.clientX === 'number') return { x:e.clientX, y:e.clientY };
+  }catch(err){}
+  return null;
+}
+function famOf(e){ return (e.type && e.type.indexOf('touch') === 0) ? 't' : 'p'; }
+
+function dragStart(kind, e, extra){
+  if(drag) return;
+  var p = ptOf(e);
+  if(!p) return;
+  if(e.button != null && e.button > 0) return;
+  drag = { kind:kind, fam:famOf(e), x0:p.x, y0:p.y, moved:0, extra:extra || {} };
+  try{ stage.classList.remove('anim'); }catch(err){}
+  lockScroll(true);
+  if(kind === 'split' && splitter) splitter.classList.add('hot');
+  if(kind === 'face' && face) face.classList.add('dragging');
+  if(e.cancelable) e.preventDefault();
+  if(e.stopPropagation) e.stopPropagation();
+}
+function splitTo(cx, cy){
+  try{
+    var r = stage.getBoundingClientRect();
+    var f = (st.axis === 'col') ? (cy - r.top) / (r.height || 1) : (cx - r.left) / (r.width || 1);
+    st.split = clamp(f, .1, .9);
+    applyLayout(); updatePresetUI();
+  }catch(e){ note('splitTo', e); }
+}
+function faceTo(cx, cy){
+  try{
+    var W = stage.clientWidth || 1, H = stage.clientHeight || 1;
+    st.faceCX = clamp(drag.extra.cx + (cx - drag.x0) / W, 0, 1);
+    st.faceCY = clamp(drag.extra.cy + (cy - drag.y0) / H, 0, 1);
+    placeFace();
+  }catch(e){ note('faceTo', e); }
+}
+function pipTo(cx, cy){
+  try{
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var el = drag.extra.el;
+    if(!el) return;
+    var w = el.offsetWidth, h = el.offsetHeight;
+    st.pipPos = {
+      x: clamp(drag.extra.ox + (cx - drag.x0), 0, Math.max(0, W - w)),
+      y: clamp(drag.extra.oy + (cy - drag.y0), 0, Math.max(0, H - h))
+    };
+    el.style.left = Math.round(st.pipPos.x) + 'px';
+    el.style.top = Math.round(st.pipPos.y) + 'px';
+  }catch(e){ note('pipTo', e); }
+}
+function dragMove(e){
+  if(!drag) return;
+  if(famOf(e) !== drag.fam) return;
+  var p = ptOf(e);
+  if(!p) return;
+  if(e.cancelable) e.preventDefault();
+  if(Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) > 3) drag.moved = 1;
+  if(drag.kind === 'split') splitTo(p.x, p.y);
+  else if(drag.kind === 'face') faceTo(p.x, p.y);
+  else if(drag.kind === 'pip') pipTo(p.x, p.y);
+}
+function dragEnd(){
+  if(!drag) return;
+  var d = drag;
+  drag = null;
+  lockScroll(false);
+  try{ if(splitter) splitter.classList.remove('hot'); }catch(e){}
+  try{ if(face) face.classList.remove('dragging'); }catch(e){}
+  if(d.kind === 'split') store.set('split', st.split);
+  else if(d.kind === 'face'){
+    store.set('faceCX', st.faceCX); store.set('faceCY', st.faceCY);
+    if(d.moved) showChip(3200);
+  }
+}
+try{
+  document.addEventListener('pointermove', dragMove, { passive:false });
+  document.addEventListener('pointerup', dragEnd);
+  document.addEventListener('pointercancel', dragEnd);
+  document.addEventListener('touchmove', dragMove, { passive:false });
+  document.addEventListener('touchend', dragEnd, { passive:false });
+  document.addEventListener('touchcancel', dragEnd, { passive:false });
+  window.addEventListener('blur', dragEnd);
+}catch(e){ note('drag bind', e); }
+
+on(splitter, 'pointerdown', function(e){ if(st.pip) return; dragStart('split', e); });
+on(splitter, 'touchstart', function(e){ if(st.pip) return; dragStart('split', e); }, { passive:false });
+on(splitter, 'mousedown',  function(e){ dragStart('split', e); });
+
+/* ── 작은 창(PIP) 이동 ── */
+function pipTarget(e){
+  try{
+    var t = e.target;
+    if(!t || !t.closest) return null;
+    var p = t.closest('.pane.pip');
+    if(!p) return null;
+    if(t.closest('.tb') && !t.closest('[data-restore]')) return null;
+    if(!t.closest('.p-head')) return null;
+    return p;
+  }catch(err){ return null; }
+}
+on(stage, 'pointerdown', function(e){
+  var p = pipTarget(e);
+  if(!p) return;
+  dragStart('pip', e, { el:p, ox:st.pipPos ? st.pipPos.x : 0, oy:st.pipPos ? st.pipPos.y : 0 });
+});
+on(stage, 'touchstart', function(e){
+  var p = pipTarget(e);
+  if(!p) return;
+  dragStart('pip', e, { el:p, ox:st.pipPos ? st.pipPos.x : 0, oy:st.pipPos ? st.pipPos.y : 0 });
+}, { passive:false });
+
+/* ══ 7. 비율 프리셋 ═══════════════════════════════════════════ */
+function setPreset(name){
+  try{
+    stage.classList.remove('anim');
+    st.pip = null;
+    st.pipPos = null;
+    if(name === 'half') st.split = .5;
+    else if(name === 'slides') st.split = .75;
+    else if(name === 'practice') st.split = .25;
+    else if(name === 'slidesFull'){ st.split = 1; st.pip = 'practice'; }
+    else if(name === 'practiceFull'){ st.split = 0; st.pip = 'slides'; }
+    store.set('split', st.split);
+    withAnim(function(){ applyLayout(); });
+    updatePresetUI();
+    if(st.pip) toast(st.pip === 'practice' ? '실습 화면을 작은 창으로 띄웠습니다' : '교안을 작은 창으로 띄웠습니다');
+  }catch(e){ note('preset', e); }
+}
+function updatePresetUI(){
+  try{
+    var cur = 'none';
+    if(st.pip === 'practice') cur = 'slidesFull';
+    else if(st.pip === 'slides') cur = 'practiceFull';
+    else if(Math.abs(st.split - .5) < .02) cur = 'half';
+    else if(Math.abs(st.split - .75) < .02) cur = 'slides';
+    else if(Math.abs(st.split - .25) < .02) cur = 'practice';
+    $$('#presets .chipbtn').forEach(function(b){ b.classList.toggle('on', b.dataset.preset === cur); });
+  }catch(e){ note('presetUI', e); }
+}
+$$('#presets .chipbtn').forEach(function(b){
+  on(b, 'click', function(){ setPreset(b.dataset.preset); });
+});
+$$('[data-restore]').forEach(function(b){
+  on(b, 'click', function(){ setPreset('half'); });
+});
+
+/* ══ 8. 모드 / 꽉 채우기 ══════════════════════════════════════ */
+$$('#modeSeg button').forEach(function(b){
+  on(b, 'click', function(){
+    st.mode = b.dataset.mode;
+    store.set('mode', st.mode);
+    $$('#modeSeg button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    layoutStage();
+  });
+});
+on($('#btnFill'), 'click', function(){
+  st.fill = !st.fill;
+  store.set('fill', st.fill);
+  this.classList.toggle('on', st.fill);
+  layoutStage();
+  toast(st.fill ? '화면에 꽉 채웠습니다' : '미리보기 비율로 돌아왔습니다');
+});
+
+/* ══ 9. 교안(슬라이드) ════════════════════════════════════════ */
+var sampleSlides = $$('#deckSlides .slide');
+var pageNum = $('#pageNum'), btnPrev = $('#btnPrev'), btnNext = $('#btnNext');
+
+function slideCount(){
+  if(st.src === 'sample') return sampleSlides.length;
+  if(st.src === 'images') return st.images.length;
+  if(st.src === 'pdf') return 0;
+  return 1;
+}
+function setDeckLayer(){
+  $$('#deck .layer').forEach(function(l){ l.classList.remove('on'); });
+  var map = { sample:'#deckSlides', images:'#deckImg', pdf:'#deckPdf', url:'#deckUrl', video:'#deckVideo' };
+  var sel = map[st.src];
+  if(sel){ var el = $(sel); if(el) el.classList.add('on'); }
+}
+function renderSlides(){
+  try{
+    setDeckLayer();
+    sampleSlides.forEach(function(s, i){ s.classList.toggle('on', st.src === 'sample' && i === st.page); });
+    if(st.src === 'images'){
+      var im = st.images[st.page];
+      var img = $('#imgSlide');
+      if(im && img) img.src = im.url;
+    }
+    if(st.src === 'pdf' && st.pdfUrl){
+      var pf = $('#pdfFrame');
+      if(pf) pf.src = st.pdfUrl + '#page=' + st.pdfPage + '&zoom=page-fit&toolbar=0';
+    }
+    var n = slideCount();
+    if(pageNum){
+      if(st.src === 'pdf') pageNum.textContent = 'p.' + st.pdfPage;
+      else if(st.src === 'video') pageNum.textContent = '동영상';
+      else pageNum.textContent = (Math.min(st.page, Math.max(0, n - 1)) + 1) + '/' + Math.max(1, n);
+    }
+    drawInk(); updateSlideNote();
+  }catch(e){ note('renderSlides', e); }
+}
+function goPage(delta){
+  try{
+    if(st.src === 'pdf'){
+      st.pdfPage = Math.max(1, st.pdfPage + delta);
+      renderSlides(); return;
+    }
+    if(st.src === 'video'){ return; }
+    var n = slideCount();
+    if(n < 2){ if(delta) toast('이 교안은 한 장짜리입니다'); return; }
+    st.page = (st.page + delta + n) % n;
+    renderSlides();
+  }catch(e){ note('goPage', e); }
+}
+on(btnPrev, 'click', function(){ goPage(-1); });
+on(btnNext, 'click', function(){ goPage(1); });
+
+/* 교안 좌우 스와이프 */
+var swipe = null;
+on(deckWrap, 'pointerdown', function(e){
+  if(st.pen || st.laser) return;
+  var p = ptOf(e); if(!p) return;
+  swipe = { x:p.x, y:p.y };
+});
+on(deckWrap, 'pointerup', function(e){
+  if(!swipe) return;
+  var p = ptOf(e);
+  var s = swipe; swipe = null;
+  if(!p) return;
+  var dx = p.x - s.x, dy = p.y - s.y;
+  if(Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.5) goPage(dx < 0 ? 1 : -1);
+});
+
+/* 교안 파일 */
+var fileInput = $('#fileInput');
+on($('#btnFile'), 'click', function(){
+  openSheet(
+    '<h3>교안 불러오기</h3>' +
+    '<p class="lead">PDF·이미지·동영상 중 무엇이든 이 화면에 띄울 수 있습니다. 동영상은 폰에서도 바로 재생됩니다.</p>' +
+    '<div class="row"><button class="btn pri" data-act="pickfile">📕 PDF·이미지</button>' +
+    '<button class="btn" data-act="pickvideo-slides">🎬 동영상</button></div>' +
+    '<div class="row"><button class="btn" data-act="sample">샘플 교안으로</button></div>' +
+    '<div class="hr"></div>' +
+    '<p class="tiny">PDF는 PC 크롬에서 가장 정확합니다. 폰에서는 PDF가 비어 보이면 이미지로 내보내 올리세요.</p>'
+  );
+});
+on(fileInput, 'change', function(e){
+  try{
+    var files = Array.prototype.slice.call(e.target.files || []);
+    if(!files.length) return;
+    pauseSlideVideo();
+    st.images.forEach(function(o){ try{ URL.revokeObjectURL(o.url); }catch(err){} });
+    st.images = [];
+    var pdf = files.filter(function(f){ return f.type === 'application/pdf' || /\.pdf$/i.test(f.name); })[0];
+    if(pdf){
+      st.pdfUrl = URL.createObjectURL(pdf);
+      st.pdfPage = 1; st.src = 'pdf'; st.page = 0; st.strokes = {};
+      renderSlides(); closeSheet();
+      toast('PDF 교안을 열었습니다 · ' + pdf.name);
+    } else {
+      st.images = files.filter(function(f){ return /^image\//.test(f.type); }).map(function(f){
+        return { url: URL.createObjectURL(f), name: f.name };
+      });
+      if(!st.images.length){ softBadge('이미지 파일이 아닙니다'); return; }
+      st.src = 'images'; st.page = 0; st.strokes = {};
+      renderSlides(); closeSheet();
+      toast('교안 ' + st.images.length + '장을 열었습니다');
+    }
+  }catch(err){ note('fileInput', err); }
+  finally{ try{ e.target.value = ''; }catch(x){} }
+});
+
+/* 교안 URL */
+on($('#btnSlideUrl'), 'click', function(){
+  openSheet(
+    '<h3>웹 페이지를 교안으로</h3>' +
+    '<p class="lead">발표 자료나 웹 문서 주소를 넣으면 교안 자리에 표시합니다.</p>' +
+    '<input type="url" id="inpSlideUrl" placeholder="https://" value="' + (st.slideUrl || '') + '">' +
+    '<div class="row"><button class="btn pri" data-act="slideurl">열기</button>' +
+    '<button class="btn" data-act="sample">샘플 교안</button></div>' +
+    '<div class="hr"></div>' +
+    '<p class="tiny">폰 앱 안에서는 외부 페이지가 막혀 비어 보일 수 있습니다. 그때는 링크를 눌러 크롬에서 여세요.</p>'
+  );
+  setTimeout(function(){ var i = $('#inpSlideUrl'); if(i && i.focus) i.focus(); }, 260);
+});
+
+/* 교안 메모 */
+function updateSlideNote(){
+  try{
+    var noteEl = $('#slideNote');
+    if(!noteEl) return;
+    var html = '';
+    if(st.src === 'pdf'){
+      var pu = String(st.pdfUrl || '').replace(/"/g, '%22');
+      html = '<div><b>PDF 교안</b> · 페이지 ' + st.pdfPage + '. 비어 보이면 이 기기에 PDF 뷰어가 없는 것입니다 — <a href="' + pu + '" target="_blank" rel="noreferrer">새 창에서 열기 ↗</a></div><button class="x" data-note="close">✕</button>';
+    } else if(st.src === 'url'){
+      var su = String(st.slideUrl || '').replace(/"/g, '%22');
+      html = '<div><b>웹 교안</b> · 화면이 비어 있으면 이 기기에서 외부 페이지가 막힌 것입니다. <a href="' + su + '" target="_blank" rel="noreferrer">새로 열기 ↗</a></div><button class="x" data-note="close">✕</button>';
+    }
+    noteEl.innerHTML = html;
+    noteEl.classList.toggle('on', !!html);
+  }catch(e){ note('note', e); }
+}
+on($('#slideNote'), 'click', function(e){
+  if(e.target && e.target.dataset && e.target.dataset.note === 'close'){ this.classList.remove('on'); }
+});
+
+/* 형광펜 */
+function inkKey(){ return st.src + ':' + (st.src === 'pdf' ? st.pdfPage : st.page); }
+function inkScale(){ return (deckWrap ? deckWrap.clientWidth : 0) / 1280; }
+function drawInk(){
+  try{
+    if(!inkCtx || !deckWrap) return;
+    var w = deckWrap.clientWidth, h = deckWrap.clientHeight;
+    if(!w || !h) return;
+    inkCtx.clearRect(0, 0, w, h);
+    var arr = st.strokes[inkKey()] || [];
+    arr.forEach(function(s){
+      var k = inkScale();
+      inkCtx.beginPath();
+      inkCtx.strokeStyle = s.color; inkCtx.lineWidth = Math.max(1, s.width * k);
+      inkCtx.lineCap = 'round'; inkCtx.lineJoin = 'round';
+      if(s.pts.length === 1){
+        var p0 = s.pts[0];
+        inkCtx.arc(p0[0] * k, p0[1] * k, Math.max(1, s.width * k / 2), 0, Math.PI * 2);
+        inkCtx.fillStyle = s.color; inkCtx.fill();
+      } else {
+        s.pts.forEach(function(p, i){
+          var x = p[0] * k, y = p[1] * k;
+          if(i === 0) inkCtx.moveTo(x, y); else inkCtx.lineTo(x, y);
+        });
+        inkCtx.stroke();
+      }
+    });
+  }catch(e){ note('drawInk', e); }
+}
+var curStroke = null;
+function inkPoint(e){
+  var p = ptOf(e) || { x:0, y:0 };
+  var r = ink.getBoundingClientRect();
+  return [ (p.x - r.left) / (r.width || 1) * 1280, (p.y - r.top) / (r.height || 1) * 720 ];
+}
+on(ink, 'pointerdown', function(e){
+  if(!st.pen) return;
+  var key = inkKey();
+  if(!st.strokes[key]) st.strokes[key] = [];
+  curStroke = { color:'rgba(255,214,64,.42)', width:26, pts:[ inkPoint(e) ] };
+  st.strokes[key].push(curStroke);
+  drawInk();
+  e.preventDefault();
+});
+on(ink, 'pointermove', function(e){
+  if(!curStroke) return;
+  curStroke.pts.push(inkPoint(e));
+  drawInk();
+  e.preventDefault();
+});
+on(ink, 'pointerup', function(){ curStroke = null; });
+on(ink, 'pointercancel', function(){ curStroke = null; });
+
+function setPen(onOff){
+  st.pen = !!onOff;
+  if(st.pen) st.laser = false;
+  var bp = $('#btnPen'), bl = $('#btnLaser');
+  if(bp) bp.classList.toggle('on', st.pen);
+  if(bl) bl.classList.toggle('on', st.laser);
+  if(ink) ink.classList.toggle('act', st.pen);
+  if(laserLayer) laserLayer.classList.toggle('on', st.laser);
+  if(st.laser) toast('레이저 포인터 — 화면을 눌러 짚으세요');
+  if(st.pen) toast('형광펜 — 끌어서 표시하세요 (다시 누르면 끕니다)');
+}
+on($('#btnPen'), 'click', function(){ setPen(!st.pen); });
+on($('#btnLaser'), 'click', function(){
+  st.laser = !st.laser;
+  if(st.laser) st.pen = false;
+  var bp = $('#btnPen'), bl = $('#btnLaser');
+  if(bl) bl.classList.toggle('on', st.laser);
+  if(bp) bp.classList.toggle('on', st.pen);
+  if(ink) ink.classList.toggle('act', st.pen);
+  if(laserLayer) laserLayer.classList.toggle('on', st.laser);
+  if(st.laser) toast('레이저 포인터 — 화면을 눌러 짚으세요');
+});
+var trail = [], laserRAF = 0;
+try{
+  if(laserLayer){
+    for(var ti = 0; ti < 5; ti++){
+      var d = document.createElement('div');
+      d.className = 'l-trail'; d.style.opacity = '0';
+      laserLayer.appendChild(d);
+      trail.push({ el:d, x:0, y:0 });
+    }
+  }
+}catch(e){ note('trail', e); }
+function laserMove(e){
+  try{
+    if(!st.laser || !laserLayer || !laserDot) return;
+    var p = ptOf(e); if(!p) return;
+    var r = laserLayer.getBoundingClientRect();
+    var x = p.x - r.left, y = p.y - r.top;
+    laserDot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    trail.unshift({ x:x, y:y });
+    trail.length = Math.min(trail.length, 6);
+    trail.forEach(function(t, i){
+      if(t.el){
+        t.el.style.transform = 'translate(' + t.x + 'px,' + t.y + 'px)';
+        t.el.style.opacity = String(Math.max(0, 0.5 - i * 0.09));
+      }
+    });
+  }catch(err){ note('laserMove', err); }
+}
+on(laserLayer, 'pointerdown', function(e){ laserMove(e); e.preventDefault(); });
+on(laserLayer, 'pointermove', function(e){ laserMove(e); });
+on(laserLayer, 'pointerleave', function(){
+  trail.forEach(function(t){ if(t.el) t.el.style.opacity = '0'; });
+});
+
+/* ══ 10. 동영상 파일 — 폰에서도 바로 재생 ═════════════════════ */
+var videoInput = $('#videoInput');
+var vid = { url:'', name:'', target:'practice' };
+
+function pickVideo(target){
+  if(!videoInput){
+    softBadge('이 화면에서는 파일 선택이 열리지 않습니다');
+    return;
+  }
+  vid.target = target;
+  try{ videoInput.value = ''; }catch(e){}
+  clearTimeout(toastT);
+  try{ videoInput.click(); }
+  catch(err){ softBadge('파일 선택을 열지 못했습니다 · 다시 눌러 주세요'); }
+}
+on($('#btnVideo'), 'click', function(){ pickVideo('practice'); });
+
+on(videoInput, 'change', function(e){
+  try{
+    var f = (e.target.files && e.target.files[0]) || null;
+    if(!f) return;
+    if(!/^video\//.test(f.type) && !/\.(mp4|webm|mov|m4v|mkv|avi|ogv)$/i.test(f.name)){
+      softBadge('동영상 파일이 아닙니다 · MP4 파일을 골라 주세요');
+      return;
+    }
+    if(vid.url){ try{ URL.revokeObjectURL(vid.url); }catch(x){} }
+    vid.url = URL.createObjectURL(f);
+    vid.name = f.name;
+    if(vid.target === 'slides') openSlideVideo(); else openPracticeVideo();
+  }catch(err){ note('video change', err); }
+  finally{ try{ e.target.value = ''; }catch(x){} }
+});
+
+function openPracticeVideo(){
+  var v = $('#pracVideo');
+  if(!v){ softBadge('동영상 화면을 찾지 못했습니다'); return; }
+  try{
+    v.src = vid.url;
+    v.currentTime = 0;
+    v.muted = true;
+    var pr = v.play();
+    if(pr && pr.then) pr.then(null, function(){ note('pracVideo.play'); });
+  }catch(err){ note('pracVideo', err); }
+  var nm = $('#pracVideoName');
+  if(nm) nm.textContent = vid.name;
+  setPractice('video');
+  softBadge('동영상을 열었습니다 · 화면의 <b>🔊</b>를 눌러 소리를 켜세요', 4200);
+}
+function closePracticeVideo(){
+  var v = $('#pracVideo');
+  try{ if(v){ v.pause(); v.removeAttribute('src'); v.load(); } }catch(e){}
+  if(st.practice === 'video') setPractice('sample');
+}
+on($('#btnPracVideoClose'), 'click', closePracticeVideo);
+
+function openSlideVideo(){
+  var v = $('#slideVideo');
+  if(!v){ softBadge('동영상 자리를 찾지 못했습니다'); return; }
+  try{
+    v.src = vid.url;
+    v.muted = true;
+    var pr = v.play();
+    if(pr && pr.then) pr.then(null, function(){ note('slideVideo.play'); });
+  }catch(err){ note('slideVideo', err); }
+  st.src = 'video'; st.page = 0;
+  renderSlides(); closeSheet();
+  softBadge('교안 자리에 동영상을 띄웠습니다 · 🔊로 소리를 켜세요', 3800);
+}
+function pauseSlideVideo(){
+  try{ var v = $('#slideVideo'); if(v){ v.pause(); } }catch(e){}
+}
+
+/* ══ 11. 실습 화면 ════════════════════════════════════════════ */
+function setPractice(mode){
+  try{
+    st.practice = mode;
+    $$('[data-prac]').forEach(function(b){ b.classList.toggle('on', b.dataset.prac === mode); });
+    if(dashWrap) dashWrap.style.display = (mode === 'sample') ? '' : 'none';
+    toggleBest('#pracScreen', mode === 'screen');
+    toggleBest('#pracUrl', mode === 'url');
+    toggleBest('#pracVideoWrap', mode === 'video');
+    var bv = $('#btnVideo');
+    if(bv) bv.classList.toggle('on', mode === 'video');
+    if(mode === 'sample'){ scaleDash(); startLive(); }
+  }catch(e){ note('setPractice', e); }
+}
+$$('[data-prac]').forEach(function(b){
+  on(b, 'click', function(){
+    var m = b.dataset.prac;
+    if(m === 'screen'){ startScreenShare(); return; }
+    if(m === 'url'){ openPracticeUrlSheet(); return; }
+    stopScreenShare();
+    closePracticeVideo();
+    setPractice('sample');
+  });
+});
+function openPracticeUrlSheet(){
+  openSheet(
+    '<h3>실습 자리에 웹사이트 띄우기</h3>' +
+    '<p class="lead">실습할 사이트(대시보드·문서·AI 도구) 주소를 넣으세요.</p>' +
+    '<input type="url" id="inpPracUrl" placeholder="https://" value="' + (st.practiceUrl || '') + '">' +
+    '<div class="row"><button class="btn pri" data-act="pracurl">열기</button>' +
+    '<button class="btn" data-act="sample">샘플로</button></div>' +
+    '<div class="hr"></div>' +
+    '<p class="tiny">폰 앱에서는 외부 페이지가 막혀 비어 보일 수 있습니다. PC 크롬이나 폰 크롬에서 열면 그대로 보이고, 🖥 화면 공유를 쓰면 어떤 앱이든 실제 화면이 나옵니다.</p>'
+  );
+  setTimeout(function(){ var i = $('#inpPracUrl'); if(i && i.focus) i.focus(); }, 260);
+}
+function applyPracticeUrl(u){
+  if(!u) return;
+  if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  st.practiceUrl = u;
+  var fr = $('#pracFrame');
+  if(fr) fr.src = u;
+  var lb = $('#pracUrlLabel');
+  if(lb) lb.textContent = u.replace(/^https?:\/\//, '').slice(0, 48);
+  var lk = $('#pracOpenLink');
+  if(lk) lk.href = u;
+  setPractice('url');
+  closeSheet();
+}
+
+/* 화면 공유 */
+var screenStream = null;
+function startScreenShare(){
+  if(!cap.screen){
+    softBadge('이 기기에서는 화면 공유가 안 됩니다 · <b>PC 크롬</b>에서 열면 됩니다', 5200);
+    openSheet(
+      '<h3>화면 공유는 PC 크롬에서</h3>' +
+      '<p class="lead">폰 앱·폰 브라우저는 화면 공유 기능 자체를 막아 두었습니다. 같은 스튜디오를 PC 크롬에서 열면 화면·창·탭을 골라 띄울 수 있습니다.</p>' +
+      '<div class="row"><a class="btn pri" href="https://dkd90000.github.io/kimhyuk-blog-tool/studio/" target="_blank" rel="noreferrer">크롬에서 열기 ↗</a>' +
+      '<button class="btn" data-act="close">닫기</button></div>' +
+      '<div class="hr"></div>' +
+      '<p class="tiny">폰에서는 대신 <b>🎬 동영상 파일</b>을 실습 자리에 바로 재생할 수 있습니다.</p>'
+    );
+    return;
+  }
+  var p = null;
+  try{
+    p = navigator.mediaDevices.getDisplayMedia({ video:{ frameRate:30 }, audio:false });
+  }catch(err){ note('displayMedia', err); }
+  if(!p){ softBadge('화면 공유를 열지 못했습니다'); return; }
+  p.then(function(stream){
+    try{
+      screenStream = stream;
+      var v = $('#screenVideo');
+      if(v){ v.srcObject = stream; v.style.display = 'block'; }
+      var emp = $('#screenEmpty');
+      if(emp) emp.style.display = 'none';
+      setPractice('screen');
+      var tr = stream.getVideoTracks()[0];
+      if(tr && tr.addEventListener) tr.addEventListener('ended', stopScreenShare);
+      toast('화면 공유를 시작했습니다');
+    }catch(err){ note('screen on', err); }
+  }, function(err){
+    note('screen', err);
+    softBadge((err && err.name === 'NotAllowedError') ? '화면 공유를 취소했습니다' : '화면 공유를 열 수 없습니다 · PC 크롬에서 다시 시도해 주세요');
+  });
+}
+function stopScreenShare(){
+  try{
+    if(screenStream){ screenStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); screenStream = null; }
+    var v = $('#screenVideo');
+    if(v){ v.srcObject = null; v.style.display = 'none'; }
+    var emp = $('#screenEmpty');
+    if(emp) emp.style.display = '';
+  }catch(e){ note('stopScreen', e); }
+}
+on($('#btnScreenStop'), 'click', function(){ stopScreenShare(); if(st.practice === 'screen') setPractice('sample'); });
+on($('#btnScreenFit'), 'click', function(){ toggleBest('#pracScreen'); });
+on($('#btnPracUrlEdit'), 'click', function(){ openPracticeUrlSheet(); });
+
+/* ══ 12. 실습 대시보드 + 살아있는 표시 ════════════════════════ */
+var barsData = [
+  { h:420, t:'09' }, { h:610, t:'10' }, { h:890, t:'11' }, { h:1180, t:'12', pk:1 },
+  { h:1320, t:'13', pk:1 }, { h:1010, t:'14' }, { h:760, t:'15' }, { h:690, t:'16' },
+  { h:820, t:'17' }, { h:1240, t:'18', pk:1 }, { h:1680, t:'19', pk:1 }, { h:1960, t:'20', pk:1 },
+  { h:1480, t:'21' }, { h:980, t:'22' }
+];
+try{
+  var host = $('#dashBars');
+  if(host){
+    var html = '';
+    barsData.forEach(function(b){
+      var pct = Math.round(b.h / 1960 * 100);
+      html += '<div class="bar' + (b.pk ? ' pk' : '') + '"><i style="height:' + pct + '%"></i><span>' + b.t + '</span></div>';
+    });
+    host.innerHTML = html;
+  }
+}catch(e){ note('bars', e); }
+$$('#dashTabs button').forEach(function(b){
+  on(b, 'click', function(){
+    $$('#dashTabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    $$('.d-page').forEach(function(p){ p.classList.toggle('on', p.dataset.d === b.dataset.dpage); });
+  });
+});
+
+var askIdx = 0;
+var askReplies = [
+  '<b>결론: 주말 회전 +0.4회면 매출 +330만.</b><ul><li>근거① 토·일 12~13시 대기 32분(현장 3회 평균)</li><li>근거② 예약제 도입 시 회전 2.2회(경쟁 B 사례)</li><li>근거③ 좌석 84석 기준 테이블 21개</li></ul> 남는 이익은 약 +215만입니다.',
+  '<b>결론: 3.4만 세트는 객단가를 +6% 올리고 객수를 −3% 줄입니다.</b><ul><li>근거① 4인 방문 비중 58%</li><li>근거② 경쟁 3곳 세트 없음 → 차별 여지</li><li>근거③ 원가율 31% 유지 가능</li></ul> 순매출은 월 +96만으로 추정됩니다.',
+  '<b>결론: 배달은 저녁 21시 이후만 켜는 것이 안전합니다.</b><ul><li>근거① 홀 회전 피크와 시간대 중복 없음</li><li>근거② 포장 원가율 38%</li><li>근거③ 경쟁 A·B 모두 배달 운영</li></ul> 월 +180만, 다만 인건비 +60만을 함께 보세요.'
+];
+function dashAsk(){
+  try{
+    var inp = $('#dashAsk'), msgs = $('#chatMsgs');
+    if(!inp || !msgs) return;
+    var q = (inp.value || '').trim();
+    if(!q) return;
+    var qd = document.createElement('div'); qd.className = 'msg q'; qd.textContent = q; msgs.appendChild(qd);
+    var ad = document.createElement('div'); ad.className = 'msg a';
+    ad.innerHTML = askReplies[askIdx % askReplies.length]; askIdx++;
+    msgs.appendChild(ad);
+    inp.value = '';
+    while(msgs.children.length > 6){ msgs.removeChild(msgs.firstChild); }
+    msgs.scrollTop = msgs.scrollHeight;
+  }catch(e){ note('dashAsk', e); }
+}
+on($('#dashAskBtn'), 'click', dashAsk);
+on($('#dashAsk'), 'keydown', function(e){ if(e.key === 'Enter') dashAsk(); });
+
+/* 실시간 표시 — 캔버스 모션 */
+var live = { hist:[], raf:0, last:0 };
+function paintSpark(){
+  try{
+    var c = $('#liveSpark');
+    if(!c || !c.getContext) return;
+    var ctx = c.getContext('2d');
+    if(!ctx) return;
+    var w = c.clientWidth || 320, h = c.clientHeight || 34;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    if(c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)){
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var arr = live.hist;
+    if(arr.length < 2) return;
+    var step = w / (arr.length - 1);
+    var grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, 'rgba(47,212,184,.34)');
+    grad.addColorStop(1, 'rgba(47,212,184,0)');
+    ctx.beginPath();
+    arr.forEach(function(v, i){
+      var x = i * step, y = h - clamp(v, 0, 1) * (h - 4) - 2;
+      if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = '#2fd4b8'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+    var lx = w, ly = h - clamp(arr[arr.length - 1], 0, 1) * (h - 4) - 2;
+    ctx.beginPath(); ctx.arc(lx - 1.5, ly, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#8ff7e4'; ctx.fill();
+  }catch(e){ note('spark', e); }
+}
+function liveStep(ts){
+  try{
+    var ph = ts / 780;
+    var v = 0.52 + 0.3 * Math.sin(ph) + 0.11 * Math.sin(ph * 2.7 + 1.3) + 0.05 * Math.sin(ph * 5.1 + .4);
+    live.hist.push(v);
+    if(live.hist.length > 64) live.hist.shift();
+    paintSpark();
+    var cl = $('#liveClock');
+    if(cl){
+      var d = new Date();
+      cl.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
+    }
+  }catch(e){ note('liveStep', e); }
+}
+function liveLoop(ts){
+  try{
+    var visible = !document.hidden && st.practice === 'sample' && dashWrap && dashWrap.offsetParent !== null;
+    if(visible && ts - live.last > 110){ live.last = ts; liveStep(ts); }
+  }catch(e){}
+  requestAnimationFrame(liveLoop);
+}
+function startLive(){
+  try{ if(!live.raf){ live.raf = 1; requestAnimationFrame(liveLoop); } }catch(e){ note('startLive', e); }
+}
+
+/* ══ 13. 얼굴 PIP ═════════════════════════════════════════════ */
+function faceScale(){
+  var W = stage.clientWidth, H = stage.clientHeight;
+  var base = Math.min(W, H);
+  var f = st.faceSize === 's' ? .17 : st.faceSize === 'l' ? .36 : .25;
+  return clamp(base * f, 56, Math.min(W, H) * 0.86);
+}
+function placeFace(){
+  try{
+    if(!face || !stage) return;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var size = faceScale();
+    face.style.width = Math.round(size) + 'px';
+    face.style.height = Math.round(size) + 'px';
+    face.classList.toggle('rect', st.faceShape === 'rect');
+    var cx = clamp(st.faceCX * W, size / 2 + 4, Math.max(size / 2 + 4, W - size / 2 - 4));
+    var cy = clamp(st.faceCY * H, size / 2 + 4, Math.max(size / 2 + 4, H - size / 2 - 4));
+    face.style.left = Math.round(cx - size / 2) + 'px';
+    face.style.top = Math.round(cy - size / 2) + 'px';
+    face.classList.toggle('chip-up', cy + size / 2 + 64 > H);
+    requestAnimationFrame(positionChip);
+    sizeLaserHi();
+  }catch(e){ note('placeFace', e); }
+}
+function positionChip(){
+  try{
+    if(!face || !faceChip || !stage) return;
+    var W = stage.clientWidth;
+    var cw = faceChip.offsetWidth || 264;
+    var fw = face.offsetWidth || 60;
+    var cx = (parseFloat(face.style.left) || 0) + fw / 2;
+    var cc = clamp(cx, cw / 2 + 6, Math.max(cw / 2 + 6, W - cw / 2 - 6));
+    faceChip.style.left = Math.round(cc - (cx - fw / 2) - cw / 2) + 'px';
+  }catch(e){ note('chip', e); }
+}
+function showChip(ms){
+  try{
+    if(!face) return;
+    face.classList.add('showchip');
+    requestAnimationFrame(positionChip);
+    clearTimeout(face.__chipT);
+    if(ms) face.__chipT = setTimeout(function(){ face.classList.remove('showchip'); }, ms);
+  }catch(e){ note('showChip', e); }
+}
+document.body.classList.toggle('facehidden', st.faceHidden);
+if($('#btnFaceToggle')) $('#btnFaceToggle').classList.toggle('off', st.faceHidden);
+
+$$('[data-fs]').forEach(function(b){
+  b.classList.toggle('on', b.dataset.fs === st.faceSize);
+  on(b, 'click', function(){
+    st.faceSize = b.dataset.fs;
+    store.set('faceSize', st.faceSize);
+    $$('[data-fs]').forEach(function(x){ x.classList.toggle('on', x === b); });
+    placeFace();
+  });
+});
+on($('#btnShape'), 'click', function(){
+  st.faceShape = (st.faceShape === 'rect') ? 'circle' : 'rect';
+  store.set('faceShape', st.faceShape);
+  this.textContent = st.faceShape === 'rect' ? '▢' : '◯';
+  placeFace();
+});
+if($('#btnShape')) $('#btnShape').textContent = st.faceShape === 'rect' ? '▢' : '◯';
+$$('[data-fhide]').forEach(function(b){ on(b, 'click', function(){ toggleFace(true); }); });
+on($('#btnFaceToggle'), 'click', function(){ toggleFace(!st.faceHidden); });
+function toggleFace(hide){
+  st.faceHidden = !!hide;
+  store.set('faceHidden', st.faceHidden);
+  document.body.classList.toggle('facehidden', st.faceHidden);
+  var bt = $('#btnFaceToggle');
+  if(bt) bt.classList.toggle('off', st.faceHidden);
+  if(!st.faceHidden) placeFace();
+}
+
+/* 얼굴 끌기 */
+on(face, 'pointerdown', function(e){
+  if(!e.target || !e.target.closest || e.target.closest('.chip')) return;
+  if(e.target.closest('.camcta')) return;
+  showChip(4200);
+  dragStart('face', e, { cx:st.faceCX, cy:st.faceCY });
+});
+on(face, 'touchstart', function(e){
+  if(!e.target || !e.target.closest || e.target.closest('.chip')) return;
+  if(e.target.closest('.camcta')) return;
+  showChip(4200);
+  dragStart('face', e, { cx:st.faceCX, cy:st.faceCY });
+}, { passive:false });
+on(document, 'pointerdown', function(e){
+  try{
+    if(!e.target || !e.target.closest || !e.target.closest('#face')){ if(face) face.classList.remove('showchip'); }
+  }catch(err){}
+}, true);
+
+/* ══ 14. 카메라 — 실제 얼굴 영상 ══════════════════════════════ */
+var camStream = null, camBusy = false;
+function camPossible(){ return cap.cam && cap.secure !== false; }
+function markCamNeed(){
+  try{
+    var need = !camStream && camPossible();
+    if(face) face.classList.toggle('needcam', need);
+    var cta = $('#btnCamCta');
+    if(cta) cta.style.display = need ? 'flex' : 'none';
+  }catch(e){ note('markCam', e); }
+}
+function camError(err){
+  var name = (err && (err.name || err.code)) || '';
+  var msg;
+  if(name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError'){
+    msg = '카메라 권한이 <b>꺼져</b> 있어요 · 주소창의 자물쇠 → 카메라 <b>허용</b>으로 바꾼 뒤 다시 눌러 주세요';
+  } else if(name === 'NotFoundError' || name === 'DevicesNotFoundError'){
+    msg = '이 기기에서 카메라를 찾지 못했습니다';
+  } else if(name === 'NotReadableError' || name === 'TrackStartError'){
+    msg = '다른 앱이 카메라를 쓰고 있어요 · 그 앱을 닫고 다시 눌러 주세요';
+  } else if(name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError'){
+    msg = '카메라 설정을 맞추지 못했어요 · 다시 한 번 눌러 주세요';
+  } else {
+    msg = '카메라를 열지 못했어요 · PC 크롬에서 이 주소를 열면 바로 켜집니다';
+  }
+  softBadge(msg, 7000);
+  markCamNeed();
+}
+function startCam(){
+  if(camStream || camBusy) return;
+  if(!cap.cam){
+    softBadge('이 화면에서는 카메라를 열 수 없어요 · <b>PC 크롬</b>에서 열면 실제 얼굴이 나옵니다', 6000);
+    markCamNeed();
+    return;
+  }
+  if(cap.secure === false){
+    softBadge('카메라는 https 주소에서만 열립니다 · <b>https</b> 주소로 열어 주세요', 6000);
+    return;
+  }
+  camBusy = true;
+  var md = navigator.mediaDevices;
+  md.getUserMedia({ video:{ facingMode:'user', width:{ ideal:1280 }, height:{ ideal:720 } }, audio:false })
+    .then(function(stream){ camOn(stream); }, function(err){
+      note('cam', err);
+      if(err && (err.name === 'OverconstrainedError' || err.name === 'ConstraintNotSatisfiedError')){
+        return md.getUserMedia({ video:true, audio:false }).then(function(stream){ camOn(stream); }, function(e2){
+          note('cam retry', e2); camError(e2 || err);
+        });
+      }
+      camError(err);
+    })
+    .then(function(){ camBusy = false; }, function(){ camBusy = false; });
+}
+function camOn(stream){
+  try{
+    camStream = stream;
+    if(faceVideo){
+      faceVideo.srcObject = stream;
+      faceVideo.muted = true;
+      var pr = faceVideo.play();
+      if(pr && pr.then) pr.then(null, function(){ note('faceVideo.play'); });
+    }
+    st.cam = true;
+    if(face){ face.classList.add('cam'); face.classList.remove('needcam'); }
+    var bc = $('#btnCam');
+    if(bc) bc.classList.add('on');
+    markCamNeed();
+    softBadge('카메라가 켜졌습니다 · 얼굴 창을 끌어 위치를 옮기세요', 3000);
+  }catch(e){ note('camOn', e); }
+}
+function stopCam(){
+  try{
+    if(camStream){ camStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); camStream = null; }
+    if(faceVideo) faceVideo.srcObject = null;
+    st.cam = false;
+    if(face) face.classList.remove('cam');
+    var bc = $('#btnCam');
+    if(bc) bc.classList.remove('on');
+  }catch(e){ note('stopCam', e); }
+  markCamNeed();
+}
+function toggleCam(){ if(camStream) stopCam(); else startCam(); }
+on($('#btnCam'), 'click', function(e){ if(e && e.stopPropagation) e.stopPropagation(); toggleCam(); });
+on($('#btnCamCta'), 'click', function(e){ if(e && e.stopPropagation) e.stopPropagation(); startCam(); });
+
+/* ══ 15. 녹화 ═════════════════════════════════════════════════ */
+var recorder = null, recChunks = [], recStart = 0, recTimer = 0, recMix = false, recDisp = null, recMic = null;
+function fmtTime(ms){
+  var s = Math.floor(ms / 1000), m = Math.floor(s / 60);
+  return (m < 10 ? '0' : '') + m + ':' + ((s % 60) < 10 ? '0' : '') + (s % 60);
+}
+on($('#recBtn'), 'click', function(){
+  if(st.recording){ stopRecording(); return; }
+  openRecSheet();
+});
+function openRecSheet(){
+  var ok = cap.screen && cap.rec;
+  if(!ok){
+    openSheet(
+      '<h3>녹화는 PC 크롬에서</h3>' +
+      '<p class="lead">화면 공유와 녹화는 폰 앱에서 막혀 있습니다. 같은 스튜디오를 PC 크롬에서 열면 화면을 고르고 WebM으로 저장할 수 있습니다.</p>' +
+      '<div class="row"><a class="btn pri" href="https://dkd90000.github.io/kimhyuk-blog-tool/studio/" target="_blank" rel="noreferrer">크롬에서 열기 ↗</a>' +
+      '<button class="btn" data-act="close">닫기</button></div>' +
+      '<div class="hr"></div>' +
+      '<p class="tiny">폰에서는 <b>🎬 동영상 파일</b>로 실습 화면을 띄우고, 폰 자체 화면 녹화 기능을 함께 쓰면 됩니다.</p>'
+    );
+    return;
+  }
+  openSheet(
+    '<h3>스튜디오 녹화</h3>' +
+    '<p class="lead">공유할 창(또는 탭)을 고르면 그 화면을 WebM으로 저장합니다. 얼굴 PIP까지 화면에 보이는 대로 담깁니다.</p>' +
+    '<div class="opt ' + (recMix ? '' : 'on') + '" data-mix="0"><div class="rd"></div><div><div class="t">화면 그대로</div><div class="d">공유한 화면을 그대로 녹화합니다.</div></div></div>' +
+    '<div class="opt ' + (recMix ? 'on' : '') + '" data-mix="1"><div class="rd"></div><div><div class="t">화면 + 웹캠 합성</div><div class="d">공유 화면 위에 웹캠을 오른쪽 아래에 얹습니다. 카메라가 켜져 있어야 합니다.</div></div></div>' +
+    '<div class="row"><button class="btn pri" data-act="recstart">● 녹화 시작</button></div>' +
+    '<div class="hr"></div>' +
+    '<p class="tiny">저장 파일은 .webm 입니다. 필요하면 카톡·드라이브에서 mp4로 변환해 쓰세요.</p>'
+  );
+}
+function startRecording(mix){
+  if(st.recording) return;
+  recMix = !!mix;
+  if(!cap.screen || !cap.rec){ softBadge('이 기기에서는 녹화가 지원되지 않습니다'); return; }
+  var p;
+  try{ p = navigator.mediaDevices.getDisplayMedia({ video:{ frameRate:30 }, audio:true }); }
+  catch(err){ note('rec display', err); softBadge('화면 공유를 열지 못했습니다'); return; }
+  if(!p){ softBadge('화면 공유를 열지 못했습니다'); return; }
+  p.then(function(disp){
+    recDisp = disp;
+    return navigator.mediaDevices.getUserMedia({ audio:true }).then(function(mic){ recMic = mic; }, function(err){ note('mic', err); recMic = null; })
+      .then(function(){ beginRec(disp, recMic); });
+  }, function(err){
+    note('rec', err);
+    softBadge(err && err.name === 'NotAllowedError' ? '화면 공유를 취소했습니다' : '화면 공유를 열 수 없습니다');
+  });
+}
+function beginRec(disp, mic){
+  try{
+    var out, canvas;
+    if(recMix && camStream){
+      var v = document.createElement('video');
+      v.srcObject = disp; v.muted = true; v.play().then(null, function(){});
+      var vw = v.videoWidth || 1280, vh = v.videoHeight || 720;
+      var sc = Math.min(1, 1920 / Math.max(vw, vh));
+      canvas = document.createElement('canvas');
+      canvas.width = Math.round(vw * sc); canvas.height = Math.round(vh * sc);
+      var ctx = canvas.getContext('2d');
+      var wv = document.createElement('video'); wv.srcObject = camStream; wv.muted = true; wv.play().then(null, function(){});
+      var loop = function(){
+        if(!st.recording) return;
+        try{
+          ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+          var cw = canvas.width * 0.18, ch = cw * 0.75, m = canvas.width * 0.02, r = 14;
+          var x0 = canvas.width - cw - m, y0 = canvas.height - ch - m;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(x0 + r, y0); ctx.arcTo(x0 + cw, y0, x0 + cw, y0 + ch, r); ctx.arcTo(x0 + cw, y0 + ch, x0, y0 + ch, r);
+          ctx.arcTo(x0, y0 + ch, x0, y0, r); ctx.arcTo(x0, y0, x0 + cw, y0, r); ctx.closePath(); ctx.clip();
+          ctx.drawImage(wv, x0, y0, cw, ch);
+          ctx.restore();
+        }catch(err){}
+        requestAnimationFrame(loop);
+      };
+      out = canvas.captureStream(30);
+      st.recording = true; loop();
+    } else {
+      out = new MediaStream(disp.getVideoTracks());
+    }
+    if(mic) mic.getAudioTracks().forEach(function(t){ out.addTrack(t); });
+    else disp.getAudioTracks().forEach(function(t){ out.addTrack(t); });
+
+    var mime = '';
+    ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].forEach(function(m){
+      try{ if(!mime && window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) mime = m; }catch(e){}
+    });
+    recorder = new MediaRecorder(out, mime ? { mimeType:mime, videoBitsPerSecond:4500000 } : undefined);
+    recChunks = [];
+    recorder.ondataavailable = function(e){ if(e.data && e.data.size) recChunks.push(e.data); };
+    recorder.onstop = function(){ finishRec(disp, mic); };
+    st.recording = true;
+    document.body.classList.add('recording');
+    recStart = Date.now();
+    var rl = $('#recLabel');
+    if(rl) rl.textContent = '00:00';
+    recTimer = setInterval(function(){ var l = $('#recLabel'); if(l) l.textContent = fmtTime(Date.now() - recStart); }, 500);
+    recorder.start(1000);
+    closeSheet();
+    toast('녹화 중입니다 · 끝내려면 ● 를 다시 누르세요');
+  }catch(err){
+    note('beginRec', err);
+    st.recording = false;
+    document.body.classList.remove('recording');
+    softBadge('녹화를 시작하지 못했습니다 · PC 크롬에서 다시 시도해 주세요');
+  }
+}
+function finishRec(disp, mic){
+  try{
+    var type = (recorder && recorder.mimeType) || 'video/webm';
+    var ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+    var blob = new Blob(recChunks, { type:type });
+    var url = URL.createObjectURL(blob);
+    st.recording = false;
+    document.body.classList.remove('recording');
+    clearInterval(recTimer);
+    var rl = $('#recLabel'); if(rl) rl.textContent = '녹화';
+    try{ if(disp) disp.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+    try{ if(mic) mic.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+    var name = '강의스튜디오-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '') + '.' + ext;
+    openSheet(
+      '<h3>녹화 저장</h3>' +
+      '<p class="lead">' + fmtTime(Date.now() - recStart) + ' 분량 · ' + (blob.size / 1048576).toFixed(1) + 'MB · ' + ext.toUpperCase() + '</p>' +
+      '<div class="row"><a class="btn pri" href="' + url + '" download="' + name + '">⬇ 파일 저장</a>' +
+      '<button class="btn" data-act="close">닫기</button></div>' +
+      '<div class="hr"></div>' +
+      '<p class="tiny">저장이 시작되지 않으면 위 버튼을 다시 눌러 주세요. 파일명: ' + name + '</p>'
+    );
+    var a = document.createElement('a'); a.href = url; a.download = name;
+    try{ document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+  }catch(e){ note('finishRec', e); }
+}
+function stopRecording(){
+  try{
+    if(recorder && recorder.state !== 'inactive') recorder.stop();
+    else { st.recording = false; document.body.classList.remove('recording'); }
+  }catch(e){
+    note('stopRec', e);
+    st.recording = false; document.body.classList.remove('recording');
+  }
+}
+
+/* ══ 16. 시트 / 도움말 ════════════════════════════════════════ */
+function openSheet(html){
+  try{
+    if(!sheet) return;
+    clearTimeout(toastT);
+    var t = $('#toast'); if(t) t.classList.remove('on');
+    sheet.innerHTML = html;
+    sheet.classList.add('on');
+    if(sheetBg) sheetBg.classList.add('on');
+    bindSheetExtras();
+  }catch(e){ note('openSheet', e); }
+}
+function closeSheet(){
+  try{
+    if(!sheet) return;
+    sheet.classList.remove('on');
+    if(sheetBg) sheetBg.classList.remove('on');
+    setTimeout(function(){ if(sheet && !sheet.classList.contains('on')) sheet.innerHTML = ''; }, 260);
+  }catch(e){ note('closeSheet', e); }
+}
+on(sheetBg, 'click', closeSheet);
+function bindSheetExtras(){
+  try{
+    var i = sheet.querySelector('input[type=url]');
+    if(i) on(i, 'keydown', function(e){
+      if(e.key === 'Enter'){
+        var b = sheet.querySelector('[data-act="slideurl"],[data-act="pracurl"]');
+        if(b) b.click();
+      }
+    });
+  }catch(e){ note('bindSheet', e); }
+}
+on(sheet, 'click', function(e){
+  try{
+    var t = e.target;
+    var opt = t.closest ? t.closest('.opt[data-mix]') : null;
+    if(opt){
+      recMix = opt.dataset.mix === '1';
+      $$('.opt[data-mix]', sheet).forEach(function(o){ o.classList.toggle('on', o === opt); });
+      return;
+    }
+    var b = t.closest ? t.closest('[data-act]') : null;
+    if(!b) return;
+    var act = b.dataset.act;
+    if(act === 'close'){ closeSheet(); return; }
+    if(act === 'pickfile'){ closeSheet(); setTimeout(function(){ if(fileInput) fileInput.click(); }, 220); return; }
+    if(act === 'pickvideo-slides'){ closeSheet(); setTimeout(function(){ pickVideo('slides'); }, 220); return; }
+    if(act === 'sample'){
+      pauseSlideVideo();
+      st.src = 'sample'; st.page = 0; st.strokes = {}; st.pdfUrl = '';
+      renderSlides(); closeSheet(); toast('샘플 교안으로 돌아왔습니다'); return;
+    }
+    if(act === 'slideurl'){
+      var u = ($('#inpSlideUrl') && $('#inpSlideUrl').value || '').trim();
+      if(!u){ softBadge('주소를 입력해 주세요'); return; }
+      if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      st.slideUrl = u; st.src = 'url'; st.page = 0; st.strokes = {};
+      var f = $('#slideUrlFrame'); if(f) f.src = u;
+      renderSlides(); closeSheet(); toast('웹 교안을 열었습니다'); return;
+    }
+    if(act === 'pracurl'){
+      var p = ($('#inpPracUrl') && $('#inpPracUrl').value || '').trim();
+      if(!p){ softBadge('주소를 입력해 주세요'); return; }
+      applyPracticeUrl(p); return;
+    }
+    if(act === 'recstart'){ closeSheet(); setTimeout(function(){ startRecording(recMix); }, 120); return; }
+  }catch(err){ note('sheet click', err); }
+});
+on($('#btnHelp'), 'click', function(){
+  openSheet(
+    '<h3>2단 강의 스튜디오</h3>' +
+    '<p class="lead">교안과 실습 화면을 한 화면에 두고, 내 얼굴을 작게 얹어 그대로 강의하는 스튜디오입니다.</p>' +
+    '<ul class="kv">' +
+    '<li><b>화면 나누기</b> — 가운데 선을 <b>끌거나</b> 아래 <b>5:5 · 교안 75 · 실습 75</b> 버튼. <b>교안 전체 / 실습 전체</b>는 반대쪽이 작은 창으로 떠서 끌어 옮길 수 있습니다.</li>' +
+    '<li><b>내 얼굴</b> — 얼굴 창을 끌어 어디든 옮깁니다. 소·중·대, ◯/▢, 📷 카메라, ✕ 숨기기. 숨긴 뒤엔 왼쪽 아래 <b>👤</b>로 다시 켭니다.</li>' +
+    '<li><b>카메라</b> — 얼굴 창의 <b>📷 내 영상 켜기</b>를 누르고 브라우저가 물으면 <b>허용</b>을 고르세요. 카메라는 https 주소에서만 열립니다.</li>' +
+    '<li><b>교안</b> — 📕로 PDF·이미지·동영상, 🔗로 웹 주소. ‹ › 또는 좌우로 밀어 페이지를 넘깁니다. 🖍 형광펜, 🔴 레이저.</li>' +
+    '<li><b>실습 화면</b> — AI 상권분석 샘플이 움직이는 화면으로 나옵니다. 🎬 <b>동영상 파일</b>을 고르면 폰에서도 바로 재생됩니다. 🖥 화면 공유와 🔗 웹사이트는 PC 크롬에서.</li>' +
+    '<li><b>녹화</b> — ● 를 누르고 공유할 창을 고르면 WebM으로 저장됩니다 (PC 크롬).</li>' +
+    '</ul>' +
+    '<div class="hr"></div>' +
+    '<p class="tiny"><b>어디서 여나</b> — 폰 피클 앱은 미리보기 모드입니다(카메라·화면공유·녹화 차단). 실제 카메라·화면공유·녹화는 아래 주소를 <b>크롬</b>에서 열면 모두 됩니다.<br>' +
+    '<a href="https://dkd90000.github.io/kimhyuk-blog-tool/studio/" target="_blank" rel="noreferrer">dkd90000.github.io/kimhyuk-blog-tool/studio/</a></p>' +
+    '<div class="row" style="margin-top:12px"><a class="btn" href="prompt:강의 스튜디오에 필요한 기능을 추가해줘 — ">피클에게 기능 요청</a>' +
+    '<button class="btn pri" data-act="close">닫기</button></div>'
+  );
+});
+
+/* ══ 17. 키보드 ═══════════════════════════════════════════════ */
+on(document, 'keydown', function(e){
+  try{
+    if(e.key === 'Escape'){ closeSheet(); return; }
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key === 'ArrowRight'){ goPage(1); e.preventDefault(); }
+    else if(e.key === 'ArrowLeft'){ goPage(-1); e.preventDefault(); }
+    else if(e.key === 'l' || e.key === 'L'){ var l = $('#btnLaser'); if(l) l.click(); }
+    else if(e.key === 'p' || e.key === 'P'){ var p = $('#btnPen'); if(p) p.click(); }
+    else if(e.key === 'f' || e.key === 'F'){ toggleFace(!st.faceHidden); }
+  }catch(err){ note('key', err); }
+});
+
+/* ══ 18. 크기 변화 감지 ═══════════════════════════════════════ */
+var layoutQueued = false;
+function requestLayout(){
+  if(layoutQueued) return;
+  layoutQueued = true;
+  requestAnimationFrame(function(){ layoutQueued = false; layoutStage(); });
+}
+try{
+  if(typeof ResizeObserver === 'function'){
+    var ro = new ResizeObserver(requestLayout);
+    ro.observe(stagewrap);
+  }
+}catch(e){ note('ResizeObserver', e); }
+on(window, 'resize', function(){ setAppHeight(); requestLayout(); });
+on(window, 'orientationchange', function(){
+  /* 회전 직후에는 치수가 늦게 갱신되므로 세 번에 걸쳐 다시 잰다 */
+  requestLayout();
+  setTimeout(requestLayout, 120);
+  setTimeout(requestLayout, 380);
+});
+try{
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', function(){ setAppHeight(); requestLayout(); });
+  }
+}catch(e){ note('visualViewport', e); }
+/* 가로/세로 전환을 matchMedia 로도 감지 — 회전 이벤트가 없는 웹뷰 대비 */
+try{
+  var mqLand = window.matchMedia('(orientation: landscape)');
+  var onOrient = function(){ requestLayout(); setTimeout(requestLayout, 160); };
+  if(mqLand.addEventListener) mqLand.addEventListener('change', onOrient);
+  else if(mqLand.addListener) mqLand.addListener(onOrient);
+}catch(e){ note('matchMedia', e); }
+
+/* ══ 19. 시작 ═════════════════════════════════════════════════ */
+try{
+  $$('#modeSeg button').forEach(function(x){ x.classList.toggle('on', x.dataset.mode === st.mode); });
+  var bf = $('#btnFill'); if(bf) bf.classList.toggle('on', st.fill);
+  setPractice('sample');
+  renderSlides();
+  if(deckWrap) deckWrap.classList.add('shadow');
+  if(dashWrap) dashWrap.classList.add('shadow');
+  layoutStage();
+  setTimeout(layoutStage, 60);
+  updatePresetUI();
+  markCamNeed();
+  startLive();
+}catch(e){ note('init', e); }
+
+/* 첫 안내 — 환경이 제한적일 때만 조용히 */
+setTimeout(function(){
+  try{
+    var limits = [];
+    if(!cap.cam) limits.push('카메라');
+    if(!cap.screen) limits.push('화면공유');
+    if(!cap.rec) limits.push('녹화');
+    if(limits.length){
+      softBadge('폰 미리보기 모드 · ' + limits.join('·') + '는 PC 크롬에서 열면 켜집니다 · <b>🎬 동영상</b>은 지금 바로 재생됩니다', 7000);
+    } else if(!store.get('seenHint', false)){
+      toast('가운데 선을 끌어 비율을 바꾸고, 얼굴을 끌어 옮겨 보세요');
+    }
+    store.set('seenHint', true);
+  }catch(e){}
+}, 1400);
+
+})();
+</script>
+</body>
+</html>
