@@ -4518,8 +4518,8 @@ function invOpen(view){
   if (INV.online === null) invLoad(true);
 }
 function invRenderSheet(){
-  var html = invSheetHtml();
-  openSheet(html);
+  openSheet(invSheetHtml());
+  if (INV.view === 'home') invPaintCount();
 }
 function invPaintHome(){
   if (!invIsOpen() || INV.view !== 'home') return;
@@ -4551,7 +4551,7 @@ function invMembersHtml(){
       '<span class="ck">' + (on ? '✓' : '') + '</span>' +
       '<span class="nm">' + escAttr(m.name || '(이름 없음)') + '</span>' +
       '<span class="tel">' + escAttr(m.phone ? invFmtPhone(m.phone) : '번호 없음') + '</span>' +
-      '<button class="x" data-inv="del" data-id="' + escAttr(m.id) + '" title="명단에서 빼기">✕</button>' +
+      '<button class="x" data-inv="edit" data-id="' + escAttr(m.id) + '" title="수정">✎</button>' +
       '</div>';
   });
   return h;
@@ -4576,6 +4576,7 @@ function invSheetHtml(){
   if (INV.view === 'paste') return invPasteHtml();
   if (INV.view === 'more') return invMoreHtml();
   if (INV.view === 'connect') return invConnectHtml();
+  if (INV.view === 'edit') return invEditHtml();
   if (INV.view === 'preview') return invPreviewHtml();
   if (INV.view === 'sending') return invSendingHtml();
 
@@ -4659,6 +4660,26 @@ function invPasteHtml(){
     '</div>';
 }
 
+function invFind(id){
+  for (var i = 0; i < INV.members.length; i++) if (INV.members[i].id === id) return INV.members[i];
+  return null;
+}
+function invEditHtml(){
+  var m = invFind(INV.editId);
+  if (!m) return invMoreHtml();
+  return '<div id="invRoot">' +
+    '<h3>✎ 회원 수정</h3>' +
+    '<p class="lead">이름·번호를 고치면 명단과 초대 발송에 바로 반영됩니다.</p>' +
+    '<input type="text" id="invEName" maxlength="20" placeholder="이름" value="' + escAttr(m.name) + '">' +
+    '<input type="tel" id="invEPhone" inputmode="tel" maxlength="20" placeholder="휴대폰" value="' + escAttr(m.phone ? invFmtPhone(m.phone) : '') + '">' +
+    '<input type="text" id="invENote" maxlength="30" placeholder="메모 (선택)" value="' + escAttr(m.note || '') + '">' +
+    (m.at ? '<p class="tiny" style="margin-top:8px">등록 ' + escAttr(String(m.at).slice(0, 10)) +
+      (m.src === 'join' ? ' · 가입 링크로 등록' : m.src === 'contact' ? ' · 주소록에서 추가' : '') + '</p>' : '') +
+    '<div class="copyrow"><button class="btn pri" data-inv="edit-save">저장</button>' +
+    '<button class="btn" data-inv="home">취소</button></div>' +
+    '<div class="row"><button class="btn danger" data-inv="edit-del">명단에서 빼기</button></div>' +
+    '</div>';
+}
 function invConnectHtml(){
   return '<div id="invRoot">' +
     '<h3>다른 기기 코드 넣기</h3>' +
@@ -4711,6 +4732,7 @@ function invPreviewHtml(){
   });
   h += '</div></div>';
   h += '<div class="invsec"><div class="invh">보낼 문구</div>';
+  h += '<input type="text" id="invTitleInp" maxlength="40" placeholder="강의명" value="' + escAttr(INV.title) + '">';
   h += '<pre class="invprev">' + escAttr(sample) + '</pre>';
   h += '<textarea id="invTpl" maxlength="600" placeholder="문구">' + escAttr(INV.tpl) + '</textarea>';
   h += '<p class="tiny">{이름} · {링크} · {강의} 가 자동으로 바뀝니다.</p>';
@@ -4760,13 +4782,17 @@ function invSendingHtml(){
   } else {
     h += '<h3>문자 앱으로 보내기</h3>';
     h += '<p class="lead">' + escAttr(r.why || '') + '</p>';
+    var doneN = 0;
+    (r.list || []).forEach(function (x) { if (x.done) doneN += 1; });
     h += '<p class="tiny" style="margin-bottom:10px">아래 <b>문자 앱</b>을 한 사람씩 누르면 문구가 채워진 채로 문자 앱이 열립니다. <b>보내기</b>만 누르시면 됩니다.</p>';
+    h += '<p class="invtag ok" style="display:inline-block;margin-bottom:8px">보냄 ' + doneN + ' / ' + (r.list || []).length + '명</p>';
     h += '<div class="mmlist" style="max-height:260px">';
     (r.list || []).forEach(function (x, i) {
       var body = encodeURIComponent(x.text);
       var href = 'sms:' + invDigits(x.phone) + '?body=' + body;
-      h += '<div class="mm"><span class="nm">' + escAttr(x.name || '') + '<br><span class="tel">' + escAttr(invFmtPhone(invDigits(x.phone))) + '</span></span>' +
-        '<a class="smsbtn" href="' + escAttr(href) + '">문자 앱</a>' +
+      h += '<div class="mm"><span class="ck" style="' + (x.done ? 'background:#2fd4b8;border-color:#2fd4b8;color:#04231d' : '') + '">' + (x.done ? '✓' : '') + '</span>' +
+        '<span class="nm">' + escAttr(x.name || '') + '<br><span class="tel">' + escAttr(invFmtPhone(invDigits(x.phone))) + '</span></span>' +
+        '<a class="smsbtn" data-inv="mark" data-i="' + i + '" href="' + escAttr(href) + '">문자 앱</a>' +
         '<button class="x" data-inv="copy-one" data-i="' + i + '" title="문구 복사">⧉</button></div>';
     });
     h += '</div>';
@@ -4794,6 +4820,37 @@ on(sheet, 'click', function (e) {
       b.classList.toggle('on', !!INV.sel[id]);
       var ck = b.querySelector('.ck'); if (ck) ck.textContent = INV.sel[id] ? '✓' : '';
       invPaintCount();
+      return;
+    }
+    if (a === 'edit') {
+      INV.editId = b.dataset.id || '';
+      invOpen('edit');
+      return;
+    }
+    if (a === 'edit-save') {
+      var em = invFind(INV.editId);
+      if (!em) { invOpen('home'); return; }
+      var en = ($('#invEName') && $('#invEName').value || '').trim();
+      var ep = ($('#invEPhone') && $('#invEPhone').value || '').trim();
+      var eno = ($('#invENote') && $('#invENote').value || '').trim();
+      if (!en) { softBadge('이름을 넣어 주세요'); return; }
+      if (ep && !invNormPhone(ep)) { softBadge('휴대폰 번호를 확인해 주세요'); return; }
+      em.name = en; em.phone = invNormPhone(ep); em.note = eno;
+      invSave();
+      if (INV.online) {
+        invApi('/members/update', { key: INV.key, id: em.id, name: em.name, phone: em.phone, note: em.note })
+          .then(function (r) { if (r.ok && r.data.members) { INV.members = r.data.members; invSave(); } }, function () {});
+      }
+      toast('수정했습니다');
+      invOpen('home');
+      return;
+    }
+    if (a === 'edit-del') {
+      var dm = invFind(INV.editId);
+      if (!dm) { invOpen('home'); return; }
+      invDelete([dm.id]);
+      toast('명단에서 뺐습니다');
+      invOpen('home');
       return;
     }
     if (a === 'del') {
@@ -4877,6 +4934,20 @@ on(sheet, 'click', function (e) {
     }
     if (a === 'send') { invDoSend(); return; }
     if (a === 'copy-room') { copyText(invModeLink(), '초대 링크를 복사했습니다'); return; }
+    if (a === 'mark') {
+      var mi = parseInt(b.dataset.i, 10) || 0;
+      if (INV.result && INV.result.list && INV.result.list[mi]) {
+        INV.result.list[mi].done = true;
+        var cnt = $('.invtag.ok', sheet);
+        if (cnt) {
+          var dn = 0; INV.result.list.forEach(function (x) { if (x.done) dn += 1; });
+          cnt.textContent = '보냄 ' + dn + ' / ' + INV.result.list.length + '명';
+        }
+        var row = b.closest('.mm');
+        if (row) { var c = row.querySelector('.ck'); if (c) { c.textContent = '✓'; c.style.background = '#2fd4b8'; c.style.borderColor = '#2fd4b8'; c.style.color = '#04231d'; } }
+      }
+      return;
+    }
     if (a === 'copy-one') {
       var i = parseInt(b.dataset.i, 10) || 0;
       var row = (INV.result && INV.result.list) ? INV.result.list[i] : null;
@@ -4930,7 +5001,11 @@ on(sheet, 'input', function (e) {
         pre.textContent = invRender(INV.tpl, t[0] || null);
       }
     }
-    if (e.target.id === 'invTitleInp') { INV.title = e.target.value; store.set('invTitle', INV.title); }
+    if (e.target.id === 'invTitleInp') {
+      INV.title = e.target.value; store.set('invTitle', INV.title);
+      var pre2 = $('.invprev', sheet);
+      if (pre2) { var t2 = invTargets(); pre2.textContent = invRender(INV.tpl, t2[0] || null); }
+    }
   } catch (err) {}
 });
 
