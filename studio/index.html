@@ -673,6 +673,17 @@ body.dragging .pane{transition:none!important}
   padding:12px 0 calc(2px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,24,35,0) 0%,#0f1823 30%)}
 .sheet .stick .btn{box-shadow:0 8px 22px rgba(0,0,0,.45)}
 
+/* 토스트가 하단 링크 바를 가리지 않게 */
+.toast{bottom:calc(132px + env(safe-area-inset-bottom))}
+/* 가로 화면(낮은 높이)에서는 링크 바를 한 줄로 */
+@media (max-height:520px){
+  .linkbar{flex-direction:row;align-items:center;gap:6px;padding:4px 8px}
+  .linkbar .lb-url{flex:1 1 auto;width:auto;min-width:0}
+  .linkbar .lb-row{flex:0 0 auto}
+  .linkbar .lb-sp{display:none}
+  .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+}
+
 </style>
 </head>
 <body>
