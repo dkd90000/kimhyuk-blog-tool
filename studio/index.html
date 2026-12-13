@@ -4530,7 +4530,7 @@ function invOpen(view){
   INV.view = view || INV.view || 'home';
   R.sheetTab = 'invite';
   invRenderSheet();
-  if (INV.online === null) invLoad(true);
+  if (!INV.join || INV.online === null) invLoad(true);
 }
 function invRenderSheet(){
   openSheet(invSheetHtml());
@@ -5315,8 +5315,11 @@ setInterval(paintLinkBar, 1200);
       jc = String(qs.get('join') || '').replace(/[^a-z0-9]/gi, '').slice(0, 12).toLowerCase();
     } catch (e) {}
     if (jc) invJoinScreen(jc);
+    var guest = false;
+    try { guest = /[?&]room=/.test(location.search || ''); } catch (e) {}
     setTimeout(function () {
-      if (jc) invHealth(); else invLoad(true);
+      /* 참여자(?room=)·가입 화면(?join=)에서는 원장 계정을 새로 만들지 않는다 */
+      if (jc || guest) invHealth(); else invLoad(true);
     }, 1100);
     var app = invInApp();
     if (app) {
