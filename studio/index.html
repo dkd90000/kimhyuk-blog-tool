@@ -3320,7 +3320,7 @@ function groupPaneHtml(){
     var link = lkLink();
     var body = '<div class="rstatus on"><span class="dot"></span><div><b>' + (host ? '단체 강의실이 열렸습니다' : '단체 강의실 참여 중') + '</b>' +
       ' · <b>' + lkCount() + '명</b><br><span style="font-size:11px;color:#8ea0b6">' +
-      escAttr(host ? '강사' : '참여자') + ' · 방 코드 ' + escAttr(LK.roomId) + ' · 43.203.182.240.sslip.io</span></div></div>';
+      escAttr(host ? '강사' : '참여자') + ' · 방 코드 ' + escAttr(LK.roomId) + ' · 3.35.184.209.sslip.io</span></div></div>';
     if(host){
       body += '<p class="lead" style="margin:12px 0 0">이 링크를 보내면 상대는 크롬에서 열자마자 <b>단체 강의실</b>로 들어옵니다.</p>' +
         '<input class="link" type="text" id="inpLkInvite" readonly value="' + escAttr(link) + '">' +
@@ -3335,7 +3335,7 @@ function groupPaneHtml(){
       '<div class="row"><button class="btn danger" data-room="leave">' + (host ? '🚪 교실 닫기' : '🚪 나가기') + '</button></div>';
     return body;
   }
-  return '<div class="rstatus warn"><span class="dot"></span><div>중계 서버 — <b>43.203.182.240.sslip.io</b> (AWS 리눅스 <b>kfsia-linux-01</b>)<br>' +
+  return '<div class="rstatus warn"><span class="dot"></span><div>중계 서버 — <b>3.35.184.209.sslip.io</b> (AWS 리눅스 <b>kfsia-linux-01</b>)<br>' +
     '<span style="font-size:11px;color:#8ea0b6">서버가 사람들을 이어 줍니다 · 20명 이상도 안 끊김</span></div></div>' +
     '<div class="row"><button class="btn pri" data-room="lk-open">🏫 단체 강의실 열기</button></div>' +
     '<div class="hr"></div>' +
@@ -3512,10 +3512,10 @@ if(roomParam){
 setInterval(roomTick, 700);
 paintTiles();
 /* ══ 15.7 🏫 단체 강의실 (AWS LiveKit 중계 서버 · 20명+) ══════════
-   계약: GET https://43.203.182.240.sslip.io/token?room=&name=&role=
+   계약: GET https://3.35.184.209.sslip.io/token?room=&name=&role=
          role=teacher(방 개설자) / viewer(초대 링크로 들어온 참여자)
    응답: { url, token, room, identity, role, expires_in }                */
-var LKAPI = 'https://43.203.182.240.sslip.io';
+var LKAPI = 'https://3.35.184.209.sslip.io';
 var LK_URLS = [
   'https://cdn.jsdelivr.net/npm/livekit-client@2.15.4/dist/livekit-client.umd.min.js',
   'https://unpkg.com/livekit-client@2.15.4/dist/livekit-client.umd.min.js'
@@ -4142,7 +4142,7 @@ try{
    · 서버에 못 붙으면 이 기기(localStorage)에만 저장하고 그 사실을 화면에 적는다
    · 문자는 서버 알리고 설정이 있을 때만 자동 발송, 없으면 문자 앱·공유 시트로 넘긴다
    · 키(알리고)는 브라우저에 두지 않는다 — 서버 파일에서만 읽는다                */
-var STUDIO_API = 'https://43.203.182.240.sslip.io/studio-api';
+var STUDIO_API = 'https://3.35.184.209.sslip.io/studio-api';
 var INV_TPL_DEFAULT = '[{이름}] 김혁 원장 강의 초대\n{링크}\n크롬에서 열면 바로 들어옵니다.';
 var INV = {
   key: store.get('invKey', '') || '',
