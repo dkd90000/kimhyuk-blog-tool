@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2단 강의 스튜디오</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="강의스튜디오">
+<meta name="application-name" content="2단 강의 스튜디오">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <style>
 :root{
   --bg:#070a0f; --bg2:#0d141d; --panel:#131d29; --panel2:#1b2734; --line:#26374b;
@@ -522,6 +531,55 @@ body.dragging .pane{transition:none!important}
 .roomnote{font-size:11.5px;color:#8ea0b6;line-height:1.6;margin-top:10px}
 @media (max-height:560px){ .rtile{width:88px;height:54px} .roomstrip{padding:4px 6px} .roomctrl button{height:26px} }
 @media (max-width:430px){ .rtile{width:92px;height:60px} .roomstrip{gap:5px;padding:5px 6px} .roomctrl button{font-size:9.5px;padding:0 7px} }
+
+/* ══ 2026-12-13 추가: 실습 패널 3단 탭 · 참여자 그리드 · 홈 화면 설치 ══ */
+.p-tabs{display:flex;align-items:center;gap:2px;background:#0e1926;border:1px solid #1f2f40;border-radius:11px;padding:2px;min-width:0;flex:0 1 auto}
+.p-tabs button{height:36px;padding:0 7px;border-radius:9px;font-size:12px;display:inline-flex;align-items:center;gap:3px;color:#a7bacd;white-space:nowrap}
+.p-tabs button span{font-size:10px;font-weight:800;letter-spacing:-.01em}
+.p-tabs button.on{background:linear-gradient(180deg,#ffc266,#ffb454);color:#251705;box-shadow:0 2px 8px rgba(255,180,84,.28)}
+.stage.tight .p-tabs button{height:28px;padding:0 5px;font-size:11px}
+.stage.tight .p-tabs button span{font-size:9px}
+.pane.pip .p-tabs{display:none}
+/* 탭에 따라 헤더 도구를 줄인다 */
+#paneB[data-tab="grid"] .p-tools .tb{display:none}
+#paneB[data-tab="media"] .p-tools .tb:not(#btnMedia){display:none}
+#paneB[data-tab="media"] .p-tools .sm:not(#btnMedia){display:none}
+
+/* 참여자 그리드 */
+#pracGrid{background:#05080c}
+.gridwrap{position:absolute;inset:0;display:grid;gap:6px;padding:6px;grid-template-columns:repeat(2,1fr)}
+.gridwrap.n1{grid-template-columns:1fr}
+.gridwrap.n5,.gridwrap.n6,.gridwrap.n7,.gridwrap.n8,.gridwrap.n9{grid-template-columns:repeat(3,1fr)}
+.gcell{position:relative;border-radius:10px;overflow:hidden;background:#0b1420;border:1px solid #1d2f43;min-height:0;min-width:0}
+.gcell video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#05080c}
+.gcell.me video{transform:scaleX(-1)}
+.gcell.me{border-color:#2c6f66}
+.gcell .gn{position:absolute;left:6px;bottom:5px;max-width:82%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:10px;font-weight:800;color:#eaf6ff;background:rgba(6,12,18,.72);border-radius:6px;padding:2px 6px}
+.gcell .gv{position:absolute;inset:0;display:none;place-items:center;color:#7d90a5;font-size:11px;text-align:center;padding:6px}
+.pvbtn{margin:4px;height:38px;padding:0 14px;border-radius:10px;background:#16232f;border:1px solid #2b4056;
+  font-size:12px;font-weight:800;color:#dbe9f6}
+.pvbtn.pri{background:var(--accent);border-color:#8ff3e2;color:#04231d}
+.pv-empty .grow{display:flex;justify-content:center;margin-top:12px;flex-wrap:wrap}
+
+/* 화면 전환 부드럽게 */
+.pracview.on{animation:pvIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes pvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dashwrap{animation:pvIn .22s cubic-bezier(.2,.8,.2,1)}
+
+/* 홈 화면에 추가 안내 바 */
+.installbar{display:none;flex:0 0 auto;align-items:center;gap:8px;margin:0 8px 6px;padding:8px 10px;border-radius:12px;
+  background:linear-gradient(180deg,#142434,#0e1a26);border:1px solid #2a4056;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.installbar.on{display:flex}
+.installbar .ic{font-size:16px}
+.installbar .tx{flex:1;min-width:0;font-size:11.5px;line-height:1.4;color:#c6d8e9}
+.installbar button{height:32px;padding:0 12px;border-radius:9px;background:var(--accent);color:#04231d;font-size:11.5px;font-weight:800;flex:0 0 auto}
+.installbar button.x{background:none;border:1px solid #2b4056;color:#8ea0b6;padding:0 9px}
+@media (max-width:430px){
+  /* 좁은 화면: 이모지는 감추고 글자만 (참여자·영상·실습) */
+  .p-tabs button{font-size:0;padding:0 8px;gap:0}
+  .p-tabs button span{display:inline;font-size:11px;font-weight:800}
+}
 </style>
 </head>
 <body>
@@ -689,7 +747,11 @@ body.dragging .pane{transition:none!important}
 
     <section class="pane pane-b" id="paneB">
       <div class="p-head">
-        <span class="p-tag b">실습 화면</span>
+        <div class="p-tabs" id="pracTabs">
+          <button data-ptab="grid" title="참여자·학생 모아보기">👥<span>참여자</span></button>
+          <button data-ptab="media" title="유튜브·외부 링크">▶️<span>영상</span></button>
+          <button data-ptab="studio" class="on" title="내 화면 공유·실습">🖥️<span>실습</span></button>
+        </div>
         <div class="p-tools">
           <button class="tb sm hide-pip" data-prac="sample" id="btnSample">샘플</button>
           <button class="tb hide-pip" id="btnMedia" title="유튜브·영상 링크">▶️</button>
@@ -872,9 +934,30 @@ body.dragging .pane{transition:none!important}
           </div>
         </div>
 
+        <div class="pracview" id="pracGrid">
+          <div class="gridwrap" id="gridWrap"></div>
+          <div class="pv-empty" id="gridEmpty" style="display:none">
+            <div>
+              <div style="font-size:13px;font-weight:800;color:#dbe9f6">👥 참여자 모아보기</div>
+              <div style="margin-top:6px">방을 열면 들어온 사람 얼굴이 여기에 모입니다.</div>
+              <div class="grow">
+                <button class="pvbtn pri" id="btnGridP2P">👥 소모임 방</button>
+                <button class="pvbtn" id="btnGridLK">🏫 단체 강의실</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="pracview" id="pracMedia">
           <iframe id="mediaFrame" title="영상 링크" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="no-referrer-when-downgrade" style="display:none"></iframe>
           <video id="mediaVideo" playsinline controls preload="metadata" style="display:none"></video>
+          <div class="pv-empty" id="mediaEmpty">
+            <div>
+              <div style="font-size:13px;font-weight:800;color:#dbe9f6">▶️ 유튜브 · 외부 영상</div>
+              <div style="margin-top:6px">링크를 넣으면 이 자리에서 바로 재생됩니다.</div>
+              <div class="grow"><button class="pvbtn pri" id="btnMediaEmpty">▶️ 영상 링크 넣기</button></div>
+            </div>
+          </div>
           <div class="pv-bar">
             <span class="mediatag">▶️ <span id="mediaName">영상</span></span>
             <span class="sp"></span>
@@ -922,6 +1005,13 @@ body.dragging .pane{transition:none!important}
 
   </div>
 </main>
+
+<div class="installbar" id="installBar">
+  <span class="ic">📲</span>
+  <span class="tx" id="installBarText">홈 화면에 추가하면 주소창 없이 앱처럼 열립니다</span>
+  <button id="btnInstall">추가</button>
+  <button id="btnInstallX" class="x">✕</button>
+</div>
 
 <div class="roomstrip" id="roomStrip"></div>
 
@@ -1077,7 +1167,8 @@ var st = {
   faceCX: store.get('faceCX', .84) || .84,
   faceCY: store.get('faceCY', .74) || .74,
   page: 0,
-  src: 'sample',            /* sample | images | pdf | url | video */
+  studioMode: 'sample',     /* 실습 탭의 마지막 하위 화면 (sample | screen | url | video) */
+  src: 'sample',            /* sample | images | pdf | url | video | media */
   practice: 'sample',       /* sample | screen | url | video */
   pen: false, laser: false, cam: false,
   strokes: {},
@@ -1763,13 +1854,18 @@ function pauseSlideVideo(){
 function setPractice(mode){
   try{
     if(st.practice === 'media' && mode !== 'media') pauseMediaPlayback();
+    if(mode === 'sample' || mode === 'screen' || mode === 'url' || mode === 'video') st.studioMode = mode;
     st.practice = mode;
     $$('[data-prac]').forEach(function(b){ b.classList.toggle('on', b.dataset.prac === mode); });
     if(dashWrap) dashWrap.style.display = (mode === 'sample') ? '' : 'none';
     toggleBest('#pracScreen', mode === 'screen');
     toggleBest('#pracUrl', mode === 'url');
     toggleBest('#pracMedia', mode === 'media');
+    toggleBest('#pracGrid', mode === 'grid');
     toggleBest('#pracVideoWrap', mode === 'video');
+    if(mode === 'media') syncMediaEmpty();
+    if(mode === 'grid') paintGrid();
+    updatePracTabs();
     var bm = $('#btnMedia');
     if(bm) bm.classList.toggle('on', mode === 'media');
     var bv = $('#btnVideo');
@@ -2380,6 +2476,10 @@ function pauseMediaPlayback(){
     if(vd){ try{ vd.pause(); }catch(e){} try{ vd.removeAttribute('src'); vd.load(); }catch(e){} }
   }catch(e){ note('pauseMedia', e); }
 }
+function syncMediaEmpty(){
+  var em = $('#mediaEmpty');
+  if(em) em.style.display = media.url ? 'none' : 'grid';
+}
 function showPracMedia(){
   try{
     stopScreenShare(); closePracticeVideo();
@@ -2402,6 +2502,7 @@ function showPracMedia(){
     }
     if(nm) nm.textContent = mediaTitle();
     if(op) op.href = media.url;
+    syncMediaEmpty();
     setPractice('media');
   }catch(e){ note('showPracMedia', e); }
 }
@@ -2614,7 +2715,11 @@ function ensureAV(){
 /* ── 방 열기 / 들어가기 ── */
 var ROOM_MAX = 4;
 function roomStart(){
-  if(roomActive()){ openRoomSheet(); return; }
+  if(roomActive()){
+    if(R.mode === 'lk'){ softBadge('단체 강의실이 열려 있습니다 · <b>🚪 교실 닫기</b>를 누른 뒤 소모임으로 가세요', 7000); openRoomSheet('group'); }
+    else openRoomSheet();
+    return;
+  }
   if(!cap.cam){
     roomUnavailable();
     return;
@@ -2961,7 +3066,7 @@ function ensureTile(id, isMe, name){
 }
 function paintTiles(){
   try{
-    if(R.mode === 'lk'){ lkPaint(); return; }
+    if(R.mode === 'lk'){ lkPaint(); paintGrid(); return; }
     var root = $('#roomStrip');
     var btn = $('#btnRoom');
     if(btn) btn.classList.toggle('off', !roomActive());
@@ -2970,6 +3075,7 @@ function paintTiles(){
       root.classList.remove('on');
       root.innerHTML = '';
       R.tileEls = {};
+      paintGrid();
       return;
     }
     root.classList.add('on');
@@ -3005,6 +3111,7 @@ function paintTiles(){
     if(cc) cc.classList.toggle('on', !R.cam);
     var ac = root.querySelector('[data-room="audio"]');
     if(ac) ac.style.display = R.audioBlocked ? '' : 'none';
+    paintGrid();
   }catch(e){ note('paintTiles', e); }
 }
 function roomUnblockAudio(){
@@ -3402,7 +3509,11 @@ function lkPublish(){
   return Promise.all(jobs).then(function(){ paintTiles(); });
 }
 function lkStart(id, role){
-  if(roomActive()){ openRoomSheet(); return; }
+  if(roomActive()){
+    if(R.mode === 'p2p'){ softBadge('소모임 방이 열려 있습니다 · <b>🚪 방 끝내기</b>를 누른 뒤 단체 강의실로 가세요', 7000); openRoomSheet('small'); }
+    else openRoomSheet();
+    return;
+  }
   if(!cap.cam){ roomUnavailable(); return; }
   if(LK.busy) return;
   LK.busy = true;
@@ -3564,6 +3675,209 @@ function lkOnData(payload){
   }catch(e){ note('lkData', e); }
 }
 
+/* ══ 15.8 실습 패널 3단 탭 (참여자 / 영상 / 화면·실습) ══════════ */
+function pracTabOf(){
+  if(st.practice === 'grid') return 'grid';
+  if(st.practice === 'media') return 'media';
+  return 'studio';
+}
+function updatePracTabs(){
+  try{
+    var cur = pracTabOf();
+    $$('#pracTabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.ptab === cur); });
+    if(paneB) paneB.setAttribute('data-tab', cur);
+  }catch(e){ note('pracTabs', e); }
+}
+function setPracTab(tab){
+  try{
+    if(tab === 'grid'){ setPractice('grid'); }
+    else if(tab === 'media'){
+      if(media.url) showPracMedia();
+      else { pauseMediaPlayback(); setPractice('media'); }
+    } else {
+      setPractice(st.studioMode || 'sample');
+    }
+    updatePracTabs();
+  }catch(e){ note('setPracTab', e); }
+}
+$$('#pracTabs button').forEach(function(b){
+  on(b, 'click', function(){ setPracTab(b.dataset.ptab); });
+});
+
+/* ── 참여자 모아보기 그리드 ── */
+var GD = {};
+function gridList(){
+  var out = [];
+  try{
+    if(R.mode === 'lk' && LK.room){
+      var lp = LK.room.localParticipant;
+      if(lp) out.push({ id:lp.identity, me:true, name:(R.name || '나'), part:lp });
+      LK.room.remoteParticipants.forEach(function(p){
+        out.push({ id:p.identity, me:false, name:(p.name || p.identity), part:p });
+      });
+      return out;
+    }
+  }catch(e){ note('gridList lk', e); }
+  out.push({ id:'me', me:true, name:(R.name || '나'), stream:R.stream });
+  Object.keys(R.peers).forEach(function(id){
+    var r = R.peers[id];
+    out.push({ id:id, me:false, name:(r.name || '참여자'), stream:r.stream });
+  });
+  return out;
+}
+function paintGrid(){
+  try{
+    var wrap = $('#gridWrap');
+    if(!wrap) return;
+    var live = roomActive();
+    var em = $('#gridEmpty');
+    if(em) em.style.display = live ? 'none' : 'grid';
+    if(!live){
+      if(wrap.innerHTML){ wrap.innerHTML = ''; GD = {}; }
+      return;
+    }
+    var list = gridList();
+    var ids = list.map(function(x){ return x.id; });
+    Object.keys(GD).forEach(function(k){
+      if(ids.indexOf(k) < 0){ try{ if(GD[k].parentNode) GD[k].parentNode.removeChild(GD[k]); }catch(e){} delete GD[k]; }
+    });
+    list.forEach(function(x){
+      var c = GD[x.id];
+      if(!c){
+        c = document.createElement('div');
+        c.className = 'gcell' + (x.me ? ' me' : '');
+        var v = document.createElement('video');
+        v.autoplay = true; v.playsInline = true; v.muted = true;   /* 소리는 아래 참여자 막대에서 */
+        var ph = document.createElement('div'); ph.className = 'gv'; ph.textContent = '연결 중…';
+        var nm = document.createElement('div'); nm.className = 'gn'; nm.textContent = x.name;
+        c.appendChild(ph); c.appendChild(v); c.appendChild(nm);
+        wrap.appendChild(c);
+        c._v = v; c._ph = ph; c._n = nm;
+        GD[x.id] = c;
+      }
+      c._n.textContent = x.name;
+      var cam = null, stream = x.stream || null;
+      if(x.part){
+        try{
+          x.part.trackPublications.forEach(function(pub){
+            if(pub && pub.track && pub.kind === 'video') cam = pub.track;
+          });
+        }catch(e){}
+      }
+      if(x.part && cam){
+        try{ cam.attach(c._v); }catch(e){}
+        c._v.style.display = 'block'; c._ph.style.display = 'none';
+      } else if(!x.part && stream){
+        if(c._v.srcObject !== stream) c._v.srcObject = stream;
+        c._v.style.display = 'block'; c._ph.style.display = 'none';
+        if(!x.me) tryPlay(c._v);
+      } else {
+        c._v.style.display = 'none';
+        c._ph.style.display = 'grid';
+        c._ph.textContent = (x.me ? '카메라를 켜면 여기 나옵니다' : '카메라 대기 중');
+      }
+    });
+    wrap.className = 'gridwrap n' + Math.max(1, Math.min(9, list.length));
+  }catch(e){ note('paintGrid', e); }
+}
+on($('#btnGridP2P'), 'click', function(){ openRoomSheet('small'); });
+on($('#btnGridLK'), 'click', function(){ openRoomSheet('group'); });
+on($('#btnMediaEmpty'), 'click', function(){ openMediaSheet(); });
+
+/* ══ 15.9 📲 홈 화면에 추가 (PWA) ═════════════════════════════ */
+var INSTALL = { ev:null, dismissed: !!store.get('installDismissed', false), hinted: !!store.get('installHinted', false) };
+function isStandalone(){
+  try{
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+  }catch(e){ return false; }
+}
+function isIOS(){
+  try{
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }catch(e){ return false; }
+}
+function showInstallBar(msg){
+  if(isStandalone() || INSTALL.dismissed) return;
+  var bar = $('#installBar');
+  if(!bar) return;
+  var t = $('#installBarText');
+  if(t && msg) t.innerHTML = msg;
+  bar.classList.add('on');
+}
+function hideInstallBar(){
+  var b = $('#installBar');
+  if(b) b.classList.remove('on');
+}
+function installHint(){
+  openSheet(
+    '<h3>📲 홈 화면에 추가</h3>' +
+    (isIOS()
+      ? '<p class="lead">아이폰은 <b>사파리</b>로 이 화면을 연 뒤, 아래 순서로 추가하면 주소창 없이 앱처럼 열립니다.</p>' +
+        '<ul class="kv"><li>1. 아래쪽 <b>공유</b>(□↑) 버튼</li><li>2. <b>홈 화면에 추가</b></li><li>3. <b>추가</b></li></ul>'
+      : '<p class="lead">크롬으로 이 화면을 연 뒤, 아래 순서로 추가하면 주소창 없이 앱처럼 열립니다.</p>' +
+        '<ul class="kv"><li>1. 오른쪽 위 <b>⋮</b> 메뉴</li><li>2. <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)</li><li>3. <b>추가</b></li></ul>') +
+    '<div class="hr"></div>' +
+    '<p class="tiny">피클 앱 안의 미리보기 화면에서는 설치되지 않습니다. 아래 주소를 크롬에서 열어 주세요.<br>' +
+    '<a href="https://dkd90000.github.io/kimhyuk-blog-tool/studio/">dkd90000.github.io/kimhyuk-blog-tool/studio/</a></p>' +
+    '<div class="row"><button class="btn pri" data-act="close">닫기</button></div>'
+  );
+}
+function doInstall(){
+  try{
+    if(INSTALL.ev && INSTALL.ev.prompt){
+      INSTALL.ev.prompt();
+      var p = INSTALL.ev.userChoice;
+      INSTALL.ev = null;
+      hideInstallBar();
+      if(p && p.then) p.then(null, function(){});
+      return;
+    }
+  }catch(e){ note('install', e); }
+  installHint();
+}
+on($('#btnInstall'), 'click', doInstall);
+on($('#btnInstallX'), 'click', function(){
+  INSTALL.dismissed = true;
+  store.set('installDismissed', true);
+  hideInstallBar();
+});
+try{
+  window.addEventListener('beforeinstallprompt', function(e){
+    try{ e.preventDefault(); }catch(x){}
+    INSTALL.ev = e;
+    showInstallBar('📲 <b>홈 화면에 추가</b>하면 주소창 없이 앱처럼 열립니다');
+  });
+  window.addEventListener('appinstalled', function(){
+    INSTALL.ev = null; hideInstallBar(); toast('홈 화면에 추가했습니다');
+  });
+}catch(e){ note('install events', e); }
+function secureCtx(){
+  try{
+    if(location.protocol === 'https:') return true;
+    return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  }catch(e){ return false; }
+}
+setTimeout(function(){
+  try{
+    if(isStandalone() || INSTALL.dismissed || INSTALL.hinted) return;
+    if(!isIOS() && INSTALL.ev) return;          /* 안드로이드는 네이티브 설치 창으로 */
+    if(!secureCtx()) return;
+    INSTALL.hinted = true;
+    store.set('installHinted', true);
+    showInstallBar(isIOS()
+      ? '📲 사파리 <b>공유 → 홈 화면에 추가</b>로 앱처럼 설치할 수 있습니다'
+      : '📲 <b>홈 화면에 추가</b>하면 주소창 없이 앱처럼 열립니다');
+    setTimeout(hideInstallBar, 12000);
+  }catch(e){}
+}, 6000);
+try{
+  if(secureCtx() && navigator.serviceWorker && navigator.serviceWorker.register){
+    navigator.serviceWorker.register('sw.js', { scope:'./' }).then(null, function(e){ note('sw', e); });
+  }
+}catch(e){ note('sw', e); }
+
 /* ══ 16. 시트 / 도움말 ════════════════════════════════════════ */
 function openSheet(html){
   try{
@@ -3644,6 +3958,8 @@ on($('#btnHelp'), 'click', function(){
     '<li><b>실습 화면</b> — AI 상권분석 샘플이 움직이는 화면으로 나옵니다. <b>▶️ 영상 링크</b>는 유튜브·쇼츠·MP4 주소를 그대로 재생합니다. 🎬 <b>동영상 파일</b>을 고르면 폰에서도 바로 재생됩니다. 🖥 화면 공유와 🔗 웹사이트는 PC 크롬에서.</li>' +
     '<li><b>👥 소모임</b> — 아래 👥를 누르고 <b>🏗 방 만들기</b> → <b>🔗 초대 링크 복사</b> → 카톡으로 보내면, 상대는 <b>크롬에서 링크만 열면</b> 바로 들어옵니다(1~4명). 서로 얼굴·목소리가 보이고, <b>교안과 영상은 강사가 넘기면 자동으로 따라옵니다</b>. 방은 강사 화면을 닫으면 끝납니다.</li>' +
     '<li><b>🏫 단체 강의실</b> — 👥 시트의 단체 탭에서 <b>🏫 단체 강의실 열기</b>를 누르면 AWS 중계 서버(<b>kfsia-linux-01</b>)로 20명 이상도 안 끊기는 교실이 열립니다. 초대 링크(<b>?room=…&amp;mode=livekit</b>)를 보내면 상대는 크롬에서 열자마자 들어옵니다.</li>' +
+    '<li><b>아래 3탭</b> — <b>👥 참여자</b>(방에 들어온 사람 모아보기) · <b>▶️ 영상</b>(유튜브·링크) · <b>🖥️ 실습</b>(화면 공유·대시보드·동영상 파일). 한 번 눌러 바뀝니다.</li>' +
+    '<li><b>📲 홈 화면에 추가</b> — 크롬에서 열고 아래 안내 바의 <b>추가</b>를 누르면 주소창 없이 앱처럼 켜집니다.</li>' +
     '<li><b>녹화</b> — ● 를 누르고 공유할 창을 고르면 WebM으로 저장됩니다 (PC 크롬).</li>' +
     '</ul>' +
     '<div class="hr"></div>' +
@@ -3711,7 +4027,9 @@ try{
   layoutStage();
   setTimeout(layoutStage, 60);
   updatePresetUI();
+  updatePracTabs();
   markCamNeed();
+  syncMediaEmpty();
   startLive();
 }catch(e){ note('init', e); }
 

@@ -1,0 +1,20 @@
+{
+  "name": "2단 강의 스튜디오",
+  "short_name": "강의스튜디오",
+  "description": "교안과 실습 화면을 한 화면에 두고 강의하는 스튜디오 — 소모임 초대, 단체 강의실, 유튜브 공유",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#070a0f",
+  "theme_color": "#111827",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
