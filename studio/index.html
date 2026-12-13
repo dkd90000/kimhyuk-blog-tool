@@ -580,6 +580,97 @@ body.dragging .pane{transition:none!important}
   .p-tabs button{font-size:0;padding:0 8px;gap:0}
   .p-tabs button span{display:inline;font-size:11px;font-weight:800}
 }
+
+/* ══ 2026-12-13 추가: 하단 링크 바 · 👤 초대·회원 · 회원 가입 화면 ══ */
+.linkbar{flex:0 0 auto;display:flex;flex-direction:column;gap:3px;padding:4px 7px 5px;background:#08111a;border-top:1px solid #1b2937}
+.linkbar .lb-row{display:flex;align-items:center;gap:5px}
+.linkbar .lb-sp{flex:1 1 auto}
+.linkbar button{flex:0 0 auto;height:26px;border-radius:8px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:0 7px;background:#16232f;border:1px solid #2b4056;color:#cfddea}
+.linkbar button:active{background:#1e3143}
+.linkbar .lb-url{display:block;width:100%;height:24px;line-height:22px;text-align:left;padding:0 8px;background:#0a141e;border-color:#1e2e40;color:#b9cee0;
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:10px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.linkbar .lb-url.copied{color:#04231d;background:var(--accent);border-color:#8ff3e2}
+.linkbar .lb-kind{color:#7ff0dc;border-color:#2c7d72;background:rgba(47,212,184,.12)}
+.linkbar .lb-go{background:var(--accent);border-color:#8ff3e2;color:#04231d}
+.linkbar .lb-chrome{background:#16283c;color:#a9d4ff;border-color:#2f5a86}
+.linkbar .lb-inst{background:#1b2a1a;border-color:#3d5a33;color:#d6f5c8}
+@media (max-width:340px){ .linkbar .lb-chrome .lb-t{display:none} }
+
+/* 회원 가입 화면 (?join=…) */
+.joinscr{position:fixed;inset:0;z-index:300;display:none;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(900px 420px at 50% -10%,#16303f 0%,rgba(22,48,63,0) 60%),#070a0f}
+.joinscr.on{display:block}
+.jwrap{max-width:460px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.jcard{background:#101b26;border:1px solid #24364a;border-radius:20px;padding:20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.jbrand{display:flex;align-items:center;gap:7px;margin-bottom:14px}
+.jbrand .jk{font-size:11px;font-weight:800;letter-spacing:.08em;color:#2fd4b8;text-transform:uppercase}
+.jcard h1{font-size:21px;margin:0 0 8px;letter-spacing:-.02em;color:#eaf1f9}
+.jlead{font-size:12.5px;line-height:1.7;color:#9db0c4;margin:0 0 16px}
+.jlead b{color:#e6f0f9}
+.jf{display:block;margin-bottom:11px}
+.jf span{display:block;font-size:11.5px;font-weight:800;color:#9db0c4;margin-bottom:5px}
+.jf span b{color:#2fd4b8}
+.jf span i{font-style:normal;font-weight:600;color:#64798e}
+.jf input{width:100%;height:48px;border-radius:12px;background:#0a121b;border:1px solid #2b4056;color:#eaf1f9;
+  padding:0 13px;font-size:15px;font-family:inherit;outline:none;-webkit-user-select:text;user-select:text}
+.jf input:focus{border-color:#2fd4b8}
+.jcontact{margin:-2px 0 12px}
+.jcontact button{width:100%;height:42px;border-radius:11px;background:#16283c;border:1px solid #2f5a86;color:#a9d4ff;font-size:12.5px;font-weight:800}
+.jbtn{width:100%;height:52px;border-radius:13px;background:var(--accent);color:#04231d;font-size:15px;font-weight:900;margin-top:6px}
+.jbtn:disabled{opacity:.6}
+.jnote{font-size:11.5px;line-height:1.6;color:#8298ac;margin:10px 0 0;min-height:16px}
+.jwarn{margin-top:14px;padding:11px 13px;border-radius:12px;background:rgba(255,180,84,.08);border:1px solid #6b4a1e;
+  color:#ffd9a6;font-size:11.5px;line-height:1.6}
+.jchrome{display:block;width:100%;height:48px;margin-top:12px;border-radius:13px;background:#16283c;border:1px solid #2f5a86;color:#a9d4ff;font-size:13.5px;font-weight:800}
+.jfoot{text-align:center;font-size:10.5px;color:#5d7186;margin:16px 0 0}
+.jdone{text-align:center}
+.jok{width:54px;height:54px;border-radius:50%;background:rgba(47,212,184,.14);border:2px solid #2fd4b8;color:#2fd4b8;
+  font-size:26px;font-weight:900;display:grid;place-items:center;margin:4px auto 14px}
+.jbox{margin:14px 0 0;padding:12px;border-radius:12px;background:#0a121b;border:1px solid #24364a;color:#9fe6d8;
+  font-family:"JetBrains Mono",monospace;font-size:13px}
+
+/* 초대·회원 시트 */
+.sheet .invstat{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 4px}
+.sheet .invtag{font-size:10px;font-weight:800;padding:4px 8px;border-radius:7px;background:#16232f;border:1px solid #2b4056;color:#9fb2c7;line-height:1.3}
+.sheet .invtag.ok{color:#7ff0dc;border-color:#2c7d72;background:rgba(47,212,184,.09)}
+.sheet .invtag.warn{color:#ffcf8b;border-color:#6b4a1e;background:rgba(255,180,84,.08)}
+.sheet .invsec{margin-top:14px}
+.sheet .invh{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#dceaf8;margin:0 0 7px}
+.sheet .invh .n{font-size:10.5px;font-weight:700;color:#7d90a5}
+.sheet .invlink{display:block;width:100%;text-align:left;padding:9px 11px;border-radius:10px;background:#0a121b;border:1px solid #2b4056;
+  color:#9fe6d8;font-size:10px;font-family:"JetBrains Mono",ui-monospace,monospace;word-break:break-all;line-height:1.55}
+.sheet .invtools{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 7px}
+.sheet .invchip{height:29px;padding:0 9px;border-radius:8px;background:#16232f;border:1px solid #2b4056;color:#cfddea;font-size:11px;font-weight:800}
+.sheet .invchip:active{background:#1e3143}
+.sheet .invmode{display:flex;gap:5px;margin:0 0 8px}
+.sheet .invmode button{flex:1;min-width:0;height:34px;border-radius:9px;background:#0c151f;border:1px solid #24364a;color:#9fb2c7;
+  font-size:10.5px;font-weight:800;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet .invmode button.on{background:rgba(47,212,184,.12);border-color:#2c7d72;color:#8ff7e4}
+.sheet .mmlist{max-height:228px;overflow:auto;border:1px solid #24364a;border-radius:12px;background:#0b141d;-webkit-overflow-scrolling:touch}
+.sheet .mm{display:flex;align-items:center;gap:8px;padding:9px 11px;border-bottom:1px solid #16232f;min-height:44px}
+.sheet .mm:last-child{border-bottom:0}
+.sheet .mm .ck{width:19px;height:19px;border-radius:6px;border:2px solid #3c5266;flex:0 0 auto;display:grid;place-items:center;
+  font-size:11px;font-weight:900;color:#04231d;line-height:1}
+.sheet .mm.on .ck{background:var(--accent);border-color:var(--accent)}
+.sheet .mm .nm{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:#e6f0f9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet .mm .tel{font-size:10.5px;color:#8ea0b6;font-family:"JetBrains Mono",monospace;flex:0 0 auto}
+.sheet .mm .x{color:#7d90a5;font-size:12px;padding:4px 3px;flex:0 0 auto}
+.sheet .invempty{padding:22px 14px;text-align:center;font-size:11.5px;line-height:1.7;color:#7d90a5}
+.sheet .invempty b{color:#cfddea}
+.sheet .invprev{margin:0;padding:11px 13px;border-radius:11px;background:#0a121b;border:1px solid #24364a;color:#dbe9f6;
+  font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;font-family:inherit;max-height:150px;overflow:auto}
+.sheet textarea{width:100%;min-height:88px;border-radius:12px;background:#0a121b;border:1px solid #2b4056;color:#e6f0f9;
+  padding:10px 12px;font-size:12.5px;line-height:1.6;font-family:inherit;margin-top:8px;outline:none;resize:vertical;
+  -webkit-user-select:text;user-select:text}
+.sheet textarea:focus{border-color:var(--accent)}
+.sheet .smsbtn{flex:0 0 auto;height:30px;padding:0 11px;border-radius:8px;background:var(--accent);color:#04231d;font-size:11.5px;font-weight:900;
+  display:inline-flex;align-items:center;text-decoration:none}
+.sheet .btn.dim{opacity:.55}
+
+.sheet .stick{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));margin-top:10px;
+  padding:12px 0 calc(2px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,24,35,0) 0%,#0f1823 30%)}
+.sheet .stick .btn{box-shadow:0 8px 22px rgba(0,0,0,.45)}
+
 </style>
 </head>
 <body>
@@ -1006,14 +1097,18 @@ body.dragging .pane{transition:none!important}
   </div>
 </main>
 
-<div class="installbar" id="installBar">
-  <span class="ic">📲</span>
-  <span class="tx" id="installBarText">홈 화면에 추가하면 주소창 없이 앱처럼 열립니다</span>
-  <button id="btnInstall">추가</button>
-  <button id="btnInstallX" class="x">✕</button>
-</div>
-
 <div class="roomstrip" id="roomStrip"></div>
+
+<div class="linkbar" id="linkBar">
+  <button class="lb-url" id="lbUrl" title="눌러서 복사">링크 만드는 중…</button>
+  <div class="lb-row">
+    <button class="lb-inst" id="lbInst" hidden title="홈 화면에 추가">📲</button>
+    <button class="lb-kind" id="lbKind" title="링크 종류 (강의 / 회원)">회원</button>
+    <span class="lb-sp"></span>
+    <button class="lb-chrome" id="lbChrome" title="크롬에서 열기"><span class="lb-t">🌐 크롬으로 열기</span></button>
+    <button class="lb-go" id="lbOpen" title="새 창에서 열기">열기</button>
+  </div>
+</div>
 
 <nav class="dock">
   <button class="facebtn off" id="btnRoom" title="소모임 초대 · 단체 강의실"><span>👥</span><span class="st"></span></button>
@@ -1026,6 +1121,8 @@ body.dragging .pane{transition:none!important}
     <button class="chipbtn" data-preset="practiceFull">실습 전체</button>
   </div>
 </nav>
+
+<div class="joinscr" id="joinScr"></div>
 
 <div class="sheetbg" id="sheetBg"></div>
 <div class="sheet" id="sheet"></div>
@@ -2729,7 +2826,7 @@ function roomStart(){
     return peerLoad();
   }).then(function(ok){
     if(!ok){ roomUnavailable(); return; }
-    var id = roomIdNew();
+    var id = (INV && INV.pending && INV.pending.p2p && INV.pending.p2p.id) ? INV.pending.p2p.id : roomIdNew();
     var p = null;
     try{ p = new Peer(id, { config:ICE, debug:0 }); }catch(e){ note('peer new', e); softBadge('연결을 시작하지 못했습니다 · 잠시 뒤 다시 눌러 주세요'); return; }
     R.peer = p;
@@ -3264,16 +3361,18 @@ function smallPaneHtml(){
   return body;
 }
 function openRoomSheet(tab){
+  if(tab === 'invite'){ R.sheetTab = 'invite'; invOpen('home'); return; }
   if(R.mode === 'lk') tab = 'group';
   else if(R.mode === 'p2p') tab = 'small';
   if(tab) R.sheetTab = tab;
-  if(!R.sheetTab) R.sheetTab = 'small';
+  if(!R.sheetTab || R.sheetTab === 'invite') R.sheetTab = 'small';
   var t = R.sheetTab;
   openSheet(
-    '<h3>👥 소모임 · 🏫 단체 강의실</h3>' +
+    '<h3>👥 소모임 · 🏫 단체 강의실 · 👤 초대</h3>' +
     '<div class="rtabs">' +
-      '<button data-rtab="small" class="' + (t === 'small' ? 'on' : '') + '"><span class="k">👥 소모임</span><span class="s">1~4인 · 바로 연결</span></button>' +
-      '<button data-rtab="group" class="' + (t === 'group' ? 'on' : '') + '"><span class="k">🏫 단체 강의실</span><span class="s">AWS 중계 서버</span></button>' +
+      '<button data-rtab="small" class="' + (t === 'small' ? 'on' : '') + '"><span class="k">👥 소모임</span><span class="s">1~4인 · 바로</span></button>' +
+      '<button data-rtab="group" class="' + (t === 'group' ? 'on' : '') + '"><span class="k">🏫 단체</span><span class="s">AWS 중계 서버</span></button>' +
+      '<button data-rtab="invite" class="' + (t === 'invite' ? 'on' : '') + '"><span class="k">👤 초대</span><span class="s">명단·가입 링크</span></button>' +
     '</div>' +
     (t === 'group' ? groupPaneHtml() : smallPaneHtml())
   );
@@ -3319,6 +3418,7 @@ on(sheet, 'click', function(e){
     var tabBtn = t.closest('[data-rtab]');
     if(tabBtn){
       stashRoomInputs();
+      if(tabBtn.dataset.rtab === 'invite'){ openRoomSheet('invite'); return; }
       R.sheetTab = tabBtn.dataset.rtab;
       openRoomSheet();
       return;
@@ -3547,7 +3647,8 @@ function lkStart(id, role){
   });
 }
 function lkOpen(){
-  lkStart(lkRoomId(), 'teacher');
+  var pid = (INV && INV.pending && INV.pending.lk && INV.pending.lk.id) ? INV.pending.lk.id : '';
+  lkStart(pid || lkRoomId(), 'teacher');
 }
 function lkJoinC(id){
   var rid = String(id || '').trim().replace(/[^\w-]/g, '').slice(0, 64);
@@ -3806,15 +3907,14 @@ function isIOS(){
 }
 function showInstallBar(msg){
   if(isStandalone() || INSTALL.dismissed) return;
-  var bar = $('#installBar');
-  if(!bar) return;
-  var t = $('#installBarText');
-  if(t && msg) t.innerHTML = msg;
-  bar.classList.add('on');
+  if(typeof invInApp === 'function' && invInApp()) return;
+  INSTALL.msg = msg || '';
+  var b = $('#lbInst');
+  if(b){ b.hidden = false; b.style.display = ''; if(msg) b.title = String(msg).replace(/<[^>]+>/g, ''); }
 }
 function hideInstallBar(){
-  var b = $('#installBar');
-  if(b) b.classList.remove('on');
+  var b = $('#lbInst');
+  if(b){ b.hidden = true; b.style.display = 'none'; }
 }
 function installHint(){
   openSheet(
@@ -3843,7 +3943,7 @@ function doInstall(){
   }catch(e){ note('install', e); }
   installHint();
 }
-on($('#btnInstall'), 'click', doInstall);
+on($('#lbInst'), 'click', doInstall);
 on($('#btnInstallX'), 'click', function(){
   INSTALL.dismissed = true;
   store.set('installDismissed', true);
@@ -4021,6 +4121,1123 @@ try{
   if(mqLand.addEventListener) mqLand.addEventListener('change', onOrient);
   else if(mqLand.addListener) mqLand.addListener(onOrient);
 }catch(e){ note('matchMedia', e); }
+
+/* ══ 20. 👤 초대 · 회원 (가입 링크 · 명단 · 원터치 초대) ═════════
+   · 명단은 서버(kfsia-linux-01 /studio-api)에 저장 → 폰·PC 같은 명단
+   · 서버에 못 붙으면 이 기기(localStorage)에만 저장하고 그 사실을 화면에 적는다
+   · 문자는 서버 알리고 설정이 있을 때만 자동 발송, 없으면 문자 앱·공유 시트로 넘긴다
+   · 키(알리고)는 브라우저에 두지 않는다 — 서버 파일에서만 읽는다                */
+var STUDIO_API = 'https://43.203.182.240.sslip.io/studio-api';
+var INV_TPL_DEFAULT = '[{이름}] 김혁 원장 강의 초대\n{링크}\n크롬에서 열면 바로 들어옵니다.';
+var INV = {
+  key: store.get('invKey', '') || '',
+  join: store.get('invJoin', '') || '',
+  owner: store.get('invOwner', '') || '김혁 원장',
+  title: store.get('invTitle', '') || '김혁 원장 강의',
+  members: store.get('invMembers', []) || [],
+  sel: {},
+  online: null,
+  view: 'home',
+  mode: 'lk',
+  tpl: store.get('invTpl', '') || INV_TPL_DEFAULT,
+  pending: store.get('invPending', null) || {},
+  last: store.get('invLastSend', null) || null,
+  sms: { configured: null, points: null, sender: '010-6800-0000', testOnly: null },
+  busy: false,
+  result: null,
+  bar: '',
+  joinTry: ''
+};
+if (!Array.isArray(INV.members)) INV.members = [];
+if (!INV.pending || typeof INV.pending !== 'object') INV.pending = {};
+
+/* ── 작은 도구들 ── */
+function invDigits(v){ return String(v == null ? '' : v).replace(/\D/g, ''); }
+function invFmtPhone(d){
+  d = String(d || '');
+  if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+  return d;
+}
+function invNormPhone(v){
+  var d = invDigits(v);
+  if (d.indexOf('82') === 0 && d.length >= 12) d = '0' + d.slice(2);
+  if (d.length < 9 || d.length > 11) return '';
+  if (d.charAt(0) !== '0') return '';
+  return d;
+}
+function invBytes(s){
+  try { return new TextEncoder().encode(String(s || '')).length; } catch (e) { return String(s || '').length * 3; }
+}
+function invCost(text){ return invBytes(text) <= 90 ? 20 : 50; }
+function invBase(){
+  var b = location.origin + location.pathname;
+  if (!/^https?:/i.test(b)) b = 'https://dkd90000.github.io/kimhyuk-blog-tool/studio/';
+  return b;
+}
+function invJoinLink(){
+  if (!INV.join) return '';
+  return invBase() + '?join=' + encodeURIComponent(INV.join);
+}
+function invSave(){
+  store.set('invKey', INV.key); store.set('invJoin', INV.join);
+  store.set('invOwner', INV.owner); store.set('invTitle', INV.title);
+  store.set('invMembers', INV.members); store.set('invTpl', INV.tpl);
+  store.set('invPending', INV.pending); store.set('invLastSend', INV.last);
+}
+
+/* ── 서버 ── */
+function invApi(path, body, method){
+  var opt = { method: method || (body ? 'POST' : 'GET'), cache: 'no-store', headers: {} };
+  if (body) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+  var tid = 0;
+  try {
+    var ctl = new AbortController();
+    opt.signal = ctl.signal;
+    tid = setTimeout(function(){ try { ctl.abort(); } catch (e) {} }, 9000);
+  } catch (e) {}
+  return fetch(STUDIO_API + path, opt).then(function (r) {
+    if (tid) clearTimeout(tid);
+    return r.json().then(function (j) {
+      return { status: r.status, ok: r.ok, data: j || {} };
+    }, function () { return { status: r.status, ok: r.ok, data: {} }; });
+  }, function (e) { if (tid) clearTimeout(tid); note('invApi', e); throw e; });
+}
+
+function invLoad(silent){
+  if (INV.busy && !silent) return;
+  INV.busy = true;
+  var step = INV.key
+    ? invApi('/members?key=' + encodeURIComponent(INV.key))
+    : invApi('/owner', { name: INV.owner || '김혁 원장' }).then(function (r) {
+        if (!r.ok || !r.data.key) throw new Error('owner');
+        INV.key = r.data.key; INV.join = r.data.join; INV.owner = r.data.name || INV.owner;
+        invSave();
+        return invApi('/members?key=' + encodeURIComponent(INV.key));
+      });
+  step.then(function (r) {
+    if (!r.ok) {
+      if (r.status === 403 || r.status === 404) { INV.key = ''; invSave(); throw new Error('owner_lost'); }
+      throw new Error('members');
+    }
+    INV.members = r.data.members || [];
+    INV.online = true; INV.sync = '';
+    invSave();
+    return invApi('/health').then(function (h) {
+      if (h.ok && h.data.sms) {
+        INV.sms.configured = !!h.data.sms.configured;
+        INV.sms.sender = h.data.sms.sender || INV.sms.sender;
+        INV.sms.points = (typeof h.data.sms.points === 'number') ? h.data.sms.points : INV.sms.points;
+        INV.sms.testOnly = h.data.sms.testOnly;
+      }
+    }, function () {});
+  }).then(function () {
+    INV.busy = false;
+    if (invIsOpen() && INV.view === 'home') invPaintHome();
+    paintLinkBar();
+  }, function (e) {
+    INV.busy = false;
+    INV.online = false;
+    INV.sync = (e && e.message === 'owner_lost') ? '명단 연결이 끊겼습니다' : '서버에 연결하지 못했습니다 · 이 기기에만 저장 중';
+    if (invIsOpen() && INV.view === 'home') invPaintHome();
+    paintLinkBar();
+  });
+}
+
+function invHealth(){
+  invApi('/health').then(function (h) {
+    if (h.ok) INV.online = true;
+    if (h.ok && h.data.sms) {
+      INV.sms.configured = !!h.data.sms.configured;
+      INV.sms.sender = h.data.sms.sender || INV.sms.sender;
+      INV.sms.points = (typeof h.data.sms.points === 'number') ? h.data.sms.points : INV.sms.points;
+    }
+  }, function () { INV.online = false; });
+}
+
+/* ── 명단 쓰기 ── */
+function invAddLocal(items){
+  var added = [];
+  items.forEach(function (it) {
+    var name = String(it.name || '').trim().slice(0, 24);
+    var phone = invNormPhone(it.phone);
+    if (!name && !phone) return;
+    if (!name) name = invFmtPhone(phone);
+    if (phone) {
+      var dup = null;
+      for (var i = 0; i < INV.members.length; i++) if (INV.members[i].phone === phone) dup = INV.members[i];
+      if (dup) { added.push(dup); return; }
+    }
+    var m = { id: 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: name, phone: phone, email: String(it.email || '').slice(0, 60),
+      note: String(it.note || '').slice(0, 40), src: it.src || 'add', at: new Date().toISOString() };
+    INV.members.push(m);
+    added.push(m);
+  });
+  invSave();
+  return added;
+}
+
+function invAdd(items){
+  var added = invAddLocal(items);
+  added.forEach(function (m) { INV.sel[m.id] = true; });
+  if (INV.online && added.length) {
+    invApi('/members', { key: INV.key, members: added.map(function (m) {
+      return { name: m.name, phone: m.phone, email: m.email, note: m.note, src: m.src };
+    }) }).then(function (r) {
+      if (r.ok && r.data.members) {
+        var selNames = {};
+        added.forEach(function (m) { selNames[m.phone || m.name] = true; });
+        INV.members = r.data.members;
+        INV.sel = {};
+        INV.members.forEach(function (m) { if (selNames[m.phone || m.name]) INV.sel[m.id] = true; });
+        invSave();
+      }
+      if (invIsOpen() && INV.view === 'home') invPaintHome();
+      paintLinkBar();
+    }, function () { INV.online = false; });
+  }
+  if (invIsOpen() && INV.view === 'home') invPaintHome();
+  return added;
+}
+
+function invDelete(ids){
+  if (!ids.length) return;
+  ids.forEach(function (id) {
+    delete INV.sel[id];
+    INV.members = INV.members.filter(function (m) { return m.id !== id; });
+  });
+  invSave();
+  if (INV.online) {
+    invApi('/members/delete', { key: INV.key, ids: ids }).then(function (r) {
+      if (r.ok && r.data.members) { INV.members = r.data.members; invSave(); }
+      if (invIsOpen() && INV.view === 'home') invPaintHome();
+    }, function () {});
+  }
+  if (invIsOpen() && INV.view === 'home') invPaintHome();
+  paintLinkBar();
+}
+
+/* ── 주소록 ── */
+function invContactsSupported(){
+  try { return !!(navigator.contacts && navigator.contacts.select); } catch (e) { return false; }
+}
+function invPickContacts(){
+  if (!invContactsSupported()) { invManualHint(); return; }
+  var p = null;
+  try {
+    p = navigator.contacts.select(['name', 'tel'], { multiple: true });
+  } catch (e) { invManualHint(); return; }
+  if (!p || !p.then) { invManualHint(); return; }
+  p.then(function (list) {
+    var items = [];
+    (list || []).forEach(function (c) {
+      var name = (c.name && c.name[0]) || '';
+      (c.tel || []).forEach(function (t) { items.push({ name: name, phone: t, src: 'contact' }); });
+      if (!(c.tel || []).length) items.push({ name: name, phone: '', src: 'contact' });
+    });
+    if (!items.length) { toast('고른 연락처가 없습니다'); return; }
+    var added = invAdd(items);
+    toast(added.length + '명을 명단에 넣었습니다');
+  }, function (e) { note('contacts', e); });
+}
+function invManualHint(){
+  softBadge('이 브라우저는 <b>폰 주소록 선택</b>을 지원하지 않습니다 · 번호를 직접 넣어 주세요', 6000);
+  invOpen('add');
+}
+
+/* ── 방·링크 ── */
+function invPendingRoom(mode, fresh){
+  var now = Date.now();
+  var slot = INV.pending[mode];
+  if (!fresh && slot && slot.id && (now - (slot.at || 0) < 12 * 3600 * 1000)) return slot;
+  var id = (mode === 'lk') ? lkRoomId() : roomIdNew();
+  INV.pending[mode] = { id: id, at: now };
+  invSave();
+  return INV.pending[mode];
+}
+function invLinkFor(mode){
+  var b = invBase();
+  if (mode === 'join') return invJoinLink();
+  if (mode === 'link') return b;
+  var r = invPendingRoom(mode);
+  if (mode === 'lk') return b + '?room=' + encodeURIComponent(r.id) + '&mode=livekit';
+  return b + '?room=' + encodeURIComponent(r.id);
+}
+function invModeLink(){
+  if (INV.mode === 'lk') {
+    if (LK.roomId) return invBase() + '?room=' + encodeURIComponent(LK.roomId) + '&mode=livekit';
+    return invLinkFor('lk');
+  }
+  if (INV.mode === 'p2p') {
+    if (R.room) return invBase() + '?room=' + encodeURIComponent(R.room);
+    return invLinkFor('p2p');
+  }
+  return invBase();
+}
+function invRender(tpl, m, link){
+  var name = (m && m.name) ? m.name : '수강생';
+  return String(tpl || '')
+    .replace(/\{이름\}/g, name)
+    .replace(/\{링크\}/g, link || invModeLink())
+    .replace(/\{강의\}/g, INV.title || '김혁 원장 강의');
+}
+
+/* ── 선택·발송 ── */
+function invSelected(){
+  var out = [];
+  INV.members.forEach(function (m) { if (INV.sel[m.id]) out.push(m); });
+  return out;
+}
+function invTargets(){
+  return invSelected().filter(function (m) { return !!m.phone; });
+}
+function invToggleAll(on){
+  INV.sel = {};
+  if (on) INV.members.forEach(function (m) { INV.sel[m.id] = true; });
+}
+
+function invDoSend(){
+  var targets = invTargets();
+  if (!targets.length) { softBadge('휴대폰 번호가 있는 수강생을 골라 주세요'); return; }
+  var link = invModeLink();
+  INV.view = 'sending';
+  INV.busy = true; INV.result = null;
+  invRenderSheet();
+
+  if (INV.sms.configured) {
+    var payload = {
+      key: INV.key, confirm: true,
+      targets: targets.map(function (m) {
+        return { name: m.name, phone: m.phone, text: invRender(INV.tpl, m, link) };
+      })
+    };
+    invApi('/sms', payload).then(function (r) {
+      INV.busy = false;
+      if (r.ok && r.data.ok && typeof r.data.sent === 'number') {
+        INV.result = { kind: 'sms', sent: r.data.sent, failed: r.data.failed, points: r.data.points,
+          list: (r.data.results || []).map(function (x) {
+            return { name: x.name, phone: invFmtPhone(x.to || ''), ok: !!x.ok, code: x.code || '' };
+          }) };
+      } else {
+        INV.sms.configured = false;
+        INV.result = { kind: 'fallback', why: (r.data && r.data.message) || '문자 자동 발송이 설정되지 않았습니다',
+          list: targets.map(function (m) { return { name: m.name, phone: m.phone, text: invRender(INV.tpl, m, link) }; }) };
+      }
+      invSaveLast();
+      invRenderSheet();
+    }, function () {
+      INV.busy = false;
+      INV.online = false;
+      INV.result = { kind: 'fallback', why: '발송 서버에 연결하지 못했습니다',
+        list: targets.map(function (m) { return { name: m.name, phone: m.phone, text: invRender(INV.tpl, m, link) }; }) };
+      invRenderSheet();
+    });
+    return;
+  }
+
+  INV.busy = false;
+  INV.result = { kind: 'fallback', why: '문자 자동 발송이 아직 설정되지 않았습니다(알리고 API 키·발송 서버 IP 등록 필요)',
+    list: targets.map(function (m) { return { name: m.name, phone: m.phone, text: invRender(INV.tpl, m, link) }; }) };
+  invSaveLast();
+  invRenderSheet();
+}
+function invSaveLast(){
+  try {
+    INV.last = { at: new Date().toISOString(), link: invModeLink(), n: (INV.result && INV.result.list ? INV.result.list.length : 0),
+      kind: INV.result ? INV.result.kind : '' };
+    invSave();
+  } catch (e) {}
+}
+
+/* ── 인앱 브라우저 / 크롬으로 열기 ── */
+function invInApp(){
+  var ua = navigator.userAgent || '';
+  try {
+    if (/KAKAOTALK/i.test(ua)) return '카카오톡';
+    if (/NAVER\(inapp/i.test(ua)) return '네이버';
+    if (/Instagram/i.test(ua)) return '인스타그램';
+    if (/FBAN|FBAV|FB_IAB/i.test(ua)) return '페이스북';
+    if (/\bLine\//i.test(ua)) return '라인';
+    if (/DaumApps|\bDaum\b/i.test(ua)) return '다음';
+    if (/musical_ly|TikTok/i.test(ua)) return '틱톡';
+    if (/NAVER/i.test(ua) && /inapp/i.test(ua)) return '네이버';
+    if (/Android/i.test(ua) && /; wv\)/i.test(ua)) return '앱 안의 브라우저';
+  } catch (e) {}
+  return '';
+}
+function invIsAndroid(){ try { return /Android/i.test(navigator.userAgent || ''); } catch (e) { return false; } }
+function invIsIOS(){ try { return /iPad|iPhone|iPod/.test(navigator.userAgent || ''); } catch (e) { return false; } }
+function invChromeIntent(url){
+  var src = String(url || location.href);
+  var rest = src.replace(/^https?:\/\//i, '');
+  return 'intent://' + rest + '#Intent;scheme=https;package=com.android.chrome;end';
+}
+function invOpenChrome(){
+  var url = location.href;
+  if (invIsAndroid()) {
+    var done = false;
+    try {
+      var t = setTimeout(function () {
+        if (done) return;
+        done = true;
+        copyText(url, '주소를 복사했습니다 · 크롬 주소창에 붙여넣어 주세요');
+      }, 1400);
+      window.addEventListener('visibilitychange', function once() {
+        if (document.hidden) { done = true; clearTimeout(t); document.removeEventListener('visibilitychange', once); }
+      });
+      location.href = invChromeIntent(url);
+      return;
+    } catch (e) { note('chromeIntent', e); }
+  }
+  if (!invIsIOS()) { try { window.open(url, '_blank'); return; } catch (e) {} }
+  copyText(url, '주소를 복사했습니다 · 크롬(사파리) 주소창에 붙여넣어 주세요');
+}
+function invInAppNotice(name, auto){
+  openSheet(
+    '<h3>🌐 ' + escAttr(name || '앱') + ' 안에서 열렸습니다</h3>' +
+    '<p class="lead">지금 화면은 <b>' + escAttr(name || '앱 내부 브라우저') + '</b> 안입니다. 여기서는 <b>홈 화면에 추가(앱 설치)</b>가 되지 않고, <b>카메라·마이크 권한</b>도 막히거나 강의실 연결이 끊길 수 있습니다.</p>' +
+    '<ul class="kv">' +
+    '<li>오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)</li>' +
+    '<li>아래 <b>크롬으로 열기</b>를 눌러도 됩니다 (안드로이드)</li>' +
+    '<li>주소를 복사해 크롬 주소창에 붙여넣어도 됩니다</li>' +
+    '</ul>' +
+    '<div class="copyrow"><button class="btn pri" data-inv="chrome">🌐 크롬으로 열기</button>' +
+    '<button class="btn" data-inv="copy-url">주소 복사</button></div>' +
+    '<div class="row"><button class="btn" data-act="close">그래도 여기서 계속</button></div>' +
+    (auto ? '<p class="tiny">이 안내는 한 번만 뜹니다.</p>' : '')
+  );
+}
+
+/* ── 시트 ── */
+function invIsOpen(){ return !!$('#invRoot'); }
+function invOpen(view){
+  INV.view = view || INV.view || 'home';
+  R.sheetTab = 'invite';
+  invRenderSheet();
+  if (INV.online === null) invLoad(true);
+}
+function invRenderSheet(){
+  var html = invSheetHtml();
+  openSheet(html);
+}
+function invPaintHome(){
+  if (!invIsOpen() || INV.view !== 'home') return;
+  var box = $('#invList');
+  if (box) { box.innerHTML = invMembersHtml(); invPaintCount(); return; }
+  invRenderSheet();
+}
+function invPaintCount(){
+  var n = invSelected().length;
+  var c = $('#invCount');
+  if (c) c.textContent = n ? ('선택 ' + n + '명') : '대상 선택';
+  var b = $('#invSendBtn');
+  if (b) {
+    b.classList.toggle('dim', !n);
+    b.disabled = false;
+  }
+  var all = $('#invAllBtn');
+  if (all) all.textContent = (n && n === INV.members.length) ? '전체 해제' : '전체 선택';
+}
+
+function invMembersHtml(){
+  if (!INV.members.length) {
+    return '<div class="invempty">아직 명단이 없습니다.<br><b>회원 등록 링크</b>를 보내거나, <b>주소록</b>에서 골라 넣으세요.</div>';
+  }
+  var h = '';
+  INV.members.forEach(function (m) {
+    var on = !!INV.sel[m.id];
+    h += '<div class="mm' + (on ? ' on' : '') + '" data-inv="sel" data-id="' + escAttr(m.id) + '">' +
+      '<span class="ck">' + (on ? '✓' : '') + '</span>' +
+      '<span class="nm">' + escAttr(m.name || '(이름 없음)') + '</span>' +
+      '<span class="tel">' + escAttr(m.phone ? invFmtPhone(m.phone) : '번호 없음') + '</span>' +
+      '<button class="x" data-inv="del" data-id="' + escAttr(m.id) + '" title="명단에서 빼기">✕</button>' +
+      '</div>';
+  });
+  return h;
+}
+
+function invStatTags(){
+  var h = '';
+  if (INV.online === true) h += '<span class="invtag ok">명단 서버 연결됨 · 폰·PC 같은 명단</span>';
+  else if (INV.online === false) h += '<span class="invtag warn">서버 연결 안 됨 · 이 기기에만 저장</span>';
+  else h += '<span class="invtag">명단 서버 확인 중…</span>';
+  if (INV.sms.configured === true) {
+    h += '<span class="invtag ok">문자 자동발송 준비됨' + (INV.sms.points != null ? ' · ' + Math.round(INV.sms.points).toLocaleString() + 'P' : '') + '</span>';
+    if (INV.sms.testOnly) h += '<span class="invtag warn">시험 모드(내 번호만)</span>';
+  } else if (INV.sms.configured === false) {
+    h += '<span class="invtag warn">문자 자동발송 설정 필요</span>';
+  }
+  return '<div class="invstat">' + h + '</div>';
+}
+
+function invSheetHtml(){
+  if (INV.view === 'add') return invAddHtml();
+  if (INV.view === 'paste') return invPasteHtml();
+  if (INV.view === 'more') return invMoreHtml();
+  if (INV.view === 'connect') return invConnectHtml();
+  if (INV.view === 'preview') return invPreviewHtml();
+  if (INV.view === 'sending') return invSendingHtml();
+
+  var h = '<div id="invRoot">';
+  h += '<h3>👤 초대 · 회원</h3>';
+  h += '<p class="lead">명단에 있는 사람에게 <b>초대 링크를 한 번에</b> 보냅니다 · 지금 <b>' + INV.members.length + '명</b></p>';
+  h += invStatTags();
+
+  /* 회원 등록 링크 */
+  h += '<div class="invsec">';
+  h += '<div class="invh">회원 등록 링크 <span class="n">받은 사람이 직접 등록</span></div>';
+  if (INV.join) {
+    h += '<button class="invlink" data-inv="copy-join">' + escAttr(invJoinLink()) + '</button>';
+    h += '<div class="copyrow"><button class="btn pri" data-inv="copy-join">🔗 링크 복사</button>' +
+      '<button class="btn" data-inv="share-join">📤 보내기</button>' +
+      '<button class="btn" data-inv="msg-join">💬 문자로</button></div>';
+    h += '<p class="tiny" style="margin-top:8px">이 링크를 받은 사람이 <b>이름·휴대폰</b>만 넣으면 아래 명단에 자동으로 쌓입니다. 링크는 계속 쓸 수 있습니다.</p>';
+  } else {
+    h += '<p class="tiny">' + (INV.online === false ? '명단 서버에 연결되면 링크가 만들어집니다. 잠시 뒤 <b>다시 시도</b>를 눌러 주세요.' : '링크를 만드는 중입니다…') + '</p>';
+    h += '<div class="row"><button class="btn" data-inv="reload">🔄 다시 시도</button></div>';
+  }
+  h += '</div>';
+
+  /* 명단 */
+  h += '<div class="invsec">';
+  h += '<div class="invh">회원 명단 <span class="n">' + INV.members.length + '명</span></div>';
+  h += '<div class="invtools">' +
+    '<button class="invchip" data-inv="all" id="invAllBtn">전체 선택</button>' +
+    '<button class="invchip" data-inv="contacts">📱 주소록</button>' +
+    '<button class="invchip" data-inv="add">＋ 직접</button>' +
+    '<button class="invchip" data-inv="paste">📋 붙여넣기</button>' +
+    '<button class="invchip" data-inv="more">⋯ 더</button>' +
+    '</div>';
+  h += '<div class="mmlist" id="invList">' + invMembersHtml() + '</div>';
+  if (!invContactsSupported()) {
+    h += '<p class="tiny" style="margin-top:6px">이 브라우저는 폰 주소록 선택을 지원하지 않습니다 · <b>＋ 직접</b>이나 <b>📋 붙여넣기</b>로 넣어 주세요.</p>';
+  }
+  h += '</div>';
+
+  /* 발송 */
+  h += '<div class="invsec">';
+  h += '<div class="invh">초대 보내기 <span class="n" id="invCount">대상 선택</span></div>';
+  h += '<div class="invmode">' +
+    '<button data-inv="mode" data-mode="lk" class="' + (INV.mode === 'lk' ? 'on' : '') + '">🏫 단체 강의실</button>' +
+    '<button data-inv="mode" data-mode="p2p" class="' + (INV.mode === 'p2p' ? 'on' : '') + '">👥 소모임</button>' +
+    '<button data-inv="mode" data-mode="link" class="' + (INV.mode === 'link' ? 'on' : '') + '">🔗 스튜디오만</button>' +
+    '</div>';
+  h += '<div class="row"><button class="btn pri" id="invSendBtn" data-inv="preview">미리보기 → 발송</button></div>';
+  if (INV.last) {
+    h += '<p class="tiny" style="margin-top:8px">최근 발송 ' + escAttr(String(INV.last.at || '').slice(5, 16).replace('T', ' ')) +
+      ' · ' + (INV.last.n || 0) + '명 · ' + (INV.last.kind === 'sms' ? '문자 자동발송' : '문자 앱') + '</p>';
+  }
+  h += '</div>';
+
+  h += '<div class="hr"></div>';
+  h += '<p class="tiny">명단은 <b>kfsia-linux-01</b> 서버에 저장됩니다. 서버에 못 붙으면 이 기기에만 저장되고, 위 상태줄에 표시됩니다.</p>';
+  h += '</div>';
+  return h;
+}
+
+function invAddHtml(){
+  return '<div id="invRoot">' +
+    '<h3>＋ 수강생 직접 추가</h3>' +
+    '<p class="lead">이름과 휴대폰 번호를 넣으면 명단에 저장됩니다.</p>' +
+    '<input type="text" id="invName" maxlength="20" placeholder="이름 (예: 홍길동)">' +
+    '<input type="tel" id="invPhone" inputmode="tel" maxlength="20" placeholder="휴대폰 (010-0000-0000)">' +
+    '<input type="text" id="invNote" maxlength="30" placeholder="메모 (선택: 지역·과정 등)">' +
+    '<div class="copyrow"><button class="btn pri" data-inv="add-save">저장</button>' +
+    '<button class="btn" data-inv="home">취소</button></div>' +
+    '<p class="tiny" style="margin-top:10px">여러 명은 <b>📋 붙여넣기</b>가 빠릅니다 — 한 줄에 <b>이름,010-0000-0000</b>.</p>' +
+    '</div>';
+}
+
+function invPasteHtml(){
+  return '<div id="invRoot">' +
+    '<h3>📋 붙여넣기로 여러 명 등록</h3>' +
+    '<p class="lead">한 줄에 한 명씩. <b>이름,010-0000-0000</b> 또는 <b>이름 01000000000</b> 형식이면 됩니다. (엑셀에서 붙여넣어도 됩니다)</p>' +
+    '<textarea id="invPaste" placeholder="홍길동, 010-1234-5678&#10;김영희 01098765432&#10;박철수,010-5555-6666"></textarea>' +
+    '<div class="copyrow"><button class="btn pri" data-inv="paste-add">명단에 넣기</button>' +
+    '<button class="btn" data-inv="home">취소</button></div>' +
+    '</div>';
+}
+
+function invConnectHtml(){
+  return '<div id="invRoot">' +
+    '<h3>다른 기기 코드 넣기</h3>' +
+    '<p class="lead">지금 쓰는 기기의 <b>연결 코드</b>를 아래에 붙여넣으면 같은 명단을 봅니다.</p>' +
+    '<input type="text" id="invConnectKey" maxlength="80" placeholder="연결 코드 붙여넣기" autocomplete="off">' +
+    '<div class="copyrow"><button class="btn pri" data-inv="connect-save">연결</button>' +
+    '<button class="btn" data-inv="home">취소</button></div>' +
+    '<p class="tiny" style="margin-top:10px">연결 코드는 남에게 보내지 마세요 · 명단을 읽고 고칠 수 있는 열쇠입니다.</p>' +
+    '</div>';
+}
+function invMoreHtml(){
+  return '<div id="invRoot">' +
+    '<h3>⋯ 명단 관리</h3>' +
+    '<div class="invsec"><div class="invh">내보내기·가져오기</div>' +
+    '<div class="copyrow"><button class="btn" data-inv="export-csv">CSV 내보내기</button>' +
+    '<button class="btn" data-inv="export-json">JSON 내보내기</button></div>' +
+    '<div class="row"><button class="btn" data-inv="import">파일에서 가져오기 (CSV·JSON)</button></div>' +
+    '<input type="file" id="invFile" accept=".csv,.txt,.json,text/csv,application/json" hidden>' +
+    '</div>' +
+    '<div class="invsec"><div class="invh">기기 연결</div>' +
+    '<p class="tiny">다른 폰·PC에서 같은 명단을 쓰려면 그 기기에서 이 <b>연결 코드</b>를 넣으세요. (연결 코드는 남에게 보내지 마세요)</p>' +
+    '<button class="invlink" data-inv="copy-key">' + escAttr(INV.key || '(서버 연결 후 만들어집니다)') + '</button>' +
+    '<div class="row"><button class="btn" data-inv="copy-key">연결 코드 복사</button>' +
+    '<button class="btn" data-inv="connect">다른 기기 코드 넣기</button></div>' +
+    '</div>' +
+    '<div class="invsec"><div class="invh">방 코드</div>' +
+    '<p class="tiny">초대 링크에 들어가는 방 코드를 새로 만듭니다. 이미 보낸 링크는 그대로 살아 있습니다.</p>' +
+    '<div class="copyrow"><button class="btn" data-inv="newroom-lk">단체 강의실 새 코드</button>' +
+    '<button class="btn" data-inv="newroom-p2p">소모임 새 코드</button></div>' +
+    '</div>' +
+    '<div class="row"><button class="btn pri" data-inv="home">닫기</button></div>' +
+    '</div>';
+}
+
+function invPreviewHtml(){
+  var t = invTargets();
+  var first = t[0] || null;
+  var link = invModeLink();
+  var sample = invRender(INV.tpl, first, link);
+  var total = 0;
+  t.forEach(function (m) { total += invCost(invRender(INV.tpl, m, link)); });
+  var remain = (INV.sms.points != null) ? Math.max(0, Math.round(INV.sms.points) - total) : null;
+  var h = '<div id="invRoot">';
+  h += '<h3>미리보기 · 확인</h3>';
+  h += '<p class="lead">아래 그대로 <b>' + t.length + '명</b>에게 보냅니다. 한 번 더 확인해 주세요.</p>';
+  h += '<div class="invsec"><div class="invh">받는 사람 <span class="n">' + t.length + '명</span></div>';
+  h += '<div class="mmlist" style="max-height:150px">';
+  t.forEach(function (m) {
+    h += '<div class="mm"><span class="nm">' + escAttr(m.name) + '</span><span class="tel">' + escAttr(invFmtPhone(m.phone)) + '</span></div>';
+  });
+  h += '</div></div>';
+  h += '<div class="invsec"><div class="invh">보낼 문구</div>';
+  h += '<pre class="invprev">' + escAttr(sample) + '</pre>';
+  h += '<textarea id="invTpl" maxlength="600" placeholder="문구">' + escAttr(INV.tpl) + '</textarea>';
+  h += '<p class="tiny">{이름} · {링크} · {강의} 가 자동으로 바뀝니다.</p>';
+  h += '</div>';
+  h += '<div class="invsec"><div class="invh">보내는 방법</div>' +
+    '<div class="invmode">' +
+    '<button data-inv="mode" data-mode="lk" class="' + (INV.mode === 'lk' ? 'on' : '') + '">🏫 단체 강의실</button>' +
+    '<button data-inv="mode" data-mode="p2p" class="' + (INV.mode === 'p2p' ? 'on' : '') + '">👥 소모임</button>' +
+    '<button data-inv="mode" data-mode="link" class="' + (INV.mode === 'link' ? 'on' : '') + '">🔗 스튜디오만</button>' +
+    '</div>';
+  h += '<button class="invlink" data-inv="copy-room" style="margin-top:8px">' + escAttr(link) + '</button>';
+  h += '<p class="tiny" style="margin-top:6px">' + (INV.mode === 'lk'
+      ? '단체 강의실은 20명 이상도 붙습니다. 방은 <b>강사가 🏫 단체 강의실 열기</b>를 누르면 열리고, 그 전에 들어온 사람은 기다립니다.'
+      : INV.mode === 'p2p'
+        ? '소모임은 1~4명. <b>강사를 먼저 열어 두어야</b> 들어옵니다.'
+        : '강의실 없이 스튜디오 화면 주소만 보냅니다.') + '</p>';
+  h += '</div>';
+  h += '<div class="invsec"><div class="invh">예상</div>' +
+    '<p class="tiny">문자 <b>' + t.length + '건</b> · 예상 ' + total.toLocaleString() + 'P' +
+    (remain != null ? (' · 발송 후 약 <b>' + remain.toLocaleString() + 'P</b>') : '') +
+    (INV.sms.configured === false ? '<br>문자 자동발송이 설정되지 않아 <b>문자 앱으로 넘기는 방식</b>으로 진행합니다.' : '') +
+    '</p></div>';
+  h += '<div class="copyrow stick"><button class="btn" data-inv="home">← 수정</button>' +
+    '<button class="btn pri" data-inv="send">확인 · 보내기</button></div>';
+  h += '</div>';
+  return h;
+}
+
+function invSendingHtml(){
+  var r = INV.result;
+  var h = '<div id="invRoot">';
+  if (INV.busy || !r) {
+    return h + '<h3>보내는 중…</h3><p class="lead">잠시만 기다려 주세요.</p></div>';
+  }
+  if (r.kind === 'sms') {
+    h += '<h3>문자 발송 결과</h3>';
+    h += '<p class="lead">성공 <b>' + r.sent + '건</b> · 실패 <b>' + r.failed + '건</b>' +
+      (r.points != null ? ' · 잔여 약 ' + Math.round(r.points).toLocaleString() + 'P' : '') + '</p>';
+    h += '<div class="mmlist">';
+    (r.list || []).forEach(function (x) {
+      h += '<div class="mm"><span class="ck" style="background:' + (x.ok ? '#2fd4b8' : '#ff6b6b') + ';border-color:' +
+        (x.ok ? '#2fd4b8' : '#ff6b6b') + ';color:#04231d">' + (x.ok ? '✓' : '!') + '</span>' +
+        '<span class="nm">' + escAttr(x.name || '') + '</span><span class="tel">' + escAttr(x.phone || '') + '</span>' +
+        '<span class="tel" style="color:' + (x.ok ? '#7ff0dc' : '#ffb3b3') + '">' + (x.ok ? '보냄' : (x.code || '실패')) + '</span></div>';
+    });
+    h += '</div>';
+  } else {
+    h += '<h3>문자 앱으로 보내기</h3>';
+    h += '<p class="lead">' + escAttr(r.why || '') + '</p>';
+    h += '<p class="tiny" style="margin-bottom:10px">아래 <b>문자 앱</b>을 한 사람씩 누르면 문구가 채워진 채로 문자 앱이 열립니다. <b>보내기</b>만 누르시면 됩니다.</p>';
+    h += '<div class="mmlist" style="max-height:260px">';
+    (r.list || []).forEach(function (x, i) {
+      var body = encodeURIComponent(x.text);
+      var href = 'sms:' + invDigits(x.phone) + '?body=' + body;
+      h += '<div class="mm"><span class="nm">' + escAttr(x.name || '') + '<br><span class="tel">' + escAttr(invFmtPhone(invDigits(x.phone))) + '</span></span>' +
+        '<a class="smsbtn" href="' + escAttr(href) + '">문자 앱</a>' +
+        '<button class="x" data-inv="copy-one" data-i="' + i + '" title="문구 복사">⧉</button></div>';
+    });
+    h += '</div>';
+    h += '<div class="copyrow"><button class="btn" data-inv="copy-all">전체 문구 복사</button>' +
+      '<button class="btn" data-inv="share-text">📤 공유</button></div>';
+    h += '<p class="tiny" style="margin-top:8px">카톡·밴드로 보낼 때는 <b>공유</b>나 <b>전체 문구 복사</b>가 편합니다.</p>';
+  }
+  h += '<div class="row stick"><button class="btn pri" data-inv="home">닫기</button></div>';
+  h += '</div>';
+  return h;
+}
+
+/* ── 시트 클릭/입력 ── */
+on(sheet, 'click', function (e) {
+  try {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('[data-inv]');
+    if (!b) return;
+    var a = b.dataset.inv;
+    if (a === 'sel') {
+      var id = b.dataset.id;
+      if (!id) return;
+      if (INV.sel[id]) delete INV.sel[id]; else INV.sel[id] = true;
+      b.classList.toggle('on', !!INV.sel[id]);
+      var ck = b.querySelector('.ck'); if (ck) ck.textContent = INV.sel[id] ? '✓' : '';
+      invPaintCount();
+      return;
+    }
+    if (a === 'del') {
+      e.stopPropagation();
+      var did = b.dataset.id;
+      if (!did) return;
+      invDelete([did]);
+      return;
+    }
+    if (a === 'all') {
+      var n = invSelected().length;
+      invToggleAll(!(n && n === INV.members.length));
+      invPaintHome();
+      return;
+    }
+    if (a === 'contacts') { invPickContacts(); return; }
+    if (a === 'add') { invOpen('add'); return; }
+    if (a === 'paste') { invOpen('paste'); return; }
+    if (a === 'more') { invOpen('more'); return; }
+    if (a === 'home') { invOpen('home'); return; }
+    if (a === 'reload') { if (INV.online === false) { INV.key = INV.key || ''; } invLoad(false); return; }
+    if (a === 'mode') {
+      INV.mode = b.dataset.mode || 'lk';
+      invRenderSheet();
+      return;
+    }
+    if (a === 'copy-join') { if (INV.join) copyText(invJoinLink(), '회원 등록 링크를 복사했습니다'); return; }
+    if (a === 'share-join') {
+      if (!INV.join) return;
+      var jl = invJoinLink();
+      try {
+        if (navigator.share) { navigator.share({ title: '김혁 원장 강의 등록', text: '아래 링크에서 이름만 등록하면 강의 초대를 문자로 받습니다.\n' + jl, url: jl }).then(null, function () {}); return; }
+      } catch (err) {}
+      copyText(jl, '링크를 복사했습니다');
+      return;
+    }
+    if (a === 'msg-join') {
+      if (!INV.join) return;
+      var mj = invJoinLink();
+      var txt = '[' + INV.title + '] 수강 등록 링크입니다.\n' + mj + '\n크롬에서 열어 이름과 번호를 넣어 주세요.';
+      invFallbackSingle(txt);
+      return;
+    }
+    if (a === 'add-save') {
+      var nm = ($('#invName') && $('#invName').value || '').trim();
+      var ph = ($('#invPhone') && $('#invPhone').value || '').trim();
+      var nt = ($('#invNote') && $('#invNote').value || '').trim();
+      if (!nm && !ph) { softBadge('이름이나 번호를 넣어 주세요'); return; }
+      if (ph && !invNormPhone(ph)) { softBadge('휴대폰 번호를 확인해 주세요'); return; }
+      invAdd([{ name: nm, phone: ph, note: nt, src: 'add' }]);
+      toast('명단에 넣었습니다');
+      invOpen('home');
+      return;
+    }
+    if (a === 'paste-add') {
+      var raw = ($('#invPaste') && $('#invPaste').value || '');
+      var items = invParseBulk(raw);
+      if (!items.length) { softBadge('읽을 수 있는 줄이 없습니다 · 이름,번호 형식으로 넣어 주세요'); return; }
+      var added = invAdd(items);
+      toast(added.length + '명을 명단에 넣었습니다');
+      invOpen('home');
+      return;
+    }
+    if (a === 'export-csv') { invExport('csv'); return; }
+    if (a === 'export-json') { invExport('json'); return; }
+    if (a === 'import') { var f = $('#invFile'); if (f) f.click(); return; }
+    if (a === 'copy-key') { if (INV.key) copyText(INV.key, '연결 코드를 복사했습니다 · 다른 기기에서 붙여넣으세요'); return; }
+    if (a === 'connect') { invOpen('connect'); return; }
+    if (a === 'connect-save') {
+      var kk = ($('#invConnectKey') && $('#invConnectKey').value || '').trim();
+      if (!kk) { softBadge('연결 코드를 붙여넣어 주세요'); return; }
+      invConnectKey(kk);
+      return;
+    }
+    if (a === 'newroom-lk') { invPendingRoom('lk', true); invOpen('home'); toast('단체 강의실 새 방 코드를 만들었습니다'); return; }
+    if (a === 'newroom-p2p') { invPendingRoom('p2p', true); invOpen('home'); toast('소모임 새 방 코드를 만들었습니다'); return; }
+    if (a === 'preview') {
+      if (!invTargets().length) { softBadge('휴대폰 번호가 있는 수강생을 골라 주세요'); return; }
+      invOpen('preview');
+      return;
+    }
+    if (a === 'send') { invDoSend(); return; }
+    if (a === 'copy-room') { copyText(invModeLink(), '초대 링크를 복사했습니다'); return; }
+    if (a === 'copy-one') {
+      var i = parseInt(b.dataset.i, 10) || 0;
+      var row = (INV.result && INV.result.list) ? INV.result.list[i] : null;
+      if (row) copyText(row.text, row.name + ' 문구를 복사했습니다');
+      return;
+    }
+    if (a === 'copy-all') {
+      var all = (INV.result && INV.result.list ? INV.result.list : []).map(function (x) { return x.text; }).join('\n\n');
+      copyText(all, '전체 문구를 복사했습니다');
+      return;
+    }
+    if (a === 'share-text') {
+      var first = (INV.result && INV.result.list && INV.result.list[0]) ? INV.result.list[0].text : '';
+      try {
+        if (navigator.share) { navigator.share({ title: INV.title, text: first }).then(null, function () {}); return; }
+      } catch (err) {}
+      copyText(first, '문구를 복사했습니다 · 원하는 곳에 붙여넣으세요');
+      return;
+    }
+    if (a === 'chrome') { invOpenChrome(); return; }
+    if (a === 'copy-url') { copyText(location.href, '주소를 복사했습니다'); return; }
+  } catch (err) { note('invSheet', err); }
+});
+
+function invMsgJoinHtml(txt){
+  return '<div id="invRoot"><h3>💬 회원 등록 링크 문자</h3>' +
+    '<p class="lead">문자 문구를 확인하고 보내 주세요.</p>' +
+    '<textarea id="invJoinText">' + escAttr(txt) + '</textarea>' +
+    '<div class="copyrow"><button class="btn pri" data-inv="send-join-sms">확인 · 보내기</button>' +
+    '<button class="btn" data-inv="copy-joinsms">복사</button></div></div>';
+}
+
+function invFallbackSingle(txt){
+  var href = 'sms:?body=' + encodeURIComponent(txt);
+  openSheet('<div id="invRoot"><h3>💬 문자 앱으로 보내기</h3>' +
+    '<p class="lead">문자 자동발송이 설정되지 않아 문자 앱으로 넘깁니다. 받는 사람을 골라 보내 주세요.</p>' +
+    '<pre class="invprev">' + escAttr(txt) + '</pre>' +
+    '<div class="copyrow"><a class="btn pri" href="' + escAttr(href) + '">문자 앱 열기</a>' +
+    '<button class="btn" data-inv="copy-all">문구 복사</button></div></div>');
+}
+
+on(sheet, 'input', function (e) {
+  try {
+    if (!e.target) return;
+    if (e.target.id === 'invTpl') {
+      INV.tpl = e.target.value;
+      store.set('invTpl', INV.tpl);
+      var pre = $('.invprev', sheet);
+      if (pre) {
+        var t = invTargets();
+        pre.textContent = invRender(INV.tpl, t[0] || null);
+      }
+    }
+    if (e.target.id === 'invTitleInp') { INV.title = e.target.value; store.set('invTitle', INV.title); }
+  } catch (err) {}
+});
+
+on(sheet, 'change', function (e) {
+  try {
+    var t = e.target;
+    if (t && t.id === 'invFile' && t.files && t.files[0]) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var items = invParseImport(String(fr.result || ''), t.files[0].name);
+        if (!items.length) { softBadge('가져올 항목을 찾지 못했습니다'); return; }
+        var added = invAdd(items);
+        toast(added.length + '명을 가져왔습니다');
+        invOpen('home');
+      };
+      fr.readAsText(t.files[0]);
+    }
+  } catch (err) { note('invFile', err); }
+});
+
+/* ── 붙여넣기/파일 파싱 ── */
+function invParseLine(line){
+  var s = String(line || '').replace(/\u00a0/g, ' ').trim();
+  if (!s) return null;
+  var phone = '';
+  var name = '';
+  var m = s.match(/(0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4})/);
+  if (m) {
+    phone = invNormPhone(m[1]);
+    name = s.replace(m[1], '').replace(/[,;\t|]/g, ' ').replace(/\s+/g, ' ').trim();
+  } else {
+    var parts = s.split(/[,;\t|]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (parts.length >= 2) {
+      var a = invNormPhone(parts[0]), b = invNormPhone(parts[parts.length - 1]);
+      if (a && !b) { phone = a; name = parts.slice(1).join(' '); }
+      else if (b && !a) { phone = b; name = parts.slice(0, -1).join(' '); }
+      else { name = parts[0]; phone = b || a || ''; }
+    } else {
+      name = s;
+    }
+  }
+  name = name.replace(/\s+/g, ' ').replace(/^[-–—]+/, '').trim().slice(0, 24);
+  if (!name && !phone) return null;
+  return { name: name, phone: phone, src: 'paste' };
+}
+function invParseBulk(raw){
+  var out = [];
+  String(raw || '').split(/\r?\n/).forEach(function (line) {
+    var it = invParseLine(line);
+    if (it) out.push(it);
+  });
+  return out;
+}
+function invParseImport(text, name){
+  var n = String(name || '').toLowerCase();
+  if (n.slice(-5) === '.json') {
+    try {
+      var j = JSON.parse(text);
+      var arr = Array.isArray(j) ? j : (j.members || []);
+      return arr.map(function (x) {
+        return { name: x.name || '', phone: x.phone || x.tel || '', email: x.email || '', note: x.note || '', src: 'import' };
+      }).filter(function (x) { return x.name || x.phone; });
+    } catch (e) { note('json import', e); }
+  }
+  var rows = String(text || '').split(/\r?\n/);
+  var out = [];
+  rows.forEach(function (line, i) {
+    if (i === 0 && /이름|name/i.test(line) && !/\d{3}/.test(line)) return;
+    var it = invParseLine(line);
+    if (it) { it.src = 'import'; out.push(it); }
+  });
+  return out;
+}
+function invExport(kind){
+  var rows = INV.members;
+  var body, type, ext;
+  if (kind === 'json') {
+    body = JSON.stringify({ owner: INV.owner, join: INV.join, members: rows }, null, 2);
+    type = 'application/json'; ext = 'json';
+  } else {
+    var lines = ['이름,휴대폰,이메일,메모'];
+    rows.forEach(function (m) {
+      lines.push([m.name, invFmtPhone(m.phone || ''), m.email || '', m.note || ''].map(function (x) {
+        return '"' + String(x).replace(/"/g, '""') + '"';
+      }).join(','));
+    });
+    body = '\ufeff' + lines.join('\r\n');
+    type = 'text/csv;charset=utf-8'; ext = 'csv';
+  }
+  try {
+    var blob = new Blob([body], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '수강생명단-' + new Date().toISOString().slice(0, 10) + '.' + ext;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 1500);
+    toast(rows.length + '명을 ' + ext.toUpperCase() + '로 내보냈습니다');
+  } catch (e) { note('export', e); softBadge('내보내기를 지원하지 않는 브라우저입니다'); }
+}
+function invConnectKey(key){
+  key = String(key || '').trim();
+  invApi('/owner?key=' + encodeURIComponent(key)).then(function (r) {
+    if (!r.ok || !r.data.ok) { softBadge('연결 코드가 맞지 않습니다'); return; }
+    INV.key = key; INV.join = r.data.join || ''; INV.owner = r.data.name || INV.owner;
+    invSave();
+    INV.online = true;
+    invLoad(false);
+    toast('명단을 연결했습니다 · ' + (r.data.count || 0) + '명');
+  }, function () { softBadge('서버에 연결하지 못했습니다'); });
+}
+
+/* ── 회원 가입 화면 (?join=코드) ── */
+function invJoinScreen(code){
+  var el = $('#joinScr');
+  if (!el) return;
+  INV.joinTry = code;
+  var app = invInApp();
+  el.innerHTML =
+    '<div class="jwrap"><div class="jcard">' +
+    '<div class="jbrand"><span class="jk">2단 강의 스튜디오</span></div>' +
+    '<h1>강의 수강 등록</h1>' +
+    '<p class="jlead">이름과 휴대폰 번호를 넣으면 <b id="jnOwner">김혁 원장</b>의 수강생 명단에 등록됩니다. 강의가 열리면 <b>초대 문자</b>를 받습니다.</p>' +
+    '<label class="jf"><span>이름 <b>*</b></span><input id="jnName" type="text" maxlength="20" placeholder="홍길동" autocomplete="name"></label>' +
+    '<div class="jcontact"><button type="button" data-j="contact">📱 폰 주소록에서 가져오기</button></div>' +
+    '<label class="jf"><span>휴대폰 <i>선택</i></span><input id="jnPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel"></label>' +
+    '<label class="jf"><span>이메일 <i>선택</i></span><input id="jnEmail" type="email" maxlength="60" placeholder="name@example.com" autocomplete="email"></label>' +
+    '<button class="jbtn" data-j="submit" id="jnSubmit">등록하기</button>' +
+    '<p class="jnote" id="jnNote"></p>' +
+    (app ? '<div class="jwarn">🌐 지금은 <b>' + escAttr(app) + '</b> 안에서 열렸습니다. 앱 설치는 물론, 강의실 <b>카메라·마이크</b>가 막힐 수 있습니다. 오른쪽 위 <b>⋮ → 다른 브라우저로 열기</b> 또는 <b>크롬으로 열기</b>를 눌러 주세요.</div>' : '') +
+    '</div>' +
+    (app ? '<button class="jchrome" data-j="chrome">🌐 크롬으로 열기</button>' : '') +
+    '<p class="jfoot">문의: 김혁 원장 · ' + escAttr(baseHost()) + '</p>' +
+    '</div>';
+  el.classList.add('on');
+  document.body.classList.add('joinmode');
+  setTimeout(function () {
+    var i = $('#jnName'); if (i) { try { i.focus(); } catch (e) {} }
+  }, 350);
+  invApi('/health').then(function (h) { if (h.ok && h.data && h.data.sms) INV.sms.configured = !!h.data.sms.configured; }, function () {});
+  invApi('/owner?key=' + encodeURIComponent(code)).then(function (r) {
+    if (r.ok && r.data && r.data.ok) {
+      var o = $('#jnOwner'); if (o) o.textContent = r.data.name || '김혁 원장';
+    }
+  }, function () {});
+}
+function baseHost(){
+  try { return location.host || 'dkd90000.github.io'; } catch (e) { return 'dkd90000.github.io'; }
+}
+function invJoinSubmit(){
+  var name = ($('#jnName') && $('#jnName').value || '').trim();
+  var phone = ($('#jnPhone') && $('#jnPhone').value || '').trim();
+  var email = ($('#jnEmail') && $('#jnEmail').value || '').trim();
+  var nt = $('#jnNote');
+  var btn = $('#jnSubmit');
+  if (!name) { if (nt) nt.textContent = '이름을 넣어 주세요.'; return; }
+  if (phone && !invNormPhone(phone)) { if (nt) nt.textContent = '휴대폰 번호를 확인해 주세요.'; return; }
+  if (btn) { btn.disabled = true; btn.textContent = '등록 중…'; }
+  if (nt) nt.textContent = '';
+  invApi('/join', { join: INV.joinTry, name: name, phone: phone, email: email }).then(function (r) {
+    if (r.ok && r.data && r.data.ok) {
+      var owner = r.data.owner_name || '김혁 원장';
+      var el = $('#joinScr');
+      el.innerHTML =
+        '<div class="jwrap"><div class="jcard jdone">' +
+        '<div class="jok">✓</div>' +
+        '<h1>등록되었습니다</h1>' +
+        '<p class="jlead"><b>' + escAttr(name) + '</b> 님이 <b>' + escAttr(owner) + '</b>의 수강생 명단에 들어갔습니다.<br>강의가 열리면 <b>초대 문자</b>를 받습니다.</p>' +
+        '<div class="jbox">' + (phone ? escAttr(invFmtPhone(invNormPhone(phone))) : '휴대폰 번호를 넣지 않아 문자를 받을 수 없습니다.') + '</div>' +
+        '<p class="jnote">잘못 넣으셨다면 원장님께 말씀해 주세요.</p>' +
+        '</div></div>';
+      setTimeout(function () { try { el.scrollTop = 0; } catch (e) {} }, 60);
+      return;
+    }
+    var msg = (r.data && r.data.code === 'join_code_unknown') ? '등록 링크가 올바르지 않습니다. 원장님께 새 링크를 받아 주세요.'
+      : (r.data && r.data.code === 'phone_invalid') ? '휴대폰 번호를 확인해 주세요.'
+      : '등록하지 못했습니다 · 잠시 뒤 다시 눌러 주세요.';
+    if (nt) nt.textContent = msg;
+    if (btn) { btn.disabled = false; btn.textContent = '등록하기'; }
+  }, function () {
+    if (nt) nt.textContent = '서버에 연결하지 못했습니다 · 인터넷을 확인하고 다시 눌러 주세요.';
+    if (btn) { btn.disabled = false; btn.textContent = '등록하기'; }
+  });
+}
+
+on($('#joinScr'), 'click', function (e) {
+  try {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('[data-j]');
+    if (!b) return;
+    var a = b.dataset.j;
+    if (a === 'submit') { invJoinSubmit(); return; }
+    if (a === 'contact') {
+      if (!invContactsSupported()) { var nt = $('#jnNote'); if (nt) nt.textContent = '이 브라우저는 주소록 선택을 지원하지 않습니다 · 직접 넣어 주세요.'; return; }
+      try {
+        navigator.contacts.select(['name', 'tel'], { multiple: false }).then(function (list) {
+          var c = (list || [])[0];
+          if (!c) return;
+          if (c.name && c.name[0]) { var n = $('#jnName'); if (n) n.value = c.name[0]; }
+          if (c.tel && c.tel[0]) { var p = $('#jnPhone'); if (p) p.value = c.tel[0]; }
+        }, function () {});
+      } catch (err) {}
+      return;
+    }
+    if (a === 'chrome') { invOpenChrome(); return; }
+  } catch (err) { note('joinScr', err); }
+});
+
+/* ── 하단 링크 바 ── */
+var LB_LAST = '';
+function lbLinks(){
+  var out = [];
+  if (LK.roomId) out.push({ k: 'lk', label: '강의', url: invBase() + '?room=' + encodeURIComponent(LK.roomId) + '&mode=livekit', title: '단체 강의실 초대 링크' });
+  else if (R.room) out.push({ k: 'p2p', label: '강의', url: invBase() + '?room=' + encodeURIComponent(R.room), title: '소모임 초대 링크' });
+  if (INV.join) out.push({ k: 'join', label: '회원', url: invJoinLink(), title: '회원 등록 링크' });
+  return out;
+}
+function paintLinkBar(){
+  try {
+    var list = lbLinks();
+    var bar = $('#linkBar');
+    if (!bar) return;
+    var url = $('#lbUrl'), kind = $('#lbKind');
+    if (!list.length) {
+      if (LB_LAST !== 'none') {
+        LB_LAST = 'none';
+        if (kind) kind.textContent = '회원';
+        if (url) url.textContent = (INV.online === false ? '서버 연결 안 됨 · 기기에만 저장' : '링크 만드는 중…');
+      }
+      return;
+    }
+    var pick = list[0];
+    if (INV.bar) {
+      var f = list.filter(function (x) { return x.k === INV.bar || (INV.bar === 'room' && x.k !== 'join'); })[0];
+      if (f) pick = f;
+    }
+    if (LB_LAST !== pick.url) {
+      LB_LAST = pick.url;
+      if (url) url.textContent = pick.url;
+      if (kind) kind.textContent = pick.label;
+      bar.title = pick.title;
+    }
+  } catch (e) { note('paintLinkBar', e); }
+}
+function lbCycle(){
+  var list = lbLinks();
+  if (list.length < 2) {
+    if (INV.join) copyText(invJoinLink(), '회원 등록 링크를 복사했습니다');
+    else invOpen('home');
+    return;
+  }
+  var i = 0;
+  for (var k = 0; k < list.length; k++) if (list[k].url === LB_LAST) i = k;
+  INV.bar = list[(i + 1) % list.length].k;
+  LB_LAST = '';
+  paintLinkBar();
+}
+function lbCurrent(){
+  var list = lbLinks();
+  for (var i = 0; i < list.length; i++) if (list[i].url === LB_LAST) return list[i];
+  return list[0] || null;
+}
+on($('#lbUrl'), 'click', function () {
+  var c = lbCurrent();
+  if (!c) { invOpen('home'); return; }
+  copyText(c.url, '링크를 복사했습니다');
+  try {
+    var el = $('#lbUrl');
+    el.classList.add('copied');
+    setTimeout(function () { el.classList.remove('copied'); }, 700);
+  } catch (e) {}
+});
+on($('#lbKind'), 'click', lbCycle);
+on($('#lbOpen'), 'click', function () {
+  var c = lbCurrent();
+  if (!c) { invOpen('home'); return; }
+  try { window.open(c.url, '_blank'); } catch (e) { copyText(c.url, '링크를 복사했습니다'); }
+});
+on($('#lbChrome'), 'click', invOpenChrome);
+setInterval(paintLinkBar, 1200);
+
+/* ── 시작 ── */
+(function invBoot(){
+  try {
+    paintLinkBar();
+    var jc = '';
+    try {
+      var qs = new URLSearchParams(location.search || '');
+      jc = String(qs.get('join') || '').replace(/[^a-z0-9]/gi, '').slice(0, 12).toLowerCase();
+    } catch (e) {}
+    if (jc) invJoinScreen(jc);
+    setTimeout(function () {
+      if (jc) invHealth(); else invLoad(true);
+    }, 1100);
+    var app = invInApp();
+    if (app) {
+      try {
+        if (!sessionStorage.getItem('invInApp')) {
+          sessionStorage.setItem('invInApp', '1');
+          setTimeout(function () { invInAppNotice(app, true); }, 1400);
+        }
+      } catch (e) {}
+    }
+  } catch (e) { note('invBoot', e); }
+})();
 
 /* ══ 19. 시작 ═════════════════════════════════════════════════ */
 try{
