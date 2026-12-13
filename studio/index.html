@@ -472,6 +472,56 @@ body.dragging .pane{transition:none!important}
   .dock .facebtn{width:44px;height:44px}
   .chipbtn{height:44px;padding:0 10px;font-size:11px;gap:4px}
 }
+
+/* ══ 2026-12-13 추가: ▶️ 영상 링크 · 👥 소모임 초대 ══════════════ */
+/* 교안 자리 영상 레이어 */
+#deckMedia{background:#000}
+#deckMedia iframe,#deckMedia video{width:100%;height:100%;border:0;object-fit:contain;background:#000;display:block}
+
+/* 실습 자리 영상 링크 뷰 */
+#pracMedia{background:#000}
+#pracMedia iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#pracMedia video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.mediatag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#8ff7e4;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-bar a button{height:32px;padding:0 9px;border-radius:8px;background:rgba(20,32,45,.85);border:1px solid #2b3f55;font-size:10.5px;font-weight:700;color:#d5e4f3}
+
+/* 참여자 스트립 */
+.roomstrip{display:none;flex:0 0 auto;align-items:stretch;gap:6px;padding:6px 8px;background:#080e15;border-top:1px solid #1b2937;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.roomstrip::-webkit-scrollbar{display:none}
+.roomstrip.on{display:flex}
+.rtile{position:relative;flex:0 0 auto;width:104px;height:68px;border-radius:10px;overflow:hidden;background:#0c1520;border:1px solid #24364a}
+.rtile.me{border-color:#2c6f66}
+.rtile video{width:100%;height:100%;object-fit:cover;background:#05080c;display:block}
+.rtile.me video{transform:scaleX(-1)}
+.rtile .nm{position:absolute;left:4px;bottom:3px;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:9px;font-weight:800;color:#e6f6ff;background:rgba(6,12,18,.72);border-radius:5px;padding:1px 5px}
+.rtile .spk{position:absolute;right:4px;top:3px;font-size:9px;background:rgba(6,12,18,.72);border-radius:5px;padding:1px 4px;display:none}
+.rtile.talking .spk{display:block}
+.roomctrl{flex:0 0 auto;display:flex;flex-direction:column;gap:3px;justify-content:center;padding-left:2px}
+.roomctrl button{height:30px;padding:0 9px;border-radius:8px;background:#16232f;border:1px solid #2b4056;
+  font-size:10px;font-weight:800;color:#d5e4f3;white-space:nowrap}
+.roomctrl button.on{background:#3a1216;border-color:#8e2b33;color:#ffd7d7}
+.roomctrl button.pri{background:#123a33;border-color:#2c7d72;color:#9ff6e5}
+
+/* 소모임/단체 시트 */
+.rtabs{display:flex;gap:6px;margin:0 0 12px}
+.rtabs button{flex:1;min-width:0;padding:9px 10px;border-radius:12px;background:#0c151f;border:1px solid #24364a;text-align:left;line-height:1.25}
+.rtabs button .k{display:block;font-size:13px;font-weight:800;color:#cfdcea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtabs button .s{display:block;font-size:10.5px;color:#7d90a5;margin-top:2px;font-weight:600}
+.rtabs button.on{background:rgba(47,212,184,.1);border-color:#2c7d72}
+.rtabs button.on .k{color:#8ff7e4}
+.rstatus{display:flex;align-items:center;gap:9px;background:#0b1621;border:1px solid #1f3346;border-radius:11px;padding:10px 12px;
+  font-size:12px;color:#bcd0e3;line-height:1.5;margin-top:4px}
+.rstatus .dot{width:8px;height:8px;border-radius:50%;background:#5d6e80;flex:0 0 auto}
+.rstatus.on .dot{background:#2fd4b8;box-shadow:0 0 8px rgba(47,212,184,.8);animation:pulse 1.6s infinite}
+.rstatus.warn .dot{background:#ffb454}
+.copyrow{display:flex;gap:8px;margin-top:10px}
+.copyrow .btn{height:46px}
+.sheet input.link{font-family:"JetBrains Mono",monospace;font-size:12px;height:44px;color:#9ff6e5;-webkit-user-select:text;user-select:text}
+.roomnote{font-size:11.5px;color:#8ea0b6;line-height:1.6;margin-top:10px}
+@media (max-height:560px){ .rtile{width:88px;height:54px} .roomstrip{padding:4px 6px} .roomctrl button{height:26px} }
+@media (max-width:430px){ .rtile{width:92px;height:60px} .roomstrip{gap:5px;padding:5px 6px} .roomctrl button{font-size:9.5px;padding:0 7px} }
 </style>
 </head>
 <body>
@@ -623,6 +673,10 @@ body.dragging .pane{transition:none!important}
             <div class="layer" id="deckPdf"><iframe id="pdfFrame" title="PDF 교안"></iframe></div>
             <div class="layer" id="deckUrl"><iframe id="slideUrlFrame" title="웹 교안"></iframe></div>
             <div class="layer" id="deckVideo"><video id="slideVideo" playsinline controls preload="metadata"></video></div>
+            <div class="layer" id="deckMedia">
+              <iframe id="slideMediaFrame" title="교안 영상" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <video id="slideMediaVideo" playsinline controls preload="metadata"></video>
+            </div>
           </div>
           <canvas id="ink"></canvas>
           <div id="laserLayer"><div class="l-dot" id="laserDot"></div></div>
@@ -638,6 +692,7 @@ body.dragging .pane{transition:none!important}
         <span class="p-tag b">실습 화면</span>
         <div class="p-tools">
           <button class="tb sm hide-pip" data-prac="sample" id="btnSample">샘플</button>
+          <button class="tb hide-pip" id="btnMedia" title="유튜브·영상 링크">▶️</button>
           <button class="tb hide-pip" id="btnVideo" title="동영상 파일">🎬</button>
           <button class="tb hide-pip" data-prac="screen" id="btnShare" title="화면 공유">🖥</button>
           <button class="tb hide-pip" data-prac="url" id="btnPracUrl" title="웹사이트">🔗</button>
@@ -816,6 +871,18 @@ body.dragging .pane{transition:none!important}
             <button id="btnPracUrlEdit">주소 변경</button>
           </div>
         </div>
+
+        <div class="pracview" id="pracMedia">
+          <iframe id="mediaFrame" title="영상 링크" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="no-referrer-when-downgrade" style="display:none"></iframe>
+          <video id="mediaVideo" playsinline controls preload="metadata" style="display:none"></video>
+          <div class="pv-bar">
+            <span class="mediatag">▶️ <span id="mediaName">영상</span></span>
+            <span class="sp"></span>
+            <a id="mediaOpen" href="#" target="_blank" rel="noreferrer" style="text-decoration:none"><button>원본 열기 ↗</button></a>
+            <button id="btnMediaEdit">링크 변경</button>
+            <button id="btnMediaClose">닫기</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -856,7 +923,10 @@ body.dragging .pane{transition:none!important}
   </div>
 </main>
 
+<div class="roomstrip" id="roomStrip"></div>
+
 <nav class="dock">
+  <button class="facebtn off" id="btnRoom" title="소모임 초대 · 단체 강의실"><span>👥</span><span class="st"></span></button>
   <button class="facebtn" id="btnFaceToggle" title="강사 얼굴"><span>👤</span><span class="st"></span></button>
   <div class="presets" id="presets">
     <button class="chipbtn" data-preset="half">5:5</button>
@@ -1365,7 +1435,7 @@ function slideCount(){
 }
 function setDeckLayer(){
   $$('#deck .layer').forEach(function(l){ l.classList.remove('on'); });
-  var map = { sample:'#deckSlides', images:'#deckImg', pdf:'#deckPdf', url:'#deckUrl', video:'#deckVideo' };
+  var map = { sample:'#deckSlides', images:'#deckImg', pdf:'#deckPdf', url:'#deckUrl', video:'#deckVideo', media:'#deckMedia' };
   var sel = map[st.src];
   if(sel){ var el = $(sel); if(el) el.classList.add('on'); }
 }
@@ -1386,6 +1456,7 @@ function renderSlides(){
     if(pageNum){
       if(st.src === 'pdf') pageNum.textContent = 'p.' + st.pdfPage;
       else if(st.src === 'video') pageNum.textContent = '동영상';
+      else if(st.src === 'media') pageNum.textContent = '영상';
       else pageNum.textContent = (Math.min(st.page, Math.max(0, n - 1)) + 1) + '/' + Math.max(1, n);
     }
     drawInk(); updateSlideNote();
@@ -1398,6 +1469,7 @@ function goPage(delta){
       renderSlides(); return;
     }
     if(st.src === 'video'){ return; }
+    if(st.src === 'media'){ return; }
     var n = slideCount();
     if(n < 2){ if(delta) toast('이 교안은 한 장짜리입니다'); return; }
     st.page = (st.page + delta + n) % n;
@@ -1431,6 +1503,7 @@ on($('#btnFile'), 'click', function(){
     '<p class="lead">PDF·이미지·동영상 중 무엇이든 이 화면에 띄울 수 있습니다. 동영상은 폰에서도 바로 재생됩니다.</p>' +
     '<div class="row"><button class="btn pri" data-act="pickfile">📕 PDF·이미지</button>' +
     '<button class="btn" data-act="pickvideo-slides">🎬 동영상</button></div>' +
+    '<div class="row"><button class="btn" data-act="openmedia">▶️ 유튜브·영상 링크</button></div>' +
     '<div class="row"><button class="btn" data-act="sample">샘플 교안으로</button></div>' +
     '<div class="hr"></div>' +
     '<p class="tiny">PDF는 PC 크롬에서 가장 정확합니다. 폰에서는 PDF가 비어 보이면 이미지로 내보내 올리세요.</p>'
@@ -1488,13 +1561,19 @@ function updateSlideNote(){
     } else if(st.src === 'url'){
       var su = String(st.slideUrl || '').replace(/"/g, '%22');
       html = '<div><b>웹 교안</b> · 화면이 비어 있으면 이 기기에서 외부 페이지가 막힌 것입니다. <a href="' + su + '" target="_blank" rel="noreferrer">새로 열기 ↗</a></div><button class="x" data-note="close">✕</button>';
+    } else if(st.src === 'media'){
+      html = '<div><b>▶️ 교안 영상</b> · ' + escAttr(mediaTitle()) + '</div>' +
+        '<button class="x" data-note="closemedia" style="margin-left:auto;font-size:11px;font-weight:800;color:#8ff7e4;padding:0 6px">영상 닫기</button>' +
+        '<button class="x" data-note="close">✕</button>';
     }
     noteEl.innerHTML = html;
     noteEl.classList.toggle('on', !!html);
   }catch(e){ note('note', e); }
 }
 on($('#slideNote'), 'click', function(e){
-  if(e.target && e.target.dataset && e.target.dataset.note === 'close'){ this.classList.remove('on'); }
+  var d = (e.target && e.target.dataset) || {};
+  if(d.note === 'close'){ this.classList.remove('on'); return; }
+  if(d.note === 'closemedia'){ closeMedia(); }
 });
 
 /* 형광펜 */
@@ -1683,12 +1762,16 @@ function pauseSlideVideo(){
 /* ══ 11. 실습 화면 ════════════════════════════════════════════ */
 function setPractice(mode){
   try{
+    if(st.practice === 'media' && mode !== 'media') pauseMediaPlayback();
     st.practice = mode;
     $$('[data-prac]').forEach(function(b){ b.classList.toggle('on', b.dataset.prac === mode); });
     if(dashWrap) dashWrap.style.display = (mode === 'sample') ? '' : 'none';
     toggleBest('#pracScreen', mode === 'screen');
     toggleBest('#pracUrl', mode === 'url');
+    toggleBest('#pracMedia', mode === 'media');
     toggleBest('#pracVideoWrap', mode === 'video');
+    var bm = $('#btnMedia');
+    if(bm) bm.classList.toggle('on', mode === 'media');
     var bv = $('#btnVideo');
     if(bv) bv.classList.toggle('on', mode === 'video');
     if(mode === 'sample'){ scaleDash(); startLive(); }
@@ -1716,7 +1799,7 @@ function openPracticeUrlSheet(){
   );
   setTimeout(function(){ var i = $('#inpPracUrl'); if(i && i.focus) i.focus(); }, 260);
 }
-function applyPracticeUrl(u){
+function applyPracticeUrl(u, remote){
   if(!u) return;
   if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
   st.practiceUrl = u;
@@ -1727,7 +1810,7 @@ function applyPracticeUrl(u){
   var lk = $('#pracOpenLink');
   if(lk) lk.href = u;
   setPractice('url');
-  closeSheet();
+  if(!remote) closeSheet();
 }
 
 /* 화면 공유 */
@@ -2210,6 +2293,1277 @@ function stopRecording(){
   }
 }
 
+/* ══ 15.5 ▶️ 영상 링크 (유튜브·쇼츠·비메오·MP4) ═══════════════ */
+var media = { url:'', kind:'', id:'', start:0 };
+
+function escAttr(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function toSecs(v){
+  v = String(v == null ? '' : v).trim();
+  if(!v) return 0;
+  if(/^\d+$/.test(v)) return Math.min(86400, parseInt(v, 10) || 0);
+  var m = v.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i);
+  if(!m) return 0;
+  return Math.min(86400, (parseInt(m[1] || 0, 10) * 3600) + (parseInt(m[2] || 0, 10) * 60) + (parseInt(m[3] || 0, 10)));
+}
+function parseMediaUrl(raw){
+  var u = String(raw == null ? '' : raw).trim();
+  if(!u) return null;
+  /* 아이디만 붙여넣은 경우 */
+  if(/^[\w-]{11}$/.test(u) && !/^https?:/i.test(u)) return { url:'https://www.youtube.com/watch?v=' + u, kind:'youtube', id:u, start:0 };
+  if(!/^https?:\/\//i.test(u)){
+    if(/^(www\.|m\.)?(youtube\.com|youtu\.be|vimeo\.com)\//i.test(u)) u = 'https://' + u;
+    else if(/\.(mp4|webm|ogv|ogg|m4v|mov)(\?|#|$)/i.test(u)) u = 'https://' + u;
+    else return { url:u, kind:'bad', id:'', start:0 };
+  }
+  var out = { url:u, kind:'web', id:'', start:0 };
+  var url = null;
+  try{ url = new URL(u); }catch(e){ return out; }
+  if(!url || !/^https?:$/.test(url.protocol)) return { url:u, kind:'bad', id:'', start:0 };
+  var host = (url.hostname || '').toLowerCase().replace(/^www\./, '').replace(/^m\./, '');
+  var id = '';
+  try{
+    if(host === 'youtu.be'){ id = (url.pathname.split('/')[1] || ''); }
+    else if(host === 'youtube.com' || host === 'youtube-nocookie.com'){
+      if(/^\/watch/.test(url.pathname)) id = url.searchParams.get('v') || '';
+      else {
+        var mm = url.pathname.match(/^\/(?:shorts|embed|live|v)\/([\w-]{5,})/i);
+        if(mm) id = mm[1];
+      }
+    }
+  }catch(e){ note('parseMedia', e); }
+  var tRaw = '';
+  try{ tRaw = url.searchParams.get('t') || url.searchParams.get('start') || url.searchParams.get('time_continue') || ''; }catch(e){}
+  var start = toSecs(tRaw);
+  if(!start && url.hash){
+    var hm = String(url.hash).match(/[#&]t=(\d+)/);
+    if(hm) start = parseInt(hm[1], 10) || 0;
+  }
+  if(id && /^[\w-]{5,}$/.test(id)){ out.kind = 'youtube'; out.id = id; out.start = start; return out; }
+  if(host === 'vimeo.com' || host === 'player.vimeo.com'){
+    var vm = String(url.pathname).match(/(\d{6,})/);
+    if(vm){ out.kind = 'vimeo'; out.id = vm[1]; out.start = start; return out; }
+  }
+  if(/\.(mp4|webm|ogv|ogg|m4v|mov)(\?|#|$)/i.test(url.pathname + url.search)) out.kind = 'file';
+  out.start = start;
+  return out;
+}
+function ytEmbed(id, start){
+  return 'https://www.youtube.com/embed/' + encodeURIComponent(id) +
+    '?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1' + (start ? '&start=' + start : '');
+}
+function mediaEmbedSrc(){
+  if(media.kind === 'youtube') return ytEmbed(media.id, media.start);
+  if(media.kind === 'vimeo') return 'https://player.vimeo.com/video/' + encodeURIComponent(media.id) + '?autoplay=1' + (media.start ? '&t=' + media.start : '');
+  return media.url;
+}
+function mediaTitle(){
+  if(media.kind === 'youtube') return 'YouTube · ' + media.id;
+  if(media.kind === 'vimeo') return 'Vimeo · ' + media.id;
+  if(media.kind === 'file'){
+    var f = String(media.url).split('/').pop().split('?')[0];
+    try{ f = decodeURIComponent(f); }catch(e){}
+    return f || '동영상';
+  }
+  try{ return new URL(media.url).hostname.replace(/^www\./, ''); }catch(e){ return '영상'; }
+}
+function pauseMediaPlayback(){
+  try{
+    var fr = $('#mediaFrame');
+    if(fr){
+      try{ if(fr.contentWindow) fr.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*'); }catch(e){}
+      try{ fr.removeAttribute('src'); }catch(e){}
+    }
+    var vd = $('#mediaVideo');
+    if(vd){ try{ vd.pause(); }catch(e){} try{ vd.removeAttribute('src'); vd.load(); }catch(e){} }
+  }catch(e){ note('pauseMedia', e); }
+}
+function showPracMedia(){
+  try{
+    stopScreenShare(); closePracticeVideo();
+    var fr = $('#mediaFrame'), vd = $('#mediaVideo'), nm = $('#mediaName'), op = $('#mediaOpen');
+    if(!fr || !vd) return;
+    if(media.kind === 'file'){
+      try{ fr.removeAttribute('src'); }catch(e){}
+      fr.style.display = 'none';
+      vd.style.display = 'block';
+      try{ vd.src = media.url; }catch(e){}
+      try{
+        var pr = vd.play();
+        if(pr && pr.then) pr.then(null, function(){ note('media.play'); });
+      }catch(e){}
+    } else {
+      try{ vd.pause(); vd.removeAttribute('src'); }catch(e){}
+      vd.style.display = 'none';
+      fr.style.display = 'block';
+      try{ fr.src = mediaEmbedSrc(); }catch(e){ note('media.frame', e); }
+    }
+    if(nm) nm.textContent = mediaTitle();
+    if(op) op.href = media.url;
+    setPractice('media');
+  }catch(e){ note('showPracMedia', e); }
+}
+function showDeckMedia(){
+  try{
+    var fr = $('#slideMediaFrame'), vd = $('#slideMediaVideo');
+    if(!fr || !vd) return false;
+    pauseSlideVideo();
+    if(st.practice === 'media'){ pauseMediaPlayback(); setPractice('sample'); }
+    if(media.kind === 'file'){
+      try{ fr.removeAttribute('src'); }catch(e){}
+      try{ vd.src = media.url; }catch(e){}
+      try{
+        var pr = vd.play();
+        if(pr && pr.then) pr.then(null, function(){ note('deckMedia.play'); });
+      }catch(e){}
+    } else {
+      try{ vd.pause(); vd.removeAttribute('src'); }catch(e){}
+      try{ fr.src = mediaEmbedSrc(); }catch(e){ note('deckMedia.frame', e); }
+    }
+    st.src = 'media'; st.page = 0;
+    renderSlides();
+    return true;
+  }catch(e){ note('showDeckMedia', e); return false; }
+}
+function stopDeckMedia(){
+  try{
+    var fr = $('#slideMediaFrame'), vd = $('#slideMediaVideo');
+    if(fr){
+      try{ if(fr.contentWindow) fr.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*'); }catch(e){}
+      try{ fr.removeAttribute('src'); }catch(e){}
+    }
+    if(vd){ try{ vd.pause(); vd.removeAttribute('src'); }catch(e){} }
+  }catch(e){ note('stopDeckMedia', e); }
+}
+function closeMedia(){
+  try{
+    pauseMediaPlayback();
+    var fr = $('#mediaFrame'), vd = $('#mediaVideo');
+    if(fr) fr.style.display = 'none';
+    if(vd) vd.style.display = 'none';
+    if(st.src === 'media'){ stopDeckMedia(); st.src = 'sample'; st.page = 0; renderSlides(); }
+    if(st.practice === 'media') setPractice('sample');
+  }catch(e){ note('closeMedia', e); }
+}
+function openMedia(raw, target, remote){
+  var p = parseMediaUrl(raw);
+  if(!p){ softBadge('주소를 입력해 주세요'); return false; }
+  if(p.kind === 'bad'){
+    softBadge('영상 주소가 아닙니다 · 유튜브 링크나 <b>https://…mp4</b> 주소를 넣어 주세요', 6000);
+    return false;
+  }
+  media.url = p.url; media.kind = p.kind; media.id = p.id || ''; media.start = p.start || 0;
+  if(target === 'slides'){
+    if(!showDeckMedia()){ softBadge('교안 영상 자리를 찾지 못했습니다'); return false; }
+    if(!remote) toast(mediaTitle() + ' — 교안 자리에 띄웠습니다');
+  } else {
+    showPracMedia();
+    if(!remote) toast(mediaTitle() + ' — 실습 창에 띄웠습니다');
+  }
+  if(!remote) R.lastSent = '';
+  return true;
+}
+function openMediaSheet(){
+  openSheet(
+    '<h3>▶️ 영상 링크 띄우기</h3>' +
+    '<p class="lead">유튜브(보통·단축·쇼츠), 비메오, MP4 주소를 붙여넣으면 그대로 재생됩니다.</p>' +
+    '<input type="url" id="inpMediaUrl" placeholder="https://youtu.be/..." value="' + escAttr(media.url) + '">' +
+    '<div class="row"><button class="btn pri" data-act="media-practice">실습 창에 띄우기</button>' +
+    '<button class="btn" data-act="media-slides">교안 자리에</button></div>' +
+    '<div class="hr"></div>' +
+    '<p class="tiny">유튜브 영상은 <b>소유자가 외부 삽입을 막아 두면</b> 검은 화면만 나옵니다. 그때는 <b>원본 열기 ↗</b>로 유튜브에서 보세요.<br>' +
+    '피클 앱 안의 미리보기는 외부 통신이 막혀 재생되지 않습니다 — <b>크롬</b>에서 열면 그대로 나옵니다.</p>'
+  );
+}
+function mediaSheetSubmit(target){
+  var i = $('#inpMediaUrl');
+  var u = (i && i.value || '').trim();
+  if(!u){ softBadge('주소를 입력해 주세요'); return; }
+  if(openMedia(u, target)) closeSheet();
+}
+on($('#btnMedia'), 'click', function(){ openMediaSheet(); });
+on($('#btnMediaEdit'), 'click', function(){ openMediaSheet(); });
+on($('#btnMediaClose'), 'click', function(){ closeMedia(); });
+
+/* ══ 15.6 👥 소모임 초대 (WebRTC P2P · PeerJS · 서버비 0원) ═══ */
+/* STUN 만 쓴다 — 죽은 TURN 서버를 넣으면 데이터 채널이 붙지 않는다(2026-12-13 실측).
+   통신사 NAT 가 막는 상대가 있으면 단체 강의실(AWS 중계 서버)로 넘어가면 된다. */
+var ICE = {
+  iceServers: [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'stun:global.stun.twilio.com:3478' },
+    { urls: 'stun:stun.cloudflare.com:3478' }
+  ]
+};
+var PEER_URLS = [
+  'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
+  'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'
+];
+var MIC = { echoCancellation:true, noiseSuppression:true, autoGainControl:true };
+var R = {
+  peer:null, loading:null, ready:false, role:'', room:'',
+  peers:{}, tileEls:{}, stream:null,
+  mic:true, cam:true, audioBlocked:false,
+  lastSent:'', sheetTab:'small', joinCode:'',
+  name: store.get('roomName', '') || '',
+  group: store.get('groupConf', null) || { url:'', token:'' },
+  max:4
+};
+if(!R.group || typeof R.group !== 'object') R.group = { url:'', token:'' };
+
+function roomActive(){ return !!(R.ready && R.room); }
+function inviteLink(){
+  var base = location.origin + location.pathname;
+  if(!/^https?:/i.test(base)) base = 'https://dkd90000.github.io/kimhyuk-blog-tool/studio/';
+  return base + '?room=' + encodeURIComponent(R.room);
+}
+function myName(){ return R.name || (R.role === 'host' ? '김혁 원장' : '참여자'); }
+
+function peerLoad(){
+  if(window.Peer) return Promise.resolve(true);
+  if(R.loading) return R.loading;
+  R.loading = new Promise(function(resolve){
+    var i = 0, done = false, tid = 0;
+    function finish(ok){
+      if(done) return;
+      done = true;
+      try{ clearTimeout(tid); }catch(e){}
+      resolve(!!ok);
+    }
+    tid = setTimeout(function(){ finish(!!window.Peer); }, 9000);
+    function next(){
+      if(done) return;
+      if(window.Peer) return finish(true);
+      if(i >= PEER_URLS.length) return finish(false);
+      var s = document.createElement('script');
+      s.src = PEER_URLS[i++];
+      s.async = true;
+      s.onload = function(){ if(window.Peer) finish(true); else next(); };
+      s.onerror = function(){ try{ if(s.parentNode) s.parentNode.removeChild(s); }catch(e){} next(); };
+      try{ document.head.appendChild(s); }catch(e){ finish(false); }
+    }
+    next();
+  });
+  return R.loading;
+}
+function roomIdNew(){
+  var c = 'abcdefghijkmnpqrstuvwxyz23456789', s = 'kimhyuk-';
+  for(var i = 0; i < 6; i++) s += c.charAt(Math.floor(Math.random() * c.length));
+  return s;
+}
+function roomUnavailable(){
+  openSheet(
+    '<h3>👥 소모임 초대는 크롬에서</h3>' +
+    '<p class="lead">피클 앱 안의 미리보기는 <b>외부 통신(초대 연결)과 카메라</b>가 막혀 있습니다. 같은 스튜디오를 크롬에서 열면 방을 만들고 초대 링크를 보낼 수 있습니다.</p>' +
+    '<div class="row"><a class="btn pri" href="https://dkd90000.github.io/kimhyuk-blog-tool/studio/">크롬에서 열기 ↗</a>' +
+    '<button class="btn" data-act="close">닫기</button></div>' +
+    '<div class="hr"></div>' +
+    '<p class="tiny">크롬에서 열고 <b>👥 → 🏗 방 만들기 → 🔗 초대 링크 복사</b> 순서로 쓰시면 됩니다.</p>'
+  );
+}
+
+/* ── 내 카메라·마이크 (얼굴 창과 같은 스트림을 쓴다) ── */
+function ensureAV(){
+  return new Promise(function(resolve){
+    try{
+      if(camStream && camStream.getAudioTracks && camStream.getAudioTracks().length){
+        R.stream = camStream;
+        return resolve(camStream);
+      }
+      if(!cap.cam || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        return resolve(camStream || null);
+      }
+      if(camStream){
+        navigator.mediaDevices.getUserMedia({ audio:MIC }).then(function(a){
+          try{
+            var at = a.getAudioTracks()[0];
+            if(at) camStream.addTrack(at);
+          }catch(e){ note('mic add', e); }
+          R.stream = camStream;
+          resolve(camStream);
+        }, function(err){ note('mic', err); R.stream = camStream; resolve(camStream); });
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({
+        video:{ facingMode:'user', width:{ ideal:1280 }, height:{ ideal:720 } },
+        audio:MIC
+      }).then(function(stream){
+        camOn(stream);
+        R.stream = camStream || stream;
+        if(faceVideo && camStream) try{ faceVideo.srcObject = camStream; }catch(e){}
+        resolve(R.stream);
+      }, function(err){
+        note('av', err);
+        markCamNeed();
+        navigator.mediaDevices.getUserMedia({ audio:MIC }).then(function(a){
+          R.stream = a; resolve(a);
+        }, function(e2){
+          note('av2', e2);
+          softBadge('카메라·마이크를 열지 못했습니다 · <b>허용</b>을 고른 뒤 👥를 다시 눌러 주세요', 7000);
+          resolve(null);
+        });
+      });
+    }catch(e){ note('ensureAV', e); resolve(null); }
+  });
+}
+
+/* ── 방 열기 / 들어가기 ── */
+var ROOM_MAX = 4;
+function roomStart(){
+  if(roomActive()){ openRoomSheet(); return; }
+  if(!cap.cam){
+    roomUnavailable();
+    return;
+  }
+  softBadge('초대 연결을 준비하고 있습니다… (처음 한 번만)', 9000);
+  ensureAV().then(function(){
+    return peerLoad();
+  }).then(function(ok){
+    if(!ok){ roomUnavailable(); return; }
+    var id = roomIdNew();
+    var p = null;
+    try{ p = new Peer(id, { config:ICE, debug:0 }); }catch(e){ note('peer new', e); softBadge('연결을 시작하지 못했습니다 · 잠시 뒤 다시 눌러 주세요'); return; }
+    R.peer = p;
+    p.on('open', function(){
+      R.ready = true; R.role = 'host'; R.room = id; R.lastSent = '';
+      toast('소모임 방이 열렸습니다');
+      paintTiles();
+      openRoomSheet('small');
+    });
+    p.on('connection', roomOnConn);
+    p.on('call', roomOnCall);
+    p.on('error', roomOnError);
+    p.on('disconnected', function(){ roomReconnect(); });
+  }, function(err){
+    note('roomStart', err);
+    roomUnavailable();
+  });
+}
+function roomJoin(rid){
+  var id = String(rid || '').trim().replace(/[^\w-]/g, '');
+  if(id.length < 3){ softBadge('방 코드가 올바르지 않습니다'); return; }
+  if(roomActive() && R.room === id){ openRoomSheet(); return; }
+  if(!cap.cam){ roomUnavailable(); return; }
+  softBadge('방에 들어가는 중입니다…', 9000);
+  ensureAV().then(function(){ return peerLoad(); }).then(function(ok){
+    if(!ok){ roomUnavailable(); return; }
+    var p = null;
+    try{ p = new Peer(null, { config:ICE, debug:0 }); }catch(e){ note('peer new2', e); return; }
+    R.peer = p;
+    p.on('open', function(){
+      R.ready = true; R.role = 'guest'; R.room = id; R.lastSent = '';
+      roomConnectTo(id, true);
+      paintTiles();
+      openRoomSheet('small');
+      softBadge('방에 연결했습니다', 3500);
+    });
+    p.on('connection', roomOnConn);
+    p.on('call', roomOnCall);
+    p.on('error', roomOnError);
+    p.on('disconnected', function(){ roomReconnect(); });
+  }, function(){ roomUnavailable(); });
+}
+function roomReconnect(){
+  try{
+    setTimeout(function(){
+      try{
+        if(R.peer && !R.peer.destroyed && R.peer.disconnected) R.peer.reconnect();
+      }catch(e){ note('reconnect', e); }
+    }, 1400);
+  }catch(e){}
+}
+function roomErrText(err){
+  var t = (err && err.type) || '';
+  if(t === 'peer-unavailable') return '강사 화면이 꺼져 있거나 방이 닫혔습니다 · 링크를 다시 확인해 주세요';
+  if(t === 'browser-incompatible') return '이 브라우저에서는 화상 연결이 안 됩니다 · 크롬에서 열어 주세요';
+  if(t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'socket-closed') return '연결이 잠시 끊겼습니다 · 다시 연결하는 중입니다';
+  if(t === 'unavailable-id') return '방 주소가 겹쳤습니다 · 새 방으로 다시 엽니다';
+  if(t === 'webrtc') return '상대와 영상 연결이 느립니다 · 잠시 뒤 다시 시도합니다';
+  return '';
+}
+function roomOnError(err){
+  var t = (err && err.type) || '';
+  note('peer', t || err);
+  var msg = roomErrText(err);
+  if(msg) softBadge(msg, 7000);
+  if(t === 'unavailable-id' && R.role === 'host'){
+    try{ if(R.peer && !R.peer.destroyed) R.peer.destroy(); }catch(e){}
+    R.peer = null; R.ready = false; R.room = '';
+    setTimeout(function(){ roomStart(); }, 900);
+  } else if(t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'socket-closed'){
+    roomReconnect();
+  } else if(t === 'peer-unavailable' && R.role === 'guest'){
+    softBadge('방을 찾지 못했습니다 · 강사가 방을 닫았거나 코드가 다릅니다', 8000);
+  }
+}
+
+/* ── 참여자 연결 ── */
+function peerRec(id){
+  if(!R.peers[id]) R.peers[id] = { id:id, conn:null, call:null, stream:null, name:'', has:true, videoEl:null };
+  return R.peers[id];
+}
+function roomAttachConn(conn, knownId){
+  var id = conn.peer || knownId;
+  if(!id) return;
+  var rec = peerRec(id);
+  if(rec.conn && rec.conn !== conn && rec.conn.open){
+    try{ conn.close(); }catch(e){}
+    return;
+  }
+  rec.conn = conn;
+  conn.on('open', function(){
+    try{ conn.send({ t:'hi', n:myName(), has:!!R.stream }); }catch(e){ note('send hi', e); }
+    roomSendStateTo(rec);
+    roomMaybeCall(id);
+  });
+  conn.on('data', function(d){ roomOnData(id, d); });
+  conn.on('close', function(){ roomDrop(id); });
+  conn.on('error', function(e){ note('conn', e); });
+  paintTiles();
+}
+function roomConnectTo(id, dial){
+  if(!R.peer || !R.ready || !id) return;
+  if(R.peers[id] && R.peers[id].conn) return;
+  var conn = null;
+  try{ conn = R.peer.connect(id, { reliable:true }); }catch(e){ note('connect', e); return; }
+  if(!conn) return;
+  roomAttachConn(conn, id);
+  if(dial) roomCall(id);
+}
+function roomOnConn(conn){
+  var id = conn.peer;
+  if(!id) return;
+  if(R.role === 'host' && Object.keys(R.peers).length >= (ROOM_MAX - 1)){
+    try{
+      conn.on('open', function(){
+        try{ conn.send({ t:'full' }); }catch(e){}
+        setTimeout(function(){ try{ conn.close(); }catch(e){} }, 1200);
+      });
+    }catch(e){}
+    return;
+  }
+  roomAttachConn(conn, id);
+}
+function roomCall(id){
+  if(!R.stream || !R.peer || !R.ready) return;
+  var rec = peerRec(id);
+  if(rec.call) return;
+  var call = null;
+  try{ call = R.peer.call(id, R.stream); }catch(e){ note('call', e); return; }
+  if(!call) return;
+  rec.call = call;
+  call.on('stream', function(s){ roomGotStream(id, s); });
+  call.on('close', function(){ roomDrop(id, true); });
+  call.on('error', function(e){ note('callE', e); });
+}
+function roomOnCall(call){
+  var id = call && call.peer;
+  if(!id) return;
+  var rec = peerRec(id);
+  rec.call = call;
+  try{ if(R.stream) call.answer(R.stream); else call.answer(); }catch(e){ note('answer', e); }
+  call.on('stream', function(s){ roomGotStream(id, s); });
+  call.on('close', function(){ roomDrop(id, true); });
+  call.on('error', function(e){ note('callE2', e); });
+}
+function roomMaybeCall(id){
+  var rec = R.peers[id];
+  if(!rec || rec.call) return;
+  var mine = R.peer ? String(R.peer.id) : '';
+  if(!mine) return;
+  var dial;
+  if(!R.stream) dial = false;
+  else if(rec.has === false) dial = true;
+  else dial = (mine < String(id));
+  if(dial) roomCall(id);
+}
+function tryPlay(el){
+  try{
+    var pr = el.play();
+    if(pr && pr.then) pr.then(null, function(){
+      if(!R.audioBlocked){ R.audioBlocked = true; paintTiles(); }
+    });
+  }catch(e){
+    if(!R.audioBlocked){ R.audioBlocked = true; }
+  }
+}
+function roomGotStream(id, stream){
+  var rec = peerRec(id);
+  rec.stream = stream;
+  paintTiles();
+}
+function roomDrop(id, mediaOnly){
+  var rec = R.peers[id];
+  if(!rec) return;
+  try{ if(rec.call) rec.call.close(); }catch(e){}
+  if(!mediaOnly){
+    try{ if(rec.conn) rec.conn.close(); }catch(e){}
+    delete R.peers[id];
+    var t = R.tileEls[id];
+    if(t){ try{ t.root.parentNode.removeChild(t.root); }catch(e){} delete R.tileEls[id]; }
+  } else {
+    rec.stream = null;
+    rec.call = null;
+  }
+  paintTiles();
+}
+
+/* ── 데이터 채널 ── */
+function roomSendTo(rec, obj){
+  try{ if(rec && rec.conn && rec.conn.open) rec.conn.send(obj); }catch(e){}
+}
+function roomSendStateTo(rec){
+  roomSendTo(rec, { t:'state', s: stateSnap() });
+  if(R.role === 'host') roomSendTo(rec, { t:'roster', host:R.peer ? R.peer.id : '', ids: roomIds() });
+}
+function roomBroadcast(obj){
+  Object.keys(R.peers).forEach(function(id){ roomSendTo(R.peers[id], obj); });
+}
+function roomIds(){
+  var ids = [];
+  if(R.peer && R.peer.id) ids.push(R.peer.id);
+  Object.keys(R.peers).forEach(function(id){ if(ids.indexOf(id) < 0) ids.push(id); });
+  return ids;
+}
+function roomOnData(id, d){
+  try{
+    if(!d || !d.t) return;
+    var rec = R.peers[id];
+    if(d.t === 'hi'){
+      if(rec){
+        rec.name = String(d.n || '').slice(0, 20) || '참여자';
+        rec.has = d.has !== false;
+        if(!rec.greeted){ rec.greeted = true; toast(rec.name + ' 님이 들어왔습니다'); }
+        paintTiles();
+        roomMaybeCall(id);
+      }
+      if(R.role === 'host'){
+        roomBroadcast({ t:'roster', host:R.peer ? R.peer.id : '', ids: roomIds() });
+      }
+      return;
+    }
+    if(d.t === 'roster'){
+      if(R.role === 'host') return;
+      var host = String(d.host || '');
+      var ids = d.ids || [];
+      ids.forEach(function(rid){
+        rid = String(rid || '');
+        if(!rid || rid === (R.peer ? R.peer.id : '') || R.peers[rid]) return;
+        if(rid === host){ roomConnectTo(rid, false); return; }
+        if(R.peer && String(R.peer.id) < rid) roomConnectTo(rid, false);
+      });
+      return;
+    }
+    if(d.t === 'state'){ roomApplyState(d.s || {}); return; }
+    if(d.t === 'bye'){
+      var wasHost = (R.role === 'guest' && id === R.room);
+      roomDrop(id);
+      if(wasHost){ softBadge('강사가 방을 닫았습니다 · 다시 들어가려면 새 초대 링크가 필요합니다', 8000); roomLeave(); }
+      return;
+    }
+    if(d.t === 'full'){
+      softBadge('이 방은 <b>4명</b>이 다 찼습니다 · 강사에게 새 방을 요청해 주세요', 8000);
+      roomDrop(id);
+      return;
+    }
+  }catch(e){ note('roomData', e); }
+}
+
+/* ── 교안·영상 상태 동기화 ── */
+function stateSnap(){
+  return {
+    src: st.src, page: st.page, pdf: st.pdfPage,
+    surl: st.slideUrl || '',
+    practice: st.practice, purl: st.practiceUrl || '',
+    media: (st.practice === 'media' || st.src === 'media') ? media.url : '',
+    mkind: media.kind, mstart: media.start
+  };
+}
+function roomTick(){
+  if(!roomActive()) return;
+  try{
+    var s = JSON.stringify(stateSnap());
+    if(s === R.lastSent) return;
+    R.lastSent = s;
+    if(R.mode === 'lk'){ lkSendState(); return; }
+    roomBroadcast({ t:'state', s: stateSnap() });
+  }catch(e){ note('roomTick', e); }
+}
+function roomApplyState(s){
+  if(!s) return;
+  try{
+    if(s.media && s.media !== media.url){
+      openMedia(s.media, s.practice === 'media' ? 'practice' : 'slides', true);
+    } else if(!s.media && media.url && media.url !== '' && (st.practice === 'media' || st.src === 'media')){
+      closeMedia();
+    }
+    var okSrc = { sample:1, images:1, pdf:1, url:1, video:1, media:1 };
+    if(s.src && s.src !== st.src && okSrc[s.src] && s.src !== 'media'){
+      if(s.src === 'url' && s.surl){
+        st.slideUrl = s.surl;
+        var f = $('#slideUrlFrame'); if(f) f.src = s.surl;
+      }
+      if(st.src === 'media') stopDeckMedia();
+      st.src = s.src;
+      st.page = Math.max(0, parseInt(s.page, 10) || 0);
+      if(s.pdf) st.pdfPage = Math.max(1, parseInt(s.pdf, 10) || 1);
+      renderSlides();
+    } else if(typeof s.page === 'number' && s.page !== st.page && (st.src === 'sample' || st.src === 'images')){
+      st.page = Math.max(0, s.page);
+      renderSlides();
+    } else if(s.pdf && st.src === 'pdf' && s.pdf !== st.pdfPage){
+      st.pdfPage = Math.max(1, s.pdf);
+      renderSlides();
+    }
+    if(s.practice && s.practice !== 'media' && s.practice !== st.practice){
+      if(s.practice === 'url' && s.purl) applyPracticeUrl(s.purl, true);
+      else if(s.practice === 'sample') setPractice('sample');
+    }
+  }catch(e){ note('applyState', e); }
+  setTimeout(function(){ try{ R.lastSent = JSON.stringify(stateSnap()); }catch(e){} }, 90);
+}
+
+/* ── 참여자 타일 ── */
+function ensureRoomCtrl(){
+  var root = $('#roomStrip');
+  if(!root) return;
+  if(root.querySelector('.roomctrl')) return;
+  var c = document.createElement('div');
+  c.className = 'roomctrl';
+  c.innerHTML =
+    '<button data-room="mic">🎤 마이크</button>' +
+    '<button data-room="cam">📷 카메라</button>' +
+    '<button data-room="audio" class="pri" style="display:none">🔊 소리 켜기</button>' +
+    '<button data-room="sheet">⚙ 방 정보</button>' +
+    '<button data-room="leave">🚪 나가기</button>';
+  root.appendChild(c);
+}
+function ensureTile(id, isMe, name){
+  if(R.tileEls[id]) return R.tileEls[id];
+  var root = $('#roomStrip');
+  if(!root) return null;
+  var d = document.createElement('div');
+  d.className = 'rtile' + (isMe ? ' me' : '');
+  var v = document.createElement('video');
+  v.autoplay = true; v.playsInline = true; v.muted = !!isMe;
+  var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = name || (isMe ? '나' : '참여자');
+  var sp = document.createElement('span'); sp.className = 'spk'; sp.textContent = '🎤';
+  d.appendChild(v); d.appendChild(nm); d.appendChild(sp);
+  var ctrl = root.querySelector('.roomctrl');
+  if(ctrl) root.insertBefore(d, ctrl); else root.appendChild(d);
+  var t = { root:d, video:v, nm:nm, spk:sp };
+  R.tileEls[id] = t;
+  return t;
+}
+function paintTiles(){
+  try{
+    if(R.mode === 'lk'){ lkPaint(); return; }
+    var root = $('#roomStrip');
+    var btn = $('#btnRoom');
+    if(btn) btn.classList.toggle('off', !roomActive());
+    if(!root) return;
+    if(!roomActive()){
+      root.classList.remove('on');
+      root.innerHTML = '';
+      R.tileEls = {};
+      return;
+    }
+    root.classList.add('on');
+    ensureRoomCtrl();
+    var myId = R.peer ? String(R.peer.id) : '';
+    var ids = [myId].concat(Object.keys(R.peers));
+    Object.keys(R.tileEls).forEach(function(k){
+      if(ids.indexOf(k) < 0){
+        try{ if(R.tileEls[k].root.parentNode) R.tileEls[k].root.parentNode.removeChild(R.tileEls[k].root); }catch(e){}
+        delete R.tileEls[k];
+      }
+    });
+    ids.forEach(function(id){
+      var isMe = (id === myId);
+      var rec = isMe ? null : R.peers[id];
+      var name = isMe ? (R.name || '나') : ((rec && rec.name) || '참여자');
+      var t = ensureTile(id, isMe, name);
+      if(!t) return;
+      if(t.nm) t.nm.textContent = name;
+      if(!t.video) return;
+      var src = isMe ? R.stream : (rec && rec.stream);
+      if(src){
+        if(t.video.srcObject !== src){ try{ t.video.srcObject = src; }catch(e){} }
+        t.video.style.display = 'block';
+        tryPlay(t.video);
+      } else {
+        t.video.style.display = 'none';
+      }
+    });
+    var mc = root.querySelector('[data-room="mic"]');
+    if(mc) mc.classList.toggle('on', !R.mic);
+    var cc = root.querySelector('[data-room="cam"]');
+    if(cc) cc.classList.toggle('on', !R.cam);
+    var ac = root.querySelector('[data-room="audio"]');
+    if(ac) ac.style.display = R.audioBlocked ? '' : 'none';
+  }catch(e){ note('paintTiles', e); }
+}
+function roomUnblockAudio(){
+  R.audioBlocked = false;
+  Object.keys(R.tileEls).forEach(function(id){ tryPlay(R.tileEls[id].video); });
+  paintTiles();
+  toast('소리를 켰습니다');
+}
+function roomMic(onOff){
+  R.mic = !!onOff;
+  try{ if(R.stream && R.stream.getAudioTracks) R.stream.getAudioTracks().forEach(function(t){ t.enabled = R.mic; }); }catch(e){}
+  paintTiles();
+  toast(R.mic ? '마이크를 켰습니다' : '마이크를 껐습니다');
+}
+function roomCam(onOff){
+  R.cam = !!onOff;
+  try{ if(R.stream && R.stream.getVideoTracks) R.stream.getVideoTracks().forEach(function(t){ t.enabled = R.cam; }); }catch(e){}
+  if(face) face.classList.toggle('cam', !!camStream);
+  paintTiles();
+  toast(R.cam ? '카메라를 켰습니다' : '카메라를 껐습니다');
+}
+function roomLeave(){
+  if(R.mode === 'lk'){ lkLeave(); return; }
+  try{
+    Object.keys(R.peers).forEach(function(id){
+      var rec = R.peers[id];
+      try{ if(rec.conn && rec.conn.open) rec.conn.send({ t:'bye' }); }catch(e){}
+      try{ if(rec.conn) rec.conn.close(); }catch(e){}
+      try{ if(rec.call) rec.call.close(); }catch(e){}
+    });
+  }catch(e){}
+  R.peers = {}; R.tileEls = {}; R.lastSent = '';
+  try{ if(R.peer && !R.peer.destroyed) R.peer.destroy(); }catch(e){}
+  R.peer = null; R.ready = false; R.role = ''; R.room = ''; R.audioBlocked = false;
+  paintTiles();
+  toast('방에서 나왔습니다');
+}
+
+/* ── 초대 링크 복사 · 공유 ── */
+function copyText(txt, okMsg){
+  function ok(okFlag){
+    if(okFlag){ toast(okMsg || '복사했습니다'); return; }
+    openSheet(
+      '<h3>초대 링크</h3>' +
+      '<p class="lead">아래 주소를 <b>길게 눌러 복사</b>한 뒤 카톡·문자로 보내 주세요.</p>' +
+      '<input class="link" type="text" id="inpInviteFallback" readonly value="' + escAttr(txt) + '">' +
+      '<div class="row"><button class="btn pri" data-act="close">닫기</button></div>'
+    );
+    setTimeout(function(){ var i = $('#inpInviteFallback'); if(i && i.select) { try{ i.focus(); i.select(); }catch(e){} } }, 300);
+  }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ ok(true); }, function(){ ok(false); });
+      return;
+    }
+  }catch(e){ note('clipboard', e); }
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var done = false;
+    try{ done = document.execCommand('copy'); }catch(e){}
+    if(ta.parentNode) ta.parentNode.removeChild(ta);
+    ok(!!done);
+  }catch(e){ ok(false); }
+}
+function shareLk(){
+  var link = lkLink();
+  try{
+    if(navigator.share){
+      navigator.share({ title:'단체 강의실 초대', text:'아래 링크를 크롬에서 열면 단체 강의실로 들어옵니다 — ' + link, url:link })
+        .then(null, function(){ note('share cancel'); });
+      return;
+    }
+  }catch(e){ note('share lk', e); }
+  copyText(link, '초대 링크를 복사했습니다 · 카톡에 붙여넣으세요');
+}
+function shareInvite(){
+  var link = inviteLink();
+  try{
+    if(navigator.share){
+      navigator.share({ title:'2단 강의 스튜디오 초대', text:'아래 링크를 크롬에서 열면 강의에 들어옵니다 — ' + link, url:link })
+        .then(null, function(){ note('share cancel'); });
+      return;
+    }
+  }catch(e){ note('share', e); }
+  copyText(link, '초대 링크를 복사했습니다 · 카톡에 붙여넣으세요');
+}
+
+/* ── 시트 ── */
+function groupPaneHtml(){
+  if(R.mode === 'lk' && LK.room){
+    var host = (LK.role === 'teacher');
+    var link = lkLink();
+    var body = '<div class="rstatus on"><span class="dot"></span><div><b>' + (host ? '단체 강의실이 열렸습니다' : '단체 강의실 참여 중') + '</b>' +
+      ' · <b>' + lkCount() + '명</b><br><span style="font-size:11px;color:#8ea0b6">' +
+      escAttr(host ? '강사' : '참여자') + ' · 방 코드 ' + escAttr(LK.roomId) + ' · 43.203.182.240.sslip.io</span></div></div>';
+    if(host){
+      body += '<p class="lead" style="margin:12px 0 0">이 링크를 보내면 상대는 크롬에서 열자마자 <b>단체 강의실</b>로 들어옵니다.</p>' +
+        '<input class="link" type="text" id="inpLkInvite" readonly value="' + escAttr(link) + '">' +
+        '<div class="copyrow"><button class="btn pri" data-room="lk-copy">🔗 초대 링크 복사</button>' +
+        '<button class="btn" data-room="lk-share">📤 보내기</button></div>';
+    } else {
+      body += '<p class="lead" style="margin:12px 0 0">강사 화면·소리를 함께 보고 있습니다. 교안과 영상은 강사가 넘기면 자동으로 따라옵니다.</p>';
+      if(LK.viewOnly) body += '<p class="tiny">이 방은 <b>보기 전용</b>으로 들어왔습니다 · 발표는 강사만 할 수 있습니다.</p>';
+    }
+    body += '<div class="row"><button class="btn" data-room="mic">' + (R.mic ? '🎤 마이크 끄기' : '🎤 마이크 켜기') + '</button>' +
+      '<button class="btn" data-room="cam">' + (R.cam ? '📷 카메라 끄기' : '📷 카메라 켜기') + '</button></div>' +
+      '<div class="row"><button class="btn danger" data-room="leave">' + (host ? '🚪 교실 닫기' : '🚪 나가기') + '</button></div>';
+    return body;
+  }
+  return '<div class="rstatus warn"><span class="dot"></span><div>중계 서버 — <b>43.203.182.240.sslip.io</b> (AWS 리눅스 <b>kfsia-linux-01</b>)<br>' +
+    '<span style="font-size:11px;color:#8ea0b6">서버가 사람들을 이어 줍니다 · 20명 이상도 안 끊김</span></div></div>' +
+    '<div class="row"><button class="btn pri" data-room="lk-open">🏫 단체 강의실 열기</button></div>' +
+    '<div class="hr"></div>' +
+    '<input type="text" id="inpLkCode" placeholder="받은 방 코드" value="' + escAttr(R.joinCode || '') + '">' +
+    '<div class="row"><button class="btn" data-room="lk-join">→ 코드로 입장</button></div>' +
+    '<div class="hr"></div>' +
+    '<p class="tiny">초대 링크(<b>?room=…&amp;mode=livekit</b>)를 받았다면 그 링크를 그대로 여는 것이 가장 빠릅니다. 1~4명이면 <b>👥 소모임</b> 탭이 더 빠릅니다.</p>';
+}
+function smallPaneHtml(){
+  if(!roomActive()){
+    return '<p class="lead">방을 만들고 링크를 보내면 상대는 <b>크롬에서 링크만 열면</b> 바로 들어옵니다. 1~4명 · 서버비 0원.</p>' +
+      '<input type="text" id="inpRoomName" maxlength="20" placeholder="내 이름 (참여자에게 보입니다)" value="' + escAttr(R.name || '김혁 원장') + '">' +
+      '<div class="row"><button class="btn pri" data-room="mk">🏗 방 만들기</button></div>' +
+      '<div class="hr"></div>' +
+      '<input type="text" id="inpRoomCode" placeholder="받은 방 코드 (예: kimhyuk-x7k2qp)" value="' + escAttr(R.joinCode || '') + '">' +
+      '<div class="row"><button class="btn" data-room="join">→ 코드로 들어가기</button></div>' +
+      '<div class="hr"></div>' +
+      '<p class="tiny">초대 링크를 받았다면 <b>그 링크를 그대로 여는 것</b>이 가장 빠릅니다. 방은 <b>강사 화면을 닫으면</b> 끝납니다.</p>';
+  }
+  var host = (R.role === 'host');
+  var n = Object.keys(R.peers).length + 1;
+  var link = inviteLink();
+  var body = '<div class="rstatus on"><span class="dot"></span><div><b>' + (host ? '방이 열렸습니다' : '참여 중입니다') + '</b>' +
+    ' · <b>' + n + '명</b> / 4명<br><span style="font-size:11px;color:#8ea0b6">' + escAttr(myName()) + ' · 방 코드 ' + escAttr(R.room) + '</span></div></div>';
+  if(host){
+    body += '<p class="lead" style="margin:12px 0 0">이 링크를 카톡·문자로 보내세요. 상대는 크롬에서 열면 바로 들어옵니다.</p>' +
+      '<input class="link" type="text" id="inpInvite" readonly value="' + escAttr(link) + '">' +
+      '<div class="copyrow"><button class="btn pri" data-room="copy">🔗 초대 링크 복사</button>' +
+      '<button class="btn" data-room="share">📤 보내기</button></div>';
+  } else {
+    body += '<p class="lead" style="margin:12px 0 0">강사 화면·소리를 함께 보고 있습니다. 교안과 영상은 강사가 넘기면 자동으로 따라옵니다.</p>';
+  }
+  body += '<div class="row"><button class="btn" data-room="mic">' + (R.mic ? '🎤 마이크 끄기' : '🎤 마이크 켜기') + '</button>' +
+    '<button class="btn" data-room="cam">' + (R.cam ? '📷 카메라 끄기' : '📷 카메라 켜기') + '</button></div>' +
+    '<div class="row"><button class="btn danger" data-room="leave">' + (host ? '🚪 방 끝내기' : '🚪 나가기') + '</button></div>';
+  return body;
+}
+function openRoomSheet(tab){
+  if(R.mode === 'lk') tab = 'group';
+  else if(R.mode === 'p2p') tab = 'small';
+  if(tab) R.sheetTab = tab;
+  if(!R.sheetTab) R.sheetTab = 'small';
+  var t = R.sheetTab;
+  openSheet(
+    '<h3>👥 소모임 · 🏫 단체 강의실</h3>' +
+    '<div class="rtabs">' +
+      '<button data-rtab="small" class="' + (t === 'small' ? 'on' : '') + '"><span class="k">👥 소모임</span><span class="s">1~4인 · 바로 연결</span></button>' +
+      '<button data-rtab="group" class="' + (t === 'group' ? 'on' : '') + '"><span class="k">🏫 단체 강의실</span><span class="s">AWS 중계 서버</span></button>' +
+    '</div>' +
+    (t === 'group' ? groupPaneHtml() : smallPaneHtml())
+  );
+}
+function stashRoomInputs(){
+  try{
+    var n = $('#inpRoomName');
+    if(n){ R.name = (n.value || '').trim().slice(0, 20); store.set('roomName', R.name); }
+    var c = $('#inpRoomCode');
+    if(c) R.joinCode = (c.value || '').trim();
+    var lc = $('#inpLkCode');
+    if(lc) R.joinCode = (lc.value || '').trim();
+    var gu = $('#inpGroupUrl'), gt = $('#inpGroupToken');
+    if(gu || gt){
+      R.group = { url: (gu ? (gu.value || '').trim() : (R.group.url || '')), token: (gt ? (gt.value || '').trim() : (R.group.token || '')) };
+    }
+  }catch(e){ note('stash', e); }
+}
+function saveGroupConf(){
+  stashRoomInputs();
+  store.set('groupConf', R.group);
+  toast('단체 강의실 설정을 저장했습니다');
+}
+function groupConnect(){
+  stashRoomInputs();
+  store.set('groupConf', R.group);
+  if(!R.group.url){
+    softBadge('중계 서버 주소가 아직 없습니다 · 서버 설치가 끝나면 <b>wss://</b> 주소를 넣어 주세요', 7000);
+    return;
+  }
+  softBadge('중계 서버에 연결하려면 <b>토큰</b>이 필요합니다 · 서버 준비가 끝나면 자동으로 열립니다', 7000);
+}
+on(sheet, 'click', function(e){
+  try{
+    var t = e.target;
+    if(!t || !t.closest) return;
+    var mediaBtn = t.closest('[data-act="media-practice"],[data-act="media-slides"]');
+    if(mediaBtn){
+      mediaSheetSubmit(mediaBtn.dataset.act === 'media-slides' ? 'slides' : 'practice');
+      return;
+    }
+    if(t.closest('[data-act="openmedia"]')){ closeSheet(); setTimeout(openMediaSheet, 220); return; }
+    var tabBtn = t.closest('[data-rtab]');
+    if(tabBtn){
+      stashRoomInputs();
+      R.sheetTab = tabBtn.dataset.rtab;
+      openRoomSheet();
+      return;
+    }
+    var b = t.closest('[data-room]');
+    if(!b) return;
+    var a = b.dataset.room;
+    stashRoomInputs();
+    if(a === 'mk'){ closeSheet(); roomStart(); return; }
+    if(a === 'join'){
+      var code = (($('#inpRoomCode') && $('#inpRoomCode').value) || R.joinCode || '').trim();
+      if(!code){ softBadge('방 코드를 넣어 주세요'); return; }
+      closeSheet(); roomJoin(code); return;
+    }
+    if(a === 'copy'){ copyText(inviteLink(), '초대 링크를 복사했습니다'); return; }
+    if(a === 'share'){ shareInvite(); return; }
+    if(a === 'leave'){ closeSheet(); roomLeave(); return; }
+    if(a === 'mic'){ roomMic(!R.mic); openRoomSheet(); return; }
+    if(a === 'cam'){ roomCam(!R.cam); openRoomSheet(); return; }
+    if(a === 'audio'){ roomUnblockAudio(); return; }
+    if(a === 'g-save'){ saveGroupConf(); openRoomSheet('group'); return; }
+    if(a === 'g-connect'){ groupConnect(); return; }
+    if(a === 'lk-open'){ closeSheet(); lkOpen(); return; }
+    if(a === 'lk-join'){
+      var lc = (($('#inpLkCode') && $('#inpLkCode').value) || R.joinCode || '').trim();
+      if(!lc){ softBadge('방 코드를 넣어 주세요'); return; }
+      closeSheet(); lkJoinC(lc); return;
+    }
+    if(a === 'lk-copy'){ copyText(lkLink(), '단체 강의실 초대 링크를 복사했습니다'); return; }
+    if(a === 'lk-share'){ shareLk(); return; }
+    if(a === 'lk-leave'){ closeSheet(); lkLeave(); return; }
+  }catch(err){ note('roomSheet', err); }
+});
+on(sheet, 'focusin', function(e){
+  try{ if(e.target && (e.target.id === 'inpInvite' || e.target.id === 'inpLkInvite')) e.target.select(); }catch(err){}
+});
+on($('#btnRoom'), 'click', function(){
+  if(!cap.cam && !roomActive()){ roomUnavailable(); return; }
+  openRoomSheet();
+});
+var audioUnlockBound = 0;
+on(document, 'pointerdown', function(){
+  try{
+    if(!audioUnlockBound && roomActive() && R.audioBlocked){
+      audioUnlockBound = 1;
+      roomUnblockAudio();
+      softBadge('소리를 켰습니다', 1800);
+    }
+  }catch(e){}
+}, true);
+
+on($('#roomStrip'), 'click', function(e){
+  try{
+    var b = e.target && e.target.closest ? e.target.closest('[data-room]') : null;
+    if(!b) return;
+    var a = b.dataset.room;
+    if(a === 'mic'){ roomMic(!R.mic); return; }
+    if(a === 'cam'){ roomCam(!R.cam); return; }
+    if(a === 'audio'){ roomUnblockAudio(); return; }
+    if(a === 'leave'){ roomLeave(); return; }
+    if(a === 'sheet'){ openRoomSheet(); return; }
+  }catch(err){ note('strip', err); }
+});
+
+/* 초대 링크로 들어온 경우 자동 입장 (?room=...) */
+var roomParam = '', roomMode = '';
+try{
+  var qs = new URLSearchParams(location.search || '');
+  roomParam = String(qs.get('room') || '').replace(/[^\w-]/g, '').slice(0, 64);
+  roomMode = String(qs.get('mode') || '');
+}catch(e){ note('qs', e); }
+if(roomParam){
+  setTimeout(function(){
+    if(roomMode === 'livekit') lkJoinC(roomParam);
+    else roomJoin(roomParam);
+  }, 900);
+}
+setInterval(roomTick, 700);
+paintTiles();
+/* ══ 15.7 🏫 단체 강의실 (AWS LiveKit 중계 서버 · 20명+) ══════════
+   계약: GET https://43.203.182.240.sslip.io/token?room=&name=&role=
+         role=teacher(방 개설자) / viewer(초대 링크로 들어온 참여자)
+   응답: { url, token, room, identity, role, expires_in }                */
+var LKAPI = 'https://43.203.182.240.sslip.io';
+var LK_URLS = [
+  'https://cdn.jsdelivr.net/npm/livekit-client@2.15.4/dist/livekit-client.umd.min.js',
+  'https://unpkg.com/livekit-client@2.15.4/dist/livekit-client.umd.min.js'
+];
+var LK = { sdk:null, loading:null, room:null, role:'', roomId:'', tiles:{}, busy:false, viewOnly:false };
+
+function lkLoad(){
+  if(window.LivekitClient) { LK.sdk = window.LivekitClient; return Promise.resolve(true); }
+  if(LK.loading) return LK.loading;
+  LK.loading = new Promise(function(resolve){
+    var i = 0, done = false, tid = 0;
+    function finish(ok){
+      if(done) return;
+      done = true;
+      try{ clearTimeout(tid); }catch(e){}
+      if(ok) LK.sdk = window.LivekitClient;
+      resolve(!!ok);
+    }
+    tid = setTimeout(function(){ finish(!!window.LivekitClient); }, 10000);
+    function next(){
+      if(done) return;
+      if(window.LivekitClient) return finish(true);
+      if(i >= LK_URLS.length) return finish(false);
+      var s = document.createElement('script');
+      s.src = LK_URLS[i++];
+      s.async = true;
+      s.onload = function(){ if(window.LivekitClient) finish(true); else next(); };
+      s.onerror = function(){ try{ if(s.parentNode) s.parentNode.removeChild(s); }catch(e){} next(); };
+      try{ document.head.appendChild(s); }catch(e){ finish(false); }
+    }
+    next();
+  });
+  return LK.loading;
+}
+function lkRoomId(){
+  var c = 'abcdefghijkmnpqrstuvwxyz23456789', s = 'k' + Date.now().toString(36);
+  for(var i = 0; i < 4; i++) s += c.charAt(Math.floor(Math.random() * c.length));
+  return s.slice(0, 40);
+}
+function lkLink(){
+  var base = location.origin + location.pathname;
+  if(!/^https?:/i.test(base)) base = 'https://dkd90000.github.io/kimhyuk-blog-tool/studio/';
+  return base + '?room=' + encodeURIComponent(LK.roomId || R.room) + '&mode=livekit';
+}
+function lkCount(){
+  try{ return LK.room ? (LK.room.remoteParticipants.size + 1) : 0; }catch(e){ return 0; }
+}
+function lkToken(id, role){
+  var u = LKAPI + '/token?room=' + encodeURIComponent(id) +
+    '&name=' + encodeURIComponent(myName()) + '&role=' + encodeURIComponent(role);
+  return fetch(u, { method:'GET', mode:'cors', cache:'no-store' }).then(function(r){
+    if(!r || !r.ok) throw new Error('token ' + (r ? r.status : 'x'));
+    return r.json();
+  });
+}
+function lkBind(room){
+  try{
+    var E = LK.sdk.RoomEvent;
+    room.on(E.ParticipantConnected, function(){
+      paintTiles();
+      lkRefreshSheet();
+      if(LK.role === 'teacher') setTimeout(lkSendState, 400);
+      else toast('참여자가 들어왔습니다');
+    });
+    room.on(E.ParticipantDisconnected, function(){ paintTiles(); lkRefreshSheet(); });
+    room.on(E.TrackSubscribed, function(){ paintTiles(); });
+    room.on(E.TrackUnsubscribed, function(track){ try{ if(track && track.detach) track.detach(); }catch(e){} paintTiles(); });
+    room.on(E.LocalTrackPublished, function(){ paintTiles(); });
+    room.on(E.TrackMuted, function(){ paintTiles(); });
+    room.on(E.TrackUnmuted, function(){ paintTiles(); });
+    room.on(E.ActiveSpeakersChanged, function(){ paintTiles(); });
+    room.on(E.DataReceived, function(payload){ lkOnData(payload); });
+    room.on(E.Reconnecting, function(){ softBadge('연결이 잠시 끊겨 다시 붙는 중입니다…', 6000); });
+    room.on(E.Reconnected, function(){ softBadge('다시 연결됐습니다', 2500); });
+    room.on(E.Disconnected, function(){
+      if(R.mode === 'lk') lkReset('단체 강의실 연결이 끝났습니다');
+    });
+  }catch(e){ note('lkBind', e); }
+}
+function lkPublish(){
+  if(!LK.room || !R.stream) return Promise.resolve();
+  var T = LK.sdk.Track;
+  var lp = LK.room.localParticipant;
+  var jobs = [];
+  try{
+    var vt = R.stream.getVideoTracks ? R.stream.getVideoTracks()[0] : null;
+    var at = R.stream.getAudioTracks ? R.stream.getAudioTracks()[0] : null;
+    var hasCam = false, hasMic = false;
+    try{
+      hasCam = !!(lp.getTrackPublication && lp.getTrackPublication(T.Source.Camera));
+      hasMic = !!(lp.getTrackPublication && lp.getTrackPublication(T.Source.Microphone));
+    }catch(e){}
+    if(vt && !hasCam){
+      jobs.push(lp.publishTrack(vt, { name:'camera', source:T.Source.Camera }).then(null, function(e){
+        note('lk pub cam', e); LK.viewOnly = true;
+      }));
+    }
+    if(at && !hasMic){
+      jobs.push(lp.publishTrack(at, { name:'mic', source:T.Source.Microphone }).then(null, function(e){
+        note('lk pub mic', e); LK.viewOnly = true;
+      }));
+    }
+  }catch(e){ note('lkPublish', e); }
+  return Promise.all(jobs).then(function(){ paintTiles(); });
+}
+function lkStart(id, role){
+  if(roomActive()){ openRoomSheet(); return; }
+  if(!cap.cam){ roomUnavailable(); return; }
+  if(LK.busy) return;
+  LK.busy = true;
+  softBadge('중계 서버에 연결하고 있습니다… (처음 한 번만)', 12000);
+  Promise.all([lkLoad(), ensureAV()]).then(function(res){
+    if(!res || !res[0]){ LK.busy = false; roomUnavailable(); return; }
+    return lkToken(id, role).then(function(info){
+      if(!info || !info.url || !info.token) throw new Error('token bad');
+      var room = new LK.sdk.Room({ adaptiveStream:true, dynacast:true });
+      LK.room = room;
+      LK.role = info.role || role;
+      LK.roomId = info.room || id;
+      lkBind(room);
+      return room.connect(info.url, info.token).then(function(){
+        R.mode = 'lk'; R.ready = true; R.room = LK.roomId; R.lastSent = '';
+        paintTiles();
+        return lkPublish();
+      }).then(function(){
+        paintTiles();
+        openRoomSheet('group');
+        toast(LK.role === 'teacher' ? '단체 강의실을 열었습니다' : '단체 강의실에 들어왔습니다');
+        if(LK.role === 'teacher') setTimeout(lkSendState, 400);
+        if(LK.viewOnly) softBadge('이 방은 <b>보기 전용</b>입니다 · 발표는 강사만 할 수 있습니다', 8000);
+      });
+    });
+  }).then(function(){ LK.busy = false; }, function(err){
+    LK.busy = false;
+    note('lkStart', err);
+    if(LK.room){ try{ LK.room.disconnect(); }catch(e){} LK.room = null; }
+    softBadge('중계 서버에 연결하지 못했습니다 · 잠시 뒤 다시 눌러 주세요', 8000);
+  });
+}
+function lkOpen(){
+  lkStart(lkRoomId(), 'teacher');
+}
+function lkJoinC(id){
+  var rid = String(id || '').trim().replace(/[^\w-]/g, '').slice(0, 64);
+  if(!rid){ softBadge('방 코드를 넣어 주세요'); return; }
+  lkStart(rid, 'viewer');
+}
+function lkReset(msg){
+  try{ if(LK.room && LK.room.disconnect) LK.room.disconnect(); }catch(e){}
+  LK.room = null; LK.role = ''; LK.roomId = ''; LK.viewOnly = false; LK.busy = false; LK.tiles = {};
+  R.mode = ''; R.ready = false; R.room = ''; R.lastSent = '';
+  paintTiles();
+  if(msg) softBadge(msg, 6000);
+}
+function lkLeave(){
+  lkReset('');
+  toast('단체 강의실에서 나왔습니다');
+}
+function lkTile(id, isMe, name){
+  var t = LK.tiles[id];
+  if(t){ if(t.nm) t.nm.textContent = name; return t; }
+  var root = $('#roomStrip');
+  if(!root) return null;
+  var d = document.createElement('div');
+  d.className = 'rtile' + (isMe ? ' me' : '');
+  var v = document.createElement('video');
+  v.autoplay = true; v.playsInline = true; v.muted = !!isMe;
+  var a = document.createElement('audio');
+  a.autoplay = true;
+  a.style.display = 'none';
+  var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = name;
+  var sp = document.createElement('span'); sp.className = 'spk'; sp.textContent = '🎤';
+  d.appendChild(v); d.appendChild(a); d.appendChild(nm); d.appendChild(sp);
+  var ctrl = root.querySelector('.roomctrl');
+  if(ctrl) root.insertBefore(d, ctrl); else root.appendChild(d);
+  t = { root:d, video:v, audio:a, nm:nm, spk:sp };
+  LK.tiles[id] = t;
+  return t;
+}
+function lkPart(part, isMe){
+  try{
+    var name = isMe ? (R.name || '나') : (part.name || part.identity);
+    var t = lkTile(part.identity, isMe, name);
+    if(!t) return;
+    var cam = null, mt = null;
+    try{
+      part.trackPublications.forEach(function(pub){
+        if(!pub || !pub.track) return;
+        if(pub.kind === 'video') cam = pub.track;
+        else if(pub.kind === 'audio') mt = pub.track;
+      });
+    }catch(e){}
+    if(cam){
+      try{ cam.attach(t.video); }catch(e){}
+      t.video.style.display = 'block';
+      if(!isMe) tryPlay(t.video);
+    } else {
+      t.video.style.display = 'none';
+    }
+    if(mt){
+      try{ mt.attach(t.audio); }catch(e){}
+      if(isMe) t.audio.muted = true;
+    }
+    t.root.classList.toggle('talking', !!part.isSpeaking);
+  }catch(e){ note('lkPart', e); }
+}
+function lkRefreshSheet(){
+  try{
+    if(sheet && sheet.classList.contains('on') && R.mode === 'lk' && R.sheetTab === 'group') openRoomSheet('group');
+  }catch(e){}
+}
+function lkPaint(){
+  try{
+    var root = $('#roomStrip'), btn = $('#btnRoom');
+    if(btn) btn.classList.toggle('off', !roomActive());
+    if(!root) return;
+    if(R.mode !== 'lk'){
+      root.classList.remove('on');
+      root.innerHTML = '';
+      LK.tiles = {};
+      return;
+    }
+    if(!roomActive() || !LK.room){
+      root.classList.remove('on');
+      root.innerHTML = '';
+      LK.tiles = {};
+      return;
+    }
+    root.classList.add('on');
+    ensureRoomCtrl();
+    var ids = [];
+    var lp = LK.room.localParticipant;
+    if(lp){ ids.push(lp.identity); lkPart(lp, true); }
+    var remotes = [];
+    try{ LK.room.remoteParticipants.forEach(function(p){ remotes.push(p); }); }catch(e){}
+    remotes.forEach(function(p){ ids.push(p.identity); lkPart(p, false); });
+    Object.keys(LK.tiles).forEach(function(k){
+      if(ids.indexOf(k) < 0){
+        try{ if(LK.tiles[k].root.parentNode) LK.tiles[k].root.parentNode.removeChild(LK.tiles[k].root); }catch(e){}
+        delete LK.tiles[k];
+      }
+    });
+    var mc = root.querySelector('[data-room="mic"]'); if(mc) mc.classList.toggle('on', !R.mic);
+    var cc = root.querySelector('[data-room="cam"]'); if(cc) cc.classList.toggle('on', !R.cam);
+    var ac = root.querySelector('[data-room="audio"]'); if(ac) ac.style.display = R.audioBlocked ? '' : 'none';
+  }catch(e){ note('lkPaint', e); }
+}
+function lkSendState(){
+  if(!LK.room || LK.role !== 'teacher') return;
+  try{
+    var s = JSON.stringify({ t:'state', s: stateSnap() });
+    var bytes = new TextEncoder().encode(s);
+    var lp = LK.room.localParticipant;
+    if(lp && lp.publishData) lp.publishData(bytes, { reliable:true, topic:'studio' });
+  }catch(e){ note('lkSend', e); }
+}
+function lkOnData(payload){
+  try{
+    var txt = '';
+    if(typeof payload === 'string') txt = payload;
+    else if(payload && payload instanceof Uint8Array) txt = new TextDecoder().decode(payload);
+    else if(payload && payload.byteLength != null) txt = new TextDecoder().decode(new Uint8Array(payload));
+    if(!txt) return;
+    var d = JSON.parse(txt);
+    if(d && d.t === 'state') roomApplyState(d.s || {});
+  }catch(e){ note('lkData', e); }
+}
+
 /* ══ 16. 시트 / 도움말 ════════════════════════════════════════ */
 function openSheet(html){
   try{
@@ -2236,7 +3590,7 @@ function bindSheetExtras(){
     var i = sheet.querySelector('input[type=url]');
     if(i) on(i, 'keydown', function(e){
       if(e.key === 'Enter'){
-        var b = sheet.querySelector('[data-act="slideurl"],[data-act="pracurl"]');
+        var b = sheet.querySelector('[data-act="slideurl"],[data-act="pracurl"],[data-act="media-practice"]');
         if(b) b.click();
       }
     });
@@ -2286,8 +3640,10 @@ on($('#btnHelp'), 'click', function(){
     '<li><b>화면 나누기</b> — 가운데 선을 <b>끌거나</b> 아래 <b>5:5 · 교안 75 · 실습 75</b> 버튼. <b>교안 전체 / 실습 전체</b>는 반대쪽이 작은 창으로 떠서 끌어 옮길 수 있습니다.</li>' +
     '<li><b>내 얼굴</b> — 얼굴 창을 끌어 어디든 옮깁니다. 소·중·대, ◯/▢, 📷 카메라, ✕ 숨기기. 숨긴 뒤엔 왼쪽 아래 <b>👤</b>로 다시 켭니다.</li>' +
     '<li><b>카메라</b> — 얼굴 창의 <b>📷 내 영상 켜기</b>를 누르고 브라우저가 물으면 <b>허용</b>을 고르세요. 카메라는 https 주소에서만 열립니다.</li>' +
-    '<li><b>교안</b> — 📕로 PDF·이미지·동영상, 🔗로 웹 주소. ‹ › 또는 좌우로 밀어 페이지를 넘깁니다. 🖍 형광펜, 🔴 레이저.</li>' +
-    '<li><b>실습 화면</b> — AI 상권분석 샘플이 움직이는 화면으로 나옵니다. 🎬 <b>동영상 파일</b>을 고르면 폰에서도 바로 재생됩니다. 🖥 화면 공유와 🔗 웹사이트는 PC 크롬에서.</li>' +
+    '<li><b>교안</b> — 📕로 PDF·이미지·동영상, 🔗로 웹 주소, ▶️로 <b>유튜브·비메오·MP4 링크</b>. ‹ › 또는 좌우로 밀어 페이지를 넘깁니다. 🖍 형광펜, 🔴 레이저.</li>' +
+    '<li><b>실습 화면</b> — AI 상권분석 샘플이 움직이는 화면으로 나옵니다. <b>▶️ 영상 링크</b>는 유튜브·쇼츠·MP4 주소를 그대로 재생합니다. 🎬 <b>동영상 파일</b>을 고르면 폰에서도 바로 재생됩니다. 🖥 화면 공유와 🔗 웹사이트는 PC 크롬에서.</li>' +
+    '<li><b>👥 소모임</b> — 아래 👥를 누르고 <b>🏗 방 만들기</b> → <b>🔗 초대 링크 복사</b> → 카톡으로 보내면, 상대는 <b>크롬에서 링크만 열면</b> 바로 들어옵니다(1~4명). 서로 얼굴·목소리가 보이고, <b>교안과 영상은 강사가 넘기면 자동으로 따라옵니다</b>. 방은 강사 화면을 닫으면 끝납니다.</li>' +
+    '<li><b>🏫 단체 강의실</b> — 👥 시트의 단체 탭에서 <b>🏫 단체 강의실 열기</b>를 누르면 AWS 중계 서버(<b>kfsia-linux-01</b>)로 20명 이상도 안 끊기는 교실이 열립니다. 초대 링크(<b>?room=…&amp;mode=livekit</b>)를 보내면 상대는 크롬에서 열자마자 들어옵니다.</li>' +
     '<li><b>녹화</b> — ● 를 누르고 공유할 창을 고르면 WebM으로 저장됩니다 (PC 크롬).</li>' +
     '</ul>' +
     '<div class="hr"></div>' +
