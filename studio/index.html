@@ -591,7 +591,9 @@ body.dragging .pane{transition:none!important}
   font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:10px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .linkbar .lb-url.copied{color:#04231d;background:var(--accent);border-color:#8ff3e2}
 .linkbar .lb-kind{color:#7ff0dc;border-color:#2c7d72;background:rgba(47,212,184,.12)}
-.linkbar .lb-go{background:var(--accent);border-color:#8ff3e2;color:#04231d}
+.linkbar .lb-go,.linkbar a.lb-go{background:var(--accent);border-color:#8ff3e2;color:#04231d;text-decoration:none}
+.linkbar a.lb-go{flex:0 0 auto;height:26px;border-radius:8px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;
+  justify-content:center;padding:0 8px;border:1px solid #8ff3e2;background:var(--accent);color:#04231d}
 .linkbar .lb-chrome{background:#16283c;color:#a9d4ff;border-color:#2f5a86}
 .linkbar .lb-inst{background:#1b2a1a;border-color:#3d5a33;color:#d6f5c8}
 @media (max-width:340px){ .linkbar .lb-chrome .lb-t{display:none} }
@@ -1106,7 +1108,7 @@ body.dragging .pane{transition:none!important}
     <button class="lb-kind" id="lbKind" title="링크 종류 (강의 / 회원)">회원</button>
     <span class="lb-sp"></span>
     <button class="lb-chrome" id="lbChrome" title="크롬에서 열기"><span class="lb-t">🌐 크롬으로 열기</span></button>
-    <button class="lb-go" id="lbOpen" title="새 창에서 열기">열기</button>
+    <a class="lb-go" id="lbOpen" href="#" target="_blank" rel="noreferrer" title="새 창에서 열기">열기</a>
   </div>
 </div>
 
@@ -5248,6 +5250,8 @@ function paintLinkBar(){
       LB_LAST = pick.url;
       if (url) url.textContent = pick.url;
       if (kind) kind.textContent = pick.label;
+      var go = $('#lbOpen');
+      if (go && go.tagName === 'A') { go.href = pick.url; }
       bar.title = pick.title;
     }
   } catch (e) { note('paintLinkBar', e); }
@@ -5281,10 +5285,9 @@ on($('#lbUrl'), 'click', function () {
   } catch (e) {}
 });
 on($('#lbKind'), 'click', lbCycle);
-on($('#lbOpen'), 'click', function () {
+on($('#lbOpen'), 'click', function (e) {
   var c = lbCurrent();
-  if (!c) { invOpen('home'); return; }
-  try { window.open(c.url, '_blank'); } catch (e) { copyText(c.url, '링크를 복사했습니다'); }
+  if (!c) { try { e.preventDefault(); } catch (x) {} invOpen('home'); return; }
 });
 on($('#lbChrome'), 'click', invOpenChrome);
 setInterval(paintLinkBar, 1200);
