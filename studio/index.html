@@ -3780,8 +3780,14 @@ function paintGrid(){
     wrap.className = 'gridwrap n' + Math.max(1, Math.min(9, list.length));
   }catch(e){ note('paintGrid', e); }
 }
-on($('#btnGridP2P'), 'click', function(){ openRoomSheet('small'); });
-on($('#btnGridLK'), 'click', function(){ openRoomSheet('group'); });
+on($('#btnGridP2P'), 'click', function(){
+  if(!cap.cam){ roomUnavailable(); return; }
+  openRoomSheet('small');
+});
+on($('#btnGridLK'), 'click', function(){
+  if(!cap.cam){ roomUnavailable(); return; }
+  openRoomSheet('group');
+});
 on($('#btnMediaEmpty'), 'click', function(){ openMediaSheet(); });
 
 /* ══ 15.9 📲 홈 화면에 추가 (PWA) ═════════════════════════════ */
