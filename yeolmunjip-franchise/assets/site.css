@@ -496,3 +496,56 @@ button{font:inherit;cursor:pointer}
 .visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
 .sub-head{flex-wrap:wrap;row-gap:2px}
 .sub-head small{line-height:1.5}
+
+/* ════════════════════════════════════════════════════════════════════
+   2026-12-19 추가 — 변동식 룸 예약 고깃집 (#design · #inquiry · hero)
+   ════════════════════════════════════════════════════════════════════ */
+.hero-pos{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:14px 0 0;padding:10px 14px;border:1px solid var(--amber-line);border-radius:10px;background:var(--amber-soft);font-size:.84rem;line-height:1.55;color:var(--ink-2);font-weight:600}
+.hero-pos b{color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.hero-pos + .hero-cta-row{margin-top:18px}
+
+/* #design — 변동식 룸 · 50평 공간 설계 */
+.design-grid{display:grid;gap:14px}
+@media(min-width:760px){.design-grid{grid-template-columns:1fr 1fr;align-items:start}.design-grid .wide{grid-column:1 / -1}}
+.design-grid .ph{aspect-ratio:4/3;background:#FBF8F2}
+.design-grid .ph.wide{aspect-ratio:2000/1412}
+.design-grid .ph.ratio169{aspect-ratio:16/9}
+.design-grid .ph.aerial{aspect-ratio:2000/1586}
+.design-grid .ph.ratio169 img,.design-grid .ph.aerial img{object-fit:cover}
+.design-grid .ph.wide img{object-fit:contain}
+.design-facts{display:grid;gap:12px;margin-top:18px}
+@media(min-width:760px){.design-facts{grid-template-columns:1fr 1fr}}
+.design-facts .card{padding:18px 20px}
+.design-facts b{display:block;margin:0 0 4px;font-size:1rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.4}
+.design-facts p{margin:0;font-size:.86rem;line-height:1.65;color:var(--ink-2)}
+.inq-info .card.inq-design{border-color:var(--amber-line);background:var(--amber-soft)}
+.inq-info .card.inq-design b{font-size:1.02rem;line-height:1.45;letter-spacing:-.02em}
+@media(max-width:640px){
+  .design-facts .card{padding:16px 18px}
+  .hero-pos{font-size:.82rem;padding:9px 12px}
+}
+
+/* #design — 차별화 대비: 고정 벽 룸 vs 변동식 주름문 룸 */
+.compare{display:grid;gap:12px;margin:0 0 clamp(20px,3vw,32px)}
+@media(min-width:760px){.compare{grid-template-columns:1fr 1fr;align-items:stretch}}
+.compare-col{border:1px solid var(--rule);border-radius:16px;padding:20px 20px 16px;background:#fff}
+.compare-old{background:#F4F1EB;border-color:var(--rule)}
+.compare-new{border-color:var(--amber);background:var(--amber-soft);box-shadow:0 18px 42px -34px rgba(23,19,15,.35)}
+.compare-tag{margin:0 0 8px;font-size:.72rem;font-weight:800;letter-spacing:.05em;color:var(--amber-dark)}
+.compare-old .compare-tag{color:var(--muted)}
+.compare-col h3{margin:0 0 10px;font-size:1.08rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.4}
+.compare-old h3{color:var(--muted)}
+.compare-col ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.compare-col li{position:relative;padding:9px 0 9px 20px;border-bottom:1px solid var(--rule);font-size:.88rem;line-height:1.6;color:var(--ink-2)}
+.compare-old li{color:var(--muted)}
+.compare-col li:last-child{border-bottom:0;padding-bottom:2px}
+.compare-col li b{color:var(--ink);font-weight:700}
+.compare-old li::before{content:"×";position:absolute;left:0;top:8px;color:#B3402A;font-weight:800;line-height:1.6}
+.compare-new li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--amber-dark);font-weight:800;line-height:1.6}
+@media(max-width:640px){
+  .compare-col{padding:18px 16px 14px}
+  .compare-col li{font-size:.9rem}
+}
+
+/* 도면·투시도·조감도 캡션 가독성 (밝은 사진 위에서도 또렷하게) */
+.design-grid .ph figcaption{background:rgba(14,11,8,.82);font-size:.8rem;line-height:1.55}

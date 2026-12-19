@@ -2,8 +2,9 @@
 (function () {
   "use strict";
 
+  /* 로컬 검증(127.0.0.1)일 때만 로컬 API로, 실서비스는 같은 오리진의 /yeolmunjip-api 로 */
   var API_BASE = (location.protocol === "file:" || /^(127\.0\.0\.1|localhost)$/.test(location.hostname))
-    ? "http://127.0.0.1:8797"
+    ? location.protocol + "//" + location.hostname + ":8797"
     : "/yeolmunjip-api";
 
   /* ───────── 글자 크기 슬라이더 (상단) ───────── */

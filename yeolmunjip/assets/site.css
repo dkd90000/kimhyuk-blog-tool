@@ -315,3 +315,51 @@ button{font:inherit;cursor:pointer}
 .pmodal-body th{background:var(--paper-soft);font-weight:700;color:var(--ink);width:30%}
 .pmodal-meta{margin-top:16px;font-size:12px;color:var(--muted)}
 @media(min-width:760px){.pmodal{align-items:center;padding:24px}.pmodal-panel{border-radius:18px;max-height:84vh}}
+
+/* ════════════════════════════════════════════════════════════════════
+   2026-12-19 추가 — 반투명 아크릴 주름문 이모작 가변 구조 강조 (#space · #visit)
+   ════════════════════════════════════════════════════════════════════ */
+@media(min-width:760px){.space-facts{grid-template-columns:repeat(2,1fr)}}
+.mode-block{margin-top:clamp(30px,4vw,52px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--rule)}
+.mode-title{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px;font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.32}
+.mode-title::before{content:"";display:block;width:4px;height:1.18em;margin-top:.08em;background:var(--amber);flex:none}
+.mode-lead{margin:0 0 16px;max-width:780px;font-size:15.5px;line-height:1.8;color:var(--ink-2)}
+.mode-lead b{color:var(--ink);font-weight:700}
+.mode-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.mode-chips span{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1px solid var(--amber-line);border-radius:999px;background:#fff;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3}
+.mode-grid{display:grid;gap:12px}
+@media(min-width:760px){.mode-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.mode-grid .ph{aspect-ratio:4/3}
+.mode-grid .ph.wide{aspect-ratio:16/9}
+.mode-grid .ph.plan{aspect-ratio:1355/1600;background:#FBF8F2}
+.mode-grid .ph.plan img{object-fit:contain}
+@media(min-width:760px){
+  .mode-grid .ph.wide{grid-column:1 / -1}
+}
+.mode-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.mode-cta .note{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+
+/* #visit — 주변 반영 파사드 가로 컷 */
+.visit-ph .ph.wide{aspect-ratio:16/9}
+@media(min-width:560px){.visit-ph .ph.wide{grid-column:1 / -1;aspect-ratio:16/9}}
+
+/* 인원별 예약 가이드 — 2~4인 / 6~12인 / 20~30인 */
+.party-block{margin-top:clamp(28px,3.6vw,44px);padding-top:clamp(22px,2.8vw,34px);border-top:1px solid var(--rule)}
+.party-grid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:760px){.party-grid{grid-template-columns:repeat(3,1fr)}}
+.party-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px 20px 18px}
+.party-card-wide{border-color:var(--amber-line);background:var(--amber-soft)}
+.party-no{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--amber-dark);border:1px solid var(--amber-line);border-radius:999px;padding:3px 11px;line-height:1.4}
+.party-card h4{margin:10px 0 6px;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.35}
+.party-card p{margin:0 0 12px;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.party-card .party-tip{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--rule);font-size:12.5px;font-weight:700;color:var(--amber-dark);line-height:1.5}
+
+/* 포지셔닝 띠 — 우린 변동식 룸 예약 고깃집 */
+.pos-band{background:#17130F;color:#fff;padding:18px 0}
+.pos-band .wrap{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.pos-band .pos-line{margin:0;font-size:15px;line-height:1.6;font-weight:600;color:#fff;letter-spacing:-.02em}
+.pos-band .pos-line b{color:#E8B57A;font-weight:800;margin-right:6px}
+.pos-band .pos-sub{margin:0;font-size:13.5px;line-height:1.6;color:#D8D0C2}
+@media(min-width:760px){.pos-band{padding:20px 0}.pos-band .wrap{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:4px 20px}.pos-band .pos-line{font-size:15.5px}}
+/* 사진 위 캡션 가독성 — 평면도·투시도처럼 밝은 사진도 또렷하게 */
+.mode-grid .ph figcaption{background:rgba(14,11,8,.8);font-size:12.5px;line-height:1.55}
