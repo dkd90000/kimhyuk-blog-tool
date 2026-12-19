@@ -69,9 +69,13 @@ def sftp_put_text(c, text, remote_tmp):
 
 
 def local_build_live():
+    import shutil
     tmp = tempfile.mkdtemp(prefix="kh-live-")
     subprocess.run([sys.executable, os.path.join(HERE, "build_guide.py"), "build", "--live", "--out", tmp],
                    check=True)
+    # 정적 자산(assets/)은 리포지토리 원본에서 함께 복사 (빌드 산출물에는 페이지·sitemap·llms 만 있음)
+    shutil.copytree(os.path.join(ROOT, "kimhyuk", "assets"), os.path.join(tmp, "kimhyuk", "assets"),
+                    dirs_exist_ok=True)
     return tmp
 
 
@@ -79,8 +83,10 @@ def sync_site(c, tmp):
     src = os.path.join(tmp, "kimhyuk")
     ts = time.strftime("%Y%m%d-%H%M%S")
     buf = io.BytesIO()
+    def _skip_tools(ti):
+        return None if "/tools" in ti.name else ti
     with tarfile.open(fileobj=buf, mode="w:gz") as tf:
-        tf.add(src, arcname="kimhyuk")
+        tf.add(src, arcname="kimhyuk", filter=_skip_tools)
     buf.seek(0)
     s = c.open_sftp()
     s.putfo(buf, "/tmp/kh-live-%s.tgz" % ts)
