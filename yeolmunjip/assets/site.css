@@ -333,6 +333,9 @@ button{font:inherit;cursor:pointer}
 .mode-grid .ph.wide{aspect-ratio:16/9}
 .mode-grid .ph.plan{aspect-ratio:1353/1600;background:#FBF8F2}
 .mode-grid .ph.plan img{object-fit:contain}
+/* 변신룸 이모작 가이드 — 글자 이미지이므로 잘리지 않게 contain (2026-12-19) */
+.mode-grid .ph.guide{grid-column:1 / -1;aspect-ratio:2000/1233;background:#FAF8F3}
+.mode-grid .ph.guide img{object-fit:contain}
 @media(min-width:760px){
   .mode-grid .ph.wide{grid-column:1 / -1}
 }
@@ -363,3 +366,18 @@ button{font:inherit;cursor:pointer}
 @media(min-width:760px){.pos-band{padding:20px 0}.pos-band .wrap{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:4px 20px}.pos-band .pos-line{font-size:15.5px}}
 /* 사진 위 캡션 가독성 — 평면도·투시도처럼 밝은 사진도 또렷하게 */
 .mode-grid .ph figcaption{background:rgba(14,11,8,.8);font-size:12.5px;line-height:1.55}
+
+/* 도면·가이드 그림마다 붙이는 해설 카드 — 그림만 덩그러니 두지 않고 설계 의도·동선·예약 장점을 설명 (2026-12-19) */
+.drawing-notes{display:grid;gap:12px;margin-top:16px}
+@media(min-width:760px){.drawing-notes{grid-template-columns:1fr 1fr}}
+.drawing-note{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px 20px 18px}
+.drawing-note .dn-no{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--amber-dark);border:1px solid var(--amber-line);border-radius:999px;padding:3px 10px;line-height:1.4}
+.drawing-note h4{margin:10px 0 6px;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.4}
+.drawing-note p{margin:0;font-size:14px;line-height:1.75;color:var(--ink-2)}
+.drawing-note p b{color:var(--ink);font-weight:700}
+.drawing-note p + p{margin-top:8px}
+@media(max-width:640px){
+  .drawing-note{padding:16px 16px 15px}
+  .drawing-note h4{font-size:16px}
+  .drawing-note p{font-size:13.5px;line-height:1.72}
+}

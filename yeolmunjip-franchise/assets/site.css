@@ -371,6 +371,7 @@ button{font:inherit;cursor:pointer}
 .ftr-links .hl{color:var(--ink);font-weight:800}
 .ftr-info{margin-top:18px;display:flex;flex-direction:column;gap:4px;font-size:.75rem;color:var(--muted);line-height:1.6}
 .ftr-info .gosu{color:var(--muted);margin-top:6px}
+.ftr-info .ftr-claim{color:var(--ink);font-weight:700}
 .ftr-bottom{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.75rem;color:var(--muted)}
 
 /* 모바일 하단 빠른 상담 바 */
@@ -549,3 +550,32 @@ button{font:inherit;cursor:pointer}
 
 /* 도면·투시도·조감도 캡션 가독성 (밝은 사진 위에서도 또렷하게) */
 .design-grid .ph figcaption{background:rgba(14,11,8,.82);font-size:.8rem;line-height:1.55}
+
+/* 2026-12-19 추가 — 변신룸 카피 · 도면 해설 카드 · 마무리 CTA */
+/* 변신룸 이모작 가이드 — 글자 이미지이므로 잘리지 않게 contain */
+.design-grid .ph.wide.guide{aspect-ratio:2200/1357;background:#FAF8F3}
+.design-grid .ph.wide.guide img{object-fit:contain}
+
+/* 도면·가이드 그림마다 붙이는 해설 카드 — 그림만 덩그러니 두지 않고 설계 의도·동선·매출 구조를 설명 */
+.drawing-notes{display:grid;gap:12px;margin-top:16px}
+@media(min-width:760px){.drawing-notes{grid-template-columns:1fr 1fr}}
+.drawing-note{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px 20px 18px}
+.drawing-note .dn-no{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.05em;color:var(--amber-dark);border:1px solid var(--amber-line);border-radius:999px;padding:3px 10px;line-height:1.4}
+.drawing-note h4{margin:10px 0 6px;font-size:1.08rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.4}
+.drawing-note p{margin:0;font-size:.9rem;line-height:1.75;color:var(--ink-2)}
+.drawing-note p b{color:var(--ink);font-weight:700}
+.claim-line{margin:0 auto 24px;max-width:840px;padding:16px 20px;border:1px solid var(--amber-line);border-radius:14px;background:var(--amber-soft);text-align:center;font-size:1rem;font-weight:700;line-height:1.6;color:var(--ink);letter-spacing:-.02em}
+.claim-line b{color:var(--amber-dark);font-weight:800}
+.closing-cta{margin-top:24px;border-radius:16px;background:var(--ink);color:#fff;padding:28px 24px;text-align:center}
+.closing-cta .closing-k{margin:0;font-size:.75rem;font-weight:800;letter-spacing:.16em;color:#E8B57A}
+.closing-cta h3{margin:10px 0 6px;font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;letter-spacing:-.03em;line-height:1.35;color:#fff}
+.closing-cta p{margin:0 0 18px;font-size:.98rem;line-height:1.65;color:#D8D0C2}
+.closing-cta p b{color:#fff}
+.closing-cta .btn-amber{background:#B0792F;border-color:#B0792F;color:#fff}
+@media(max-width:640px){
+  .drawing-note{padding:16px 16px 15px}
+  .drawing-note h4{font-size:1.02rem}
+  .drawing-note p{font-size:.88rem;line-height:1.7}
+  .claim-line{font-size:.92rem;padding:13px 15px}
+  .closing-cta{padding:22px 18px}
+}
