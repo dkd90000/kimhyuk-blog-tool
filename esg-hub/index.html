@@ -134,6 +134,19 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 .hero-line{margin:0;font-size:.95rem;color:var(--ink-2)}
 .hero-logotag{margin:12px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.85rem;color:var(--ink-2)}
 
+/* ── 1-0. 고객용 공식 홈페이지 바로가기 (허브 최상단) ── */
+.home-cta-sec{margin-top:16px}
+.home-cta-title{margin-top:0}
+.home-cta{display:flex;align-items:center;gap:12px;min-height:76px;padding:14px 16px;background:var(--green);color:var(--on-green);border:2px solid var(--brass);border-radius:16px;text-decoration:none;box-shadow:0 8px 22px rgba(27,94,63,.24);transition:transform .08s}
+.home-cta:active{transform:scale(.985)}
+.home-cta-ico{font-size:1.9rem;line-height:1;flex:none}
+.home-cta-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.home-cta-tx strong{font-size:1.14rem;font-weight:800;line-height:1.32;letter-spacing:-.02em}
+.home-cta-tx small{font-size:.82rem;line-height:1.4;color:var(--on-green-muted)}
+.home-cta-go{flex:none;font-size:1.4rem;line-height:1;font-weight:700}
+.home-cta-alt{margin:6px 2px 0;font-size:.84rem;line-height:1.5;color:var(--ink-2)}
+.home-cta-alt a{display:inline-block;padding:8px 2px;color:var(--ink);font-weight:700;text-underline-offset:2px}
+
 .links{display:grid;gap:10px}
 .link-card{display:flex;align-items:center;gap:12px;min-height:66px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;box-shadow:var(--shadow);transition:transform .08s}
 .link-card:active{transform:scale(.985)}
@@ -440,11 +453,15 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
   box-shadow:0 -6px 20px rgba(27,94,63,.10);
 }
 .tabbar-in{display:flex;max-width:960px;margin:0 auto}
+.tablist{display:flex;flex:6 1 0;min-width:0}
 .tab{
   flex:1 1 0;min-width:0;min-height:60px;padding:6px 2px 4px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   border:0;background:none;color:var(--muted);cursor:pointer;position:relative;
+  text-decoration:none;-webkit-tap-highlight-color:transparent;
 }
+.tab-home{color:var(--ink)}
+.tab-home .tab-lbl{font-weight:800}
 .tab-ico{position:relative;font-size:20px;line-height:1.1}
 .tab-badge{position:absolute;top:-4px;left:14px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;letter-spacing:0}
 .tab-lbl{font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;line-height:1.25}
@@ -470,7 +487,12 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
   main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 @media (max-width:480px){
-  .tab-lbl{font-size:10.5px;letter-spacing:-.035em}
+  .tabbar-in .tab{padding:6px 0 4px}
+  .tab-lbl{font-size:10.5px;letter-spacing:-.045em}
+}
+@media (max-width:360px){
+  .tab-lbl{font-size:9.5px;letter-spacing:-.06em}
+  .tab-ico{font-size:18px}
 }
 @media (max-width:400px){
   .brand-name{font-size:15.5px}
@@ -527,6 +549,20 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
       <p class="hero-line hero-slogan">사람·지역·환경이 함께 만드는 지속가능한 로컬공동체 · 강원도 원주시 우산동 우산초교길 10</p>
       <p class="hero-logotag"><span class="pill pill-confirm">공식 로고</span> 공식 로고(v7) — 그린 하트와 오렌지 두 사람, 딥그린 두 원·아카시아 잎, 「ESG로컬환경사회적협동조합」</p>
     </div>
+
+    <!-- 1-0. 고객용 공식 홈페이지 바로가기 (허브 최상단) -->
+    <section class="home-cta-sec" aria-labelledby="homeCtaTitle">
+      <h3 class="sec-title home-cta-title" id="homeCtaTitle">고객용 공식 홈페이지 바로가기</h3>
+      <a class="home-cta" id="homeCtaMain" href="https://3.35.184.209.sslip.io/localesglab/">
+        <span class="home-cta-ico" aria-hidden="true">🌐</span>
+        <span class="home-cta-tx">
+          <strong>ESG로컬환경 홈페이지 바로 열기</strong>
+          <small>고객용 공식 홈페이지 · 3대 사업영역 · 빠른 도입 문의</small>
+        </span>
+        <span class="home-cta-go" aria-hidden="true">→</span>
+      </a>
+      <p class="home-cta-alt">위 주소가 안 열리면 <a href="https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/">GitHub Pages 대체 주소로 열기 ↗</a> — 같은 홈페이지입니다.</p>
+    </section>
 
     <!-- 1-1. 🌐 도메인 선택 (대표님 택 1) -->
     <section class="dom-sec" aria-labelledby="domTitle">
@@ -694,9 +730,14 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 
     <h3 class="sec-title">바로가기</h3>
     <div class="links">
-      <a class="link-card link-main" href="https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/">
+      <a class="link-card link-main" href="https://3.35.184.209.sslip.io/localesglab/">
         <span class="link-ico" aria-hidden="true">🌐</span>
-        <span class="link-tx"><strong>ESG로컬환경 홈페이지 열기 (3대 사업영역)</strong><small>안 막히는 GitHub Pages 주소 · 새 딥그린 로고 · 고객 문의 연동</small></span>
+        <span class="link-tx"><strong>ESG로컬환경 홈페이지 열기 (3대 사업영역)</strong><small>고객용 공식 홈페이지 · 3대 사업영역 · 고객 문의 연동</small></span>
+        <span class="link-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/">
+        <span class="link-ico" aria-hidden="true">🌐</span>
+        <span class="link-tx"><strong>홈페이지 대체 주소 (GitHub Pages)</strong><small>위 주소가 안 열릴 때 여는 같은 홈페이지</small></span>
         <span class="link-go" aria-hidden="true">↗</span>
       </a>
       <a class="link-card" href="https://drive.google.com/drive/folders/12I6AV-fRuOUcSKX4dbustcmZwihLL6ZG">
@@ -1258,13 +1299,16 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 </main>
 
 <nav class="tabbar" aria-label="허브 메뉴">
-  <div class="tabbar-in" role="tablist" aria-label="허브 탭">
-    <button class="tab" id="tab-hub" type="button" role="tab" aria-selected="true" aria-controls="panel-hub" data-tab="hub"><span class="tab-ico" aria-hidden="true">🏠</span><span class="tab-lbl">허브</span></button>
-    <button class="tab" id="tab-check" type="button" role="tab" aria-selected="false" aria-controls="panel-check" data-tab="check" tabindex="-1"><span class="tab-ico" aria-hidden="true">📋</span><span class="tab-lbl">계획·체크</span></button>
-    <button class="tab" id="tab-logo" type="button" role="tab" aria-selected="false" aria-controls="panel-logo" data-tab="logo" tabindex="-1"><span class="tab-ico" aria-hidden="true">🎨</span><span class="tab-lbl">로고·네이밍</span></button>
-    <button class="tab" id="tab-role" type="button" role="tab" aria-selected="false" aria-controls="panel-role" data-tab="role" tabindex="-1"><span class="tab-ico" aria-hidden="true">🤝</span><span class="tab-lbl">역할·일정</span></button>
-    <button class="tab" id="tab-inbox" type="button" role="tab" aria-selected="false" aria-controls="panel-inbox" data-tab="inbox" tabindex="-1"><span class="tab-ico" aria-hidden="true">📩<span class="tab-badge" id="inboxBadge" hidden></span></span><span class="tab-lbl">문의함</span></button>
-    <button class="tab" id="tab-memo" type="button" role="tab" aria-selected="false" aria-controls="panel-memo" data-tab="memo" tabindex="-1"><span class="tab-ico" aria-hidden="true">💬</span><span class="tab-lbl">메모</span></button>
+  <div class="tabbar-in">
+    <a class="tab tab-home" id="tab-home" href="https://3.35.184.209.sslip.io/localesglab/" aria-label="고객용 공식 홈페이지 열기"><span class="tab-ico" aria-hidden="true">🌐</span><span class="tab-lbl">홈페이지</span></a>
+    <div class="tablist" role="tablist" aria-label="허브 탭">
+      <button class="tab" id="tab-hub" type="button" role="tab" aria-selected="true" aria-controls="panel-hub" data-tab="hub"><span class="tab-ico" aria-hidden="true">🏠</span><span class="tab-lbl">허브</span></button>
+      <button class="tab" id="tab-check" type="button" role="tab" aria-selected="false" aria-controls="panel-check" data-tab="check" tabindex="-1"><span class="tab-ico" aria-hidden="true">📋</span><span class="tab-lbl">계획·체크</span></button>
+      <button class="tab" id="tab-logo" type="button" role="tab" aria-selected="false" aria-controls="panel-logo" data-tab="logo" tabindex="-1"><span class="tab-ico" aria-hidden="true">🎨</span><span class="tab-lbl">로고·네이밍</span></button>
+      <button class="tab" id="tab-role" type="button" role="tab" aria-selected="false" aria-controls="panel-role" data-tab="role" tabindex="-1"><span class="tab-ico" aria-hidden="true">🤝</span><span class="tab-lbl">역할·일정</span></button>
+      <button class="tab" id="tab-inbox" type="button" role="tab" aria-selected="false" aria-controls="panel-inbox" data-tab="inbox" tabindex="-1"><span class="tab-ico" aria-hidden="true">📩<span class="tab-badge" id="inboxBadge" hidden></span></span><span class="tab-lbl">문의함</span></button>
+      <button class="tab" id="tab-memo" type="button" role="tab" aria-selected="false" aria-controls="panel-memo" data-tab="memo" tabindex="-1"><span class="tab-ico" aria-hidden="true">💬</span><span class="tab-lbl">메모</span></button>
+    </div>
   </div>
 </nav>
 
@@ -1284,7 +1328,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
   var API_BASE = (location.protocol === 'file:') ? 'http://127.0.0.1:8796' : (location.hostname === '3.35.184.209.sslip.io' ? '/localesglab-api' : 'https://3.35.184.209.sslip.io/localesglab-api');
 
   /* ───────────── 탭 전환 ───────────── */
-  var tabs = $$('.tab');
+  var tabs = $$('.tab[data-tab]');
   var panels = $$('.panel');
   function showTab(name, persist){
     var found = false;
