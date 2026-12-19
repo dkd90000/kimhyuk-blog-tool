@@ -38,51 +38,28 @@
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  /* ── Hero ESG 쇼케이스 (2.5초 자동 · 오버랩 겹침 전환 + 수동 전환) ── */
+  /* ── Hero ARCA 슬라이더 — 16:9 이미지 + 텍스트/CTA + 점 인디케이터 ── */
   var heroSlides = Array.prototype.slice.call(doc.querySelectorAll('[data-hero-slide]'));
   var heroDots = Array.prototype.slice.call(doc.querySelectorAll('[data-hero-dot]'));
-  var heroKicker = doc.querySelector('[data-hero-kicker]');
-  var heroLine = doc.querySelector('[data-hero-line]');
-  var heroFigure = doc.querySelector('.hero-visual');
+  var heroEn = doc.querySelector('[data-hero-en]');
+  var heroTitle = doc.querySelector('[data-hero-title]');
+  var heroDesc = doc.querySelector('[data-hero-desc]');
+  var heroCta = doc.querySelector('[data-hero-cta]');
+  var heroSection = doc.querySelector('.arca-hero');
   var heroIndex = 0;
   var heroTimer = null;
-  var heroLeaveTimers = {};
   var heroHover = false;
   var heroFocus = false;
-  var HERO_INTERVAL = 2500;
-  var HERO_LEAVE_MS = 880;
+  var HERO_INTERVAL = 5000;
   var heroMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-
-  function clearHeroLeaveTimer(i) {
-    if (heroLeaveTimers[i]) { window.clearTimeout(heroLeaveTimers[i]); heroLeaveTimers[i] = null; }
-  }
 
   function showHeroSlide(next) {
     if (!heroSlides.length) return;
-    var prevIndex = heroIndex;
     heroIndex = ((next % heroSlides.length) + heroSlides.length) % heroSlides.length;
     heroSlides.forEach(function (slide, i) {
       var on = i === heroIndex;
-      if (on) {
-        clearHeroLeaveTimer(i);
-        slide.classList.remove('is-leaving');
-        slide.classList.add('is-active');
-        slide.removeAttribute('aria-hidden');
-      } else {
-        if (slide.classList.contains('is-active')) {
-          /* 나가는 슬라이드는 z-index:1 로 아래에 그대로 남아, 새 슬라이드(z-index:2)가 그 위를 겹쳐 덮는다 */
-          slide.classList.remove('is-active');
-          slide.classList.add('is-leaving');
-          clearHeroLeaveTimer(i);
-          (function (idx) {
-            heroLeaveTimers[idx] = window.setTimeout(function () {
-              heroSlides[idx].classList.remove('is-leaving');
-              heroLeaveTimers[idx] = null;
-            }, HERO_LEAVE_MS);
-          })(i);
-        }
-        slide.setAttribute('aria-hidden', 'true');
-      }
+      slide.classList.toggle('is-active', on);
+      if (on) slide.removeAttribute('aria-hidden'); else slide.setAttribute('aria-hidden', 'true');
     });
     heroDots.forEach(function (dot, i) {
       var on = i === heroIndex;
@@ -90,8 +67,14 @@
       dot.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     var cur = heroSlides[heroIndex];
-    if (heroKicker && cur.getAttribute('data-kicker')) heroKicker.textContent = cur.getAttribute('data-kicker');
-    if (heroLine && cur.getAttribute('data-line')) heroLine.textContent = cur.getAttribute('data-line');
+    if (heroEn && cur.getAttribute('data-en')) heroEn.textContent = cur.getAttribute('data-en');
+    if (heroTitle && cur.getAttribute('data-title')) heroTitle.innerHTML = cur.getAttribute('data-title');
+    if (heroDesc && cur.getAttribute('data-desc')) heroDesc.textContent = cur.getAttribute('data-desc');
+    if (heroCta) {
+      var href = cur.getAttribute('data-target') || cur.getAttribute('href') || '#';
+      heroCta.setAttribute('href', href);
+      heroCta.innerHTML = (cur.getAttribute('data-cta') || '교육 알아보기') + ' <span class="arrow" aria-hidden="true">→</span>';
+    }
   }
 
   function stopHeroTimer() {
@@ -111,19 +94,11 @@
         startHeroTimer();
       });
     });
-    var heroPrev = doc.querySelector('[data-hero-prev]');
-    var heroNext = doc.querySelector('[data-hero-next]');
-    if (heroPrev) heroPrev.addEventListener('click', function () { showHeroSlide(heroIndex - 1); startHeroTimer(); });
-    if (heroNext) heroNext.addEventListener('click', function () { showHeroSlide(heroIndex + 1); startHeroTimer(); });
-    if (heroFigure) {
-      heroFigure.addEventListener('mouseenter', function () { heroHover = true; stopHeroTimer(); });
-      heroFigure.addEventListener('mouseleave', function () { heroHover = false; startHeroTimer(); });
-      heroFigure.addEventListener('focusin', function () { heroFocus = true; stopHeroTimer(); });
-      heroFigure.addEventListener('focusout', function () { heroFocus = false; startHeroTimer(); });
-      heroFigure.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); showHeroSlide(heroIndex - 1); startHeroTimer(); }
-        else if (e.key === 'ArrowRight') { e.preventDefault(); showHeroSlide(heroIndex + 1); startHeroTimer(); }
-      });
+    if (heroSection) {
+      heroSection.addEventListener('mouseenter', function () { heroHover = true; stopHeroTimer(); });
+      heroSection.addEventListener('mouseleave', function () { heroHover = false; startHeroTimer(); });
+      heroSection.addEventListener('focusin', function () { heroFocus = true; stopHeroTimer(); });
+      heroSection.addEventListener('focusout', function () { heroFocus = false; startHeroTimer(); });
     }
     doc.addEventListener('visibilitychange', function () { if (doc.hidden) stopHeroTimer(); else startHeroTimer(); });
     if (heroMotion.addEventListener) {

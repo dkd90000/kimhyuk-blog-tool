@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ESG로컬환경사회적협동조합 협업·공유 허브</title>
-<meta name="theme-color" content="#123D2E">
+<meta name="theme-color" content="#1B5E3F">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -14,18 +14,18 @@
 </script>
 <style>
 /* ────────────────────────────────────────────────────────────────
-   Look: the coop's own editorial dossier — cream paper stock (#F7F3EA),
-   deep forest green ink (#123D2E), warm brass rules & numerals (#B8860B),
+   Look: the coop's own editorial dossier — cream paper stock (#FFFFFF),
+   deep forest green ink (#1B5E3F), warm brass rules & numerals (#D96B27),
    Hahmlet display + Pretendard reading. Same voice as the ESG로컬환경사회적협동조합 homepage
    mockup, laid out as a shared briefing folio with a fixed bottom tab bar.
    ──────────────────────────────────────────────────────────────── */
 :root{
   color-scheme:light;
-  --bg:#FAF7F0; --card:#FFFFFF; --card-2:#F4EFE3; --chip:#EDE6D5;
-  --line:#DCD2BE; --ink:#123D2E; --ink-2:#2C4B3D; --muted:#56655B;
-  --brass:#B8860B; --brass-ink:#7A5A0A; --green:#123D2E; --on-green:#F7F3EA; --on-green-muted:#C9D8CE;
+  --bg:#F7F9FB; --card:#FFFFFF; --card-2:#F1F5F2; --chip:#E9F0EB;
+  --line:#DCE3DD; --ink:#1B5E3F; --ink-2:#3D4F46; --muted:#5C6B60;
+  --brass:#D96B27; --brass-ink:#B4530F; --green:#1B5E3F; --on-green:#FFFFFF; --on-green-muted:#D8E6DC;
   --danger:#A33B2A; --danger-bg:#FBEDE8;
-  --shadow:0 6px 20px rgba(18,61,46,.07);
+  --shadow:0 6px 20px rgba(27,94,63,.07);
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -113,7 +113,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 .tl-item{position:relative;padding:0 0 15px 26px;border-left:2px solid var(--line);margin-left:7px}
 .tl-item:last-child{padding-bottom:0;border-left-color:transparent}
 .tl-item::before{content:"";position:absolute;left:-8px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--brass)}
-.tl-item.is-now::before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 3px rgba(18,61,46,.14)}
+.tl-item.is-now::before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 3px rgba(27,94,63,.14)}
 .tl-when{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--brass-ink);letter-spacing:.02em;line-height:1.4}
 .tl-now-tag{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--green);color:var(--on-green);font-size:.64rem;font-weight:700}
 .tl-title{margin:2px 0 6px;font-size:.98rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
@@ -181,7 +181,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 .dom-status{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:var(--chip);border:1px solid var(--line);font-size:.86rem;font-weight:600;line-height:1.5;color:var(--ink-2)}
 .dom-status.is-picked{background:var(--green);border-color:var(--green);color:var(--on-green)}
 .dom-note{margin:7px 2px 0;font-size:.78rem;line-height:1.5;color:var(--muted)}
-.naming-domlink{margin:-8px 0 14px;padding:10px 12px;border:1px solid var(--brass);border-radius:12px;background:#FCF8EC;font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.naming-domlink{margin:-8px 0 14px;padding:10px 12px;border:1px solid var(--brass);border-radius:12px;background:#FFF6EE;font-size:.86rem;line-height:1.55;color:var(--ink-2)}
 .naming-domlink b{color:var(--ink)}
 
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -257,7 +257,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 
 /* ── 3. 로고 ── */
 .logo-feature{margin:0 0 4px;padding:0;overflow:hidden}
-.logo-imgwrap{position:relative;background:#F8F4EC}
+.logo-imgwrap{position:relative;background:#F7F9FB}
 .logo-feature-badge{position:absolute;top:10px;left:10px;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .logo-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;line-height:0}
 .logo-btn img{display:block;width:100%;height:auto}
@@ -275,12 +275,12 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 .logo-tag{display:inline-block;align-self:flex-start;margin-bottom:2px;padding:1px 8px;border-radius:999px;font-size:.68rem;font-weight:700;background:var(--chip);color:var(--ink-2);border:1px solid var(--line)}
 .logo-feature.official .logo-imgwrap{display:flex;justify-content:center;padding:18px 16px 8px}
 .logo-feature.official .logo-btn{width:min(100%,360px);margin:0 auto}
-.logo-feature.official .logo-btn img{filter:drop-shadow(0 10px 20px rgba(18,61,46,.16))}
+.logo-feature.official .logo-btn img{filter:drop-shadow(0 10px 20px rgba(27,94,63,.16))}
 
 /* ── 3b. 로고·네이밍 하위 탭 ── */
 .subtabs{display:flex;gap:6px;margin:0 0 14px;padding:4px;background:var(--chip);border:1px solid var(--line);border-radius:12px}
 .subtab{flex:1 1 0;min-width:0;min-height:46px;padding:8px 6px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;font-size:.9rem;letter-spacing:-.01em;line-height:1.25;cursor:pointer}
-.subtab[aria-selected="true"]{background:var(--green);color:var(--on-green);box-shadow:0 2px 8px rgba(18,61,46,.18)}
+.subtab[aria-selected="true"]{background:var(--green);color:var(--on-green);box-shadow:0 2px 8px rgba(27,94,63,.18)}
 .subtab:active{transform:scale(.99)}
 
 /* ── 3c. 브랜드 네이밍 ── */
@@ -349,7 +349,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 .inq-no{font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--brass-ink)}
 .inq-time{font-size:.76rem;color:var(--muted)}
 .inq-status{margin-left:auto;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:700;border:1px solid var(--line);background:var(--chip);color:var(--ink-2);white-space:nowrap}
-.inq-status[data-status="대기"]{background:#FBF1D8;border-color:#E6CF8A;color:#6B4E05}
+.inq-status[data-status="대기"]{background:#FDEEDF;border-color:#F0C4A4;color:#9A440B}
 .inq-status[data-status="확인"]{background:#E3EEF7;border-color:#B4D0E5;color:#1F4A66}
 .inq-status[data-status="답변완료"]{background:#E6F0E9;border-color:#BED5C5;color:var(--ink)}
 .inq-org{margin:6px 0 0;font-size:1.02rem;font-weight:700;line-height:1.4;letter-spacing:-.01em}
@@ -391,7 +391,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
   position:fixed;left:0;right:0;bottom:0;z-index:40;
   background:var(--card);border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom);
-  box-shadow:0 -6px 20px rgba(18,61,46,.10);
+  box-shadow:0 -6px 20px rgba(27,94,63,.10);
 }
 .tabbar-in{display:flex;max-width:960px;margin:0 auto}
 .tab{
@@ -409,9 +409,9 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 /* ── 로고 크게 보기 ── */
 .lightbox{position:fixed;inset:0;z-index:60;background:rgba(8,24,18,.93);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 .lb-in{width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.lb-close{align-self:flex-end;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid #F7F3EA;background:transparent;color:#F7F3EA;font-weight:700;font-size:.9rem;cursor:pointer}
-.lb-img{display:block;max-width:100%;max-height:74vh;width:auto;height:auto;border-radius:8px;background:#F8F4EC}
-.lb-cap{margin:0;color:#F7F3EA;font-size:.9rem;text-align:center}
+.lb-close{align-self:flex-end;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;font-weight:700;font-size:.9rem;cursor:pointer}
+.lb-img{display:block;max-width:100%;max-height:74vh;width:auto;height:auto;border-radius:8px;background:#F7F9FB}
+.lb-cap{margin:0;color:#FFFFFF;font-size:.9rem;text-align:center}
 
 @media (min-width:720px){
   .top-in{padding:10px 24px}
@@ -478,7 +478,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
       </div>
       <p class="hero-legal">정관상 공식 명칭 · 지역사업형 사회적협동조합</p>
       <p class="hero-line">맞춤형 ESG·안전교육 · IQCS 강원지점 · 기업 ISO 인증 컨설팅</p>
-      <p class="hero-logotag"><span class="pill pill-confirm">공식 로고</span> 새 딥그린 로고 — 하트·잎새 엠블럼, 사람 두 명, 월계수, 「ESG로컬환경사회적협동조합」</p>
+      <p class="hero-logotag"><span class="pill pill-confirm">공식 로고</span> 공식 로고(v4) — 딥그린·진한 오렌지 하트와 두 원, 사람 두 명, 월계수, 「ESG로컬환경사회적협동조합」</p>
     </div>
 
     <!-- 1-1. 🌐 도메인 선택 (대표님 택 1) -->
@@ -667,16 +667,16 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     <h3 class="sec-title">브랜드 확정안</h3>
     <div class="facts">
       <div class="fact"><span class="fact-k">공식 명칭</span><span class="fact-v">ESG로컬환경사회적협동조합 (정관상 공식 명칭 — 임시 별칭은 사용하지 않음)</span></div>
-      <div class="fact"><span class="fact-k">공식 로고</span><span class="fact-v">새 딥그린 로고 (2026-12-19 v1) — 하트·잎새 엠블럼, 사람 두 명, 월계수, 「ESG로컬환경사회적협동조합」</span></div>
+      <div class="fact"><span class="fact-k">공식 로고</span><span class="fact-v">공식 로고 v4 (2026-12-19 확정) — 딥그린 #1B5E3F + 진한 오렌지 #D96B27, 하트·두 원 안의 사람 두 명, 월계수, 「ESG로컬환경사회적협동조합」</span></div>
       <div class="fact"><span class="fact-k">도메인</span><span class="fact-v">.or.kr 4개 후보(esglocal.or.kr 추천) — 맨 위 「🌐 도메인 선택」에서 대표님 택 1</span></div>
       <div class="fact"><span class="fact-k">3대 타깃</span><span class="fact-v">군부대 · 대학 · 관공서(지자체)</span></div>
       <div class="fact"><span class="fact-k">3대 사업영역</span><span class="fact-v">① 맞춤형 ESG·안전교육 ② IQCS 강원지점(ISO 심사원·국제자격) ③ 기업 ISO 인증 컨설팅</span></div>
       <div class="fact"><span class="fact-k">ISO 상품</span><span class="fact-v">공공·수출 ISO 통합(ISO 14001·45001·9001) / 식품안전 ISO 22000 + 매장·위생 매뉴얼</span></div>
       <div class="fact"><span class="fact-k">핵심 팔레트</span>
         <span class="fact-v swatches">
-          <span class="sw"><i style="background:#123D2E"></i>#123D2E</span>
-          <span class="sw"><i style="background:#B8860B"></i>#B8860B</span>
-          <span class="sw"><i style="background:#F7F3EA"></i>#F7F3EA</span>
+          <span class="sw"><i style="background:#1B5E3F"></i>#1B5E3F</span>
+          <span class="sw"><i style="background:#D96B27"></i>#D96B27</span>
+          <span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span>
         </span>
       </div>
     </div>
@@ -1002,16 +1002,16 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     </div>
 
     <div class="subpanel" id="subpanel-logo" role="tabpanel" aria-labelledby="subtab-logo">
-    <p class="sec-lead">공식 로고는 <b>2026-12-19 새 딥그린 로고</b>(공식 채택)입니다. 12/18 원형 엠블럼은 새 로고로 교체했습니다. 기존 1~6안 시안은 <b>참고용</b>으로 남겨 둡니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+    <p class="sec-lead">공식 로고는 <b>2026-12-19 확정 v4 로고</b>(딥그린 #1B5E3F + 진한 오렌지 #D96B27)입니다. 12/18 원형 엠블럼과 v1 새 딥그린 로고는 v4로 교체했습니다. 기존 1~6안 시안은 <b>참고용</b>으로 남겨 둡니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
 
     <figure class="card logo-feature official">
       <div class="logo-imgwrap">
         <span class="pill pill-confirm logo-feature-badge">공식 채택</span>
-        <button class="logo-btn" type="button" aria-label="공식 새 딥그린 로고 크게 보기">
-          <img src="assets/logo-full.png" width="1024" height="1024" alt="ESG로컬환경사회적협동조합 공식 로고 — 새 딥그린 로고" data-cap="공식 채택 — ESG로컬환경사회적협동조합 새 딥그린 로고">
+        <button class="logo-btn" type="button" aria-label="공식 v4 로고 크게 보기">
+          <img src="assets/logo-full.png" width="1024" height="1024" alt="ESG로컬환경사회적협동조합 공식 로고 — 딥그린·진한 오렌지 v4" data-cap="공식 채택 — ESG로컬환경사회적협동조합 공식 로고 v4">
         </button>
       </div>
-      <figcaption><strong>공식 로고 · 새 딥그린 로고 — 공식 채택</strong><span>하트와 두 잎새, 사람 두 명, 월계수 엠블럼 + 「ESG로컬환경사회적협동조합」 워드마크 — 2026-12-19 시안 v1, 투명 PNG(1024×1024) · 헤더·파비콘은 엠블럼(logo-official) 사용</span></figcaption>
+      <figcaption><strong>공식 로고 · v4 (딥그린 + 진한 오렌지) — 공식 채택</strong><span>하트와 두 원(딥그린·오렌지) 안의 사람 두 명, 월계수 엠블럼 + 「ESG로컬환경사회적협동조합」 아치 워드마크 — 2026-12-19 확정 v4, 투명 PNG(1024×1024) · 헤더·파비콘은 엠블럼(logo-official) 사용</span></figcaption>
     </figure>
 
     <h3 class="sec-title">참고용 로고 시안 · 총 7종</h3>
@@ -1059,7 +1059,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
         <button class="logo-btn" type="button" aria-label="4안 딥 포레스트 그린 버전 크게 보기">
           <img src="assets/concept-4-deepgreen.png" width="2048" height="1280" loading="lazy" alt="로고 시안 4 — 딥 포레스트 그린 버전" data-cap="4안 워드마크·배지 에디토리얼형 — 딥 포레스트 그린 버전">
         </button>
-        <figcaption><span class="logo-tag">색상 변형</span><strong>4안 · 딥 포레스트 그린 버전</strong><span>4안 구조에 딥 그린 #123D2E · 브라스 #B8860B · 크림 #F7F3EA 적용</span></figcaption>
+        <figcaption><span class="logo-tag">색상 변형</span><strong>4안 · 딥 포레스트 그린 버전</strong><span>4안 구조에 딥 그린 #1B5E3F · 브라스 #D96B27 · 크림 #FFFFFF 적용</span></figcaption>
       </figure>
     </div>
     </div>
