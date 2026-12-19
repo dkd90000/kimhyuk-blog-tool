@@ -1,0 +1,9 @@
+# ESG로컬환경사회적협동조합 공식 홈페이지
+# https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/
+User-agent: *
+Allow: /
+
+# 비공개 협업·공유 허브(고객 문의함·내부 메모 포함) — 검색 색인 제외
+Disallow: /kimhyuk-blog-tool/esg-hub/
+
+Sitemap: https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/sitemap.xml
