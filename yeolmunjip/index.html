@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,10 +18,7 @@
 <meta name="twitter:title" content="열문집 — 목살 한 부위를, 세 번 다르게">
 <meta name="twitter:description" content="분당 서현 한우·한돈 프리미엄 구이. 서현역 5번 출구 도보 4분.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 2026-12-19: 외부 Google Fonts·jsDelivr CDN 요청 제거 — 미니앱 내장 Pretendard·Hahmlet과 기기 시스템 폰트로 표시 -->
 <link rel="preload" as="image" href="assets/img/hero-1.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
@@ -436,7 +433,7 @@
           <textarea id="c-msg" name="message" placeholder="예: 토요일 저녁 6시, 룸 8인 예약 문의드립니다." required maxlength="500"></textarea>
         </div>
         <div class="hp" aria-hidden="true"><label>비워 두세요 <input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
-        <label class="consent"><input type="checkbox" name="consent_privacy" required> <span>개인정보 수집·이용 동의 (필수) — 수집 항목: 성함, 연락처, 방문 예정일, 인원, 문의 내용 · 이용 목적: 문의 응대 · 보유 기간: 문의 종료 후 1년 · <a href="privacy.html" target="_blank" style="text-decoration: underline;">개인정보처리방침</a></span></label>
+        <label class="consent"><input type="checkbox" name="consent_privacy" required> <span>개인정보 수집·이용 동의 (필수) — 수집 항목: 성함, 연락처, 방문 예정일, 인원, 문의 내용 · 이용 목적: 문의 응대 · 보유 기간: 문의 종료 후 1년 · <button type="button" class="link-inline" data-privacy-open>개인정보처리방침</button></span></label>
         <div class="submit-row">
           <button class="btn btn-primary" type="submit" id="cSubmit">문의 남기기</button>
           <p class="msg" id="cMsg" role="status" aria-live="polite"></p>
@@ -472,7 +469,7 @@
         <a class="hl" href="../yeolmunjip-franchise/">가맹문의 · 창업안내 →</a>
         <a href="https://naver.me/xBs2ZYK0" target="_blank" rel="noopener">네이버 예약</a>
         <a href="tel:0507-1390-5402">전화 0507-1390-5402</a>
-        <a href="privacy.html">개인정보처리방침</a>
+        <button type="button" class="link-inline" data-privacy-open>개인정보처리방침</button>
       </nav>
     </div>
     <div class="ftr-info">
@@ -494,6 +491,39 @@
   <a class="pri" href="https://naver.me/xBs2ZYK0" target="_blank" rel="noopener">예약</a>
   <a href="https://pcmap.place.naver.com/restaurant/1744183456/home" target="_blank" rel="noopener">길찾기</a>
 </nav>
+
+<!-- ═══════════ 개인정보처리방침 모달 (privacy.html과 같은 내용 · 미니앱에서도 열림) ═══════════ -->
+<div class="pmodal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+  <div class="pmodal-scrim" data-privacy-close></div>
+  <div class="pmodal-panel">
+    <div class="pmodal-head">
+      <h2 id="privacyTitle">개인정보처리방침</h2>
+      <button type="button" class="pmodal-close" data-privacy-close aria-label="개인정보처리방침 닫기"><span aria-hidden="true">×</span></button>
+    </div>
+    <div class="pmodal-body">
+      <p>열문집(이하 “매장”)은 문의 접수를 위해 아래와 같이 개인정보를 수집·이용합니다.</p>
+      <h3>1. 수집 항목 및 이용 목적</h3>
+      <table>
+        <tr><th>수집 항목</th><td>성함, 연락처, 방문 예정일(선택), 인원(선택), 문의 내용</td></tr>
+        <tr><th>이용 목적</th><td>방문·예약·단체 모임 문의 응대 및 상담 이력 관리</td></tr>
+        <tr><th>보유 기간</th><td>문의 종료 후 1년 (동의 철회 시 즉시 파기)</td></tr>
+      </table>
+      <p>동의를 거부할 수 있으며, 이 경우 문의 접수가 제한됩니다.</p>
+      <h3>2. 제3자 제공</h3>
+      <p>매장은 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 따라 요구되는 경우에는 예외로 합니다.</p>
+      <h3>3. 처리 위탁 및 보관</h3>
+      <p>문의 접수 내용은 국내 클라우드 서버(대한민국 서울 리전)의 데이터베이스에 암호화된 통신(HTTPS)으로 저장됩니다.</p>
+      <h3>4. 이용자의 권리</h3>
+      <ul>
+        <li>언제든지 본인의 개인정보 열람·정정·삭제·처리 정지를 요청할 수 있습니다.</li>
+        <li>요청은 매장 전화(0507-1390-5402)로 접수하실 수 있습니다.</li>
+      </ul>
+      <h3>5. 문의처</h3>
+      <p>열문집 · 경기 성남시 분당구 서현로180번길 19, 1층 102호 · 전화 0507-1390-5402</p>
+      <p class="pmodal-meta">시행일: 2026-12-18</p>
+    </div>
+  </div>
+</div>
 
 <script src="assets/site.js" defer></script>
 </body>

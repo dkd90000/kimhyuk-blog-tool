@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,10 +16,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&family=JetBrains+Mono:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 2026-12-19: 외부 Google Fonts·jsDelivr CDN 요청 제거 — 미니앱 내장 Pretendard·Hahmlet·JetBrains Mono와 기기 시스템 폰트로 표시 -->
 <link rel="preload" as="image" href="assets/img/hero-a.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -35,7 +32,7 @@
 <!-- ───────── 상단 유틸리티 바: 법정 고지 + 글자 크기 슬라이더 ───────── -->
 <div class="ubar">
   <div class="wrap ubar-in">
-    <span class="ubar-note">가맹사업정보공개서 <b>제20260786호</b>(2026.07.23 등록) · 직영 1호점 · 가맹 0곳</span>
+    <span class="ubar-note">가맹사업정보공개서 <b>제20260786호</b><span class="ubar-date">(2026.07.23 등록)</span> · 직영 1호점 · 가맹 0곳</span>
     <div class="font-ctl" role="group" aria-label="글자 크기 조절">
       <span class="lbl" id="fontLbl">글자 크기</span>
       <button type="button" id="fontMinus" aria-label="글자 작게">A−</button>
@@ -587,7 +584,7 @@
             <div class="f full"><label for="f-msg">문의 내용</label><textarea id="f-msg" name="message" placeholder="궁금한 점을 적어 주세요. (500자 이내)" maxlength="500"></textarea></div>
 
             <div class="hp" aria-hidden="true"><label>비워 두세요 <input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
-            <label class="consent full"><input type="checkbox" name="consent_privacy" required><span>개인정보 수집·이용 동의 (필수) — 수집 항목: 성함(법인명), 연락처, 이메일(선택), 희망 지역, 준비 자금·검토 규모, 점포 유무, 문의 내용 · 이용 목적: 가맹·투자 상담 응대 및 자료 제공, 상담 이력 관리 · 보유 기간: 상담 종료 후 1년 (동의 철회 시 즉시 파기) · 동의를 거부할 수 있으며, 이 경우 상담이 제한됩니다. · <a href="privacy.html" target="_blank" style="text-decoration:underline">개인정보처리방침</a></span></label>
+            <label class="consent full"><input type="checkbox" name="consent_privacy" required><span>개인정보 수집·이용 동의 (필수) — 수집 항목: 성함(법인명), 연락처, 이메일(선택), 희망 지역, 준비 자금·검토 규모, 점포 유무, 문의 내용 · 이용 목적: 가맹·투자 상담 응대 및 자료 제공, 상담 이력 관리 · 보유 기간: 상담 종료 후 1년 (동의 철회 시 즉시 파기) · 동의를 거부할 수 있으며, 이 경우 상담이 제한됩니다. · <button type="button" class="link-inline" data-privacy-open>개인정보처리방침</button></span></label>
             <label class="consent full"><input type="checkbox" name="consent_marketing"><span>마케팅 정보 수신 동의 (선택) — 가맹 설명회·모집 소식을 문자·카카오톡·이메일로 받겠습니다. 동의하지 않아도 상담은 가능합니다.</span></label>
           </div>
           <div class="submit-row">
@@ -614,7 +611,7 @@
       <nav class="ftr-links" aria-label="푸터 링크">
         <a class="hl" href="../yeolmunjip/">고객 홈페이지 열문집 →</a>
         <a href="../yeolmunjip/#visit">서현점 방문·예약</a>
-        <a href="privacy.html">개인정보처리방침</a>
+        <button type="button" class="link-inline" data-privacy-open>개인정보처리방침</button>
       </nav>
     </div>
     <div class="ftr-info">
@@ -637,6 +634,41 @@
   <a href="#inquiry" data-track-link="B">투자 문의</a>
   <a href="tel:0507-1390-5402">전화</a>
 </nav>
+
+<!-- ═══════════ 개인정보처리방침 모달 (privacy.html과 같은 내용 · 미니앱에서도 열림) ═══════════ -->
+<div class="pmodal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+  <div class="pmodal-scrim" data-privacy-close></div>
+  <div class="pmodal-panel">
+    <div class="pmodal-head">
+      <h2 id="privacyTitle">개인정보처리방침</h2>
+      <button type="button" class="pmodal-close" data-privacy-close aria-label="개인정보처리방침 닫기"><span aria-hidden="true">×</span></button>
+    </div>
+    <div class="pmodal-body">
+      <p>열문집(이하 “본부”)은 가맹·투자 상담 접수를 위해 아래와 같이 개인정보를 수집·이용합니다.</p>
+      <h3>1. 수집 항목 및 이용 목적</h3>
+      <table>
+        <tr><th>수집 항목</th><td>성함(법인명), 연락처, 이메일(선택), 희망 지역, 준비 자금·검토 규모, 점포 유무, 참여 형태, 희망 오픈 시점, 유입 경로, 문의 내용</td></tr>
+        <tr><th>이용 목적</th><td>가맹·투자 상담 응대 및 자료 제공, 상담 이력 관리</td></tr>
+        <tr><th>보유 기간</th><td>상담 종료 후 1년 (동의 철회 시 즉시 파기)</td></tr>
+      </table>
+      <p>동의를 거부할 수 있으며, 이 경우 상담이 제한됩니다.</p>
+      <h3>2. 마케팅 정보 수신 (선택)</h3>
+      <p>가맹 설명회·모집 소식을 문자·카카오톡·이메일로 받는 것에 별도로 동의하실 수 있으며, 동의하지 않아도 상담은 가능합니다. 수신 동의는 언제든지 철회할 수 있습니다.</p>
+      <h3>3. 제3자 제공</h3>
+      <p>본부는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 따라 요구되는 경우에는 예외로 합니다.</p>
+      <h3>4. 처리 위탁 및 보관</h3>
+      <p>상담 접수 내용은 국내 클라우드 서버(대한민국 서울 리전)의 데이터베이스에 암호화된 통신(HTTPS)으로 저장됩니다.</p>
+      <h3>5. 이용자의 권리</h3>
+      <ul>
+        <li>언제든지 본인의 개인정보 열람·정정·삭제·처리 정지를 요청할 수 있습니다.</li>
+        <li>요청은 가맹사업팀 전화(0507-1390-5402)로 접수하실 수 있습니다.</li>
+      </ul>
+      <h3>6. 문의처</h3>
+      <p>열문집 · 경기 성남시 분당구 서현로180번길 19, 1층 102호 · 가맹사업팀 0507-1390-5402 (평일 10:00~18:00)</p>
+      <p class="pmodal-meta">시행일: 2026-12-18</p>
+    </div>
+  </div>
+</div>
 
 <script src="assets/site.js" defer></script>
 </body>

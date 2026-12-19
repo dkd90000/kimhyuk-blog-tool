@@ -217,4 +217,28 @@
       });
     });
   }
+  /* ── 개인정보처리방침 모달 (privacy.html 없이도 열림 · 미니앱 호환) ── */
+  var pModal = document.getElementById("privacyModal");
+  var pLast = null;
+  function setPrivacy(open) {
+    if (!pModal) return;
+    if (open) {
+      pLast = document.activeElement;
+      pModal.hidden = false;
+      document.documentElement.style.overflow = "hidden";
+      var c = pModal.querySelector(".pmodal-close");
+      if (c) c.focus();
+    } else {
+      pModal.hidden = true;
+      document.documentElement.style.overflow = "";
+      if (pLast && pLast.focus) pLast.focus();
+    }
+  }
+  document.querySelectorAll("[data-privacy-open]").forEach(function (el) {
+    el.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); setPrivacy(true); });
+  });
+  if (pModal) {
+    pModal.querySelectorAll("[data-privacy-close]").forEach(function (el) { el.addEventListener("click", function () { setPrivacy(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pModal.hidden) setPrivacy(false); });
+  }
 })();

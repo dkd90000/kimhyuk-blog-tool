@@ -5,8 +5,9 @@
   --amber:#B0792F; --amber-dark:#8A5A1B; --amber-soft:rgba(176,121,47,.08); --amber-line:rgba(176,121,47,.5);
   --rule:#E9E3D8; --rule-strong:#D8CEBC;
   --header-h:72px; --max:1240px; --gutter:20px;
-  --font-sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-  --font-serif:'Hahmlet',Georgia,serif;
+  /* 외부 CDN 폰트 요청 없음 — 미니앱 내장 이름(Pretendard·Hahmlet) + 기기 시스템 폰트 */
+  --font-sans:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --font-serif:'Hahmlet','Noto Serif KR','Nanum Myeongjo',AppleMyungjo,Batang,Georgia,serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
@@ -28,7 +29,7 @@ button{font:inherit;cursor:pointer}
 .brand-mark{width:34px;height:34px;fill:var(--ink);flex-shrink:0}
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
 .brand-name{font-family:var(--font-serif);font-weight:600;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
-.brand-sub{font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--amber-dark);margin-top:3px}
+.brand-sub{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--amber-dark);margin-top:3px}
 .header-actions{display:flex;align-items:center;gap:10px}
 .header-reserve{display:none;font-size:14px;font-weight:700;color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:8px 14px}
 .header-reserve:hover{background:var(--ink);color:#fff}
@@ -273,3 +274,44 @@ button{font:inherit;cursor:pointer}
   .hero-slide{transition:none}
   .reveal{opacity:1;transform:none;transition:none}
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   2026-12-19 모바일 전수 수정 — 390px 기준
+   - 히어로 스탯 3칸 → 1열 스택 (칸 폭 88px 찌그러짐 제거)
+   - 문의 폼 2열 → 좁은 화면 1열
+   - 하단 고정 바: safe-area 만큼 본문 여백 확보
+   ════════════════════════════════════════════════════════════════════ */
+@media(max-width:640px){
+  .hero-stats{grid-template-columns:1fr}
+  .stat{padding:14px 16px}
+  .stat + .stat{border-left:0;border-top:1px solid var(--rule)}
+  .stat-num{margin:0}
+  .stat-label{margin:5px 0 0}
+  .stat-desc{margin:3px 0 0}
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+  .mbar a{height:54px}
+}
+@media(max-width:560px){
+  .frm{grid-template-columns:1fr}
+}
+
+/* ── 개인정보처리방침 모달 (미니앱에서도 privacy.html 없이 열림) ── */
+.link-inline{display:inline;padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+.link-inline:hover{color:var(--amber-dark)}
+.pmodal{position:fixed;inset:0;z-index:400;display:flex;align-items:flex-end;justify-content:center}
+.pmodal[hidden]{display:none}
+.pmodal-scrim{position:absolute;inset:0;background:rgba(10,8,6,.5)}
+.pmodal-panel{position:relative;z-index:1;width:100%;max-width:720px;max-height:88dvh;display:flex;flex-direction:column;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -20px 60px -20px rgba(0,0,0,.45)}
+.pmodal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 14px 20px;border-bottom:1px solid var(--rule);flex:none}
+.pmodal-head h2{margin:0;font-family:var(--font-serif);font-weight:600;font-size:20px;line-height:1.3;color:var(--ink)}
+.pmodal-close{width:44px;height:44px;flex:none;border:0;background:transparent;border-radius:8px;font-size:30px;line-height:1;color:var(--ink);font-weight:300}
+.pmodal-close:hover{background:var(--paper-soft)}
+.pmodal-body{flex:1 1 auto;overflow-y:auto;padding:4px 20px calc(24px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.pmodal-body h3{margin:18px 0 6px;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.pmodal-body p,.pmodal-body li{margin:6px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.pmodal-body ul{padding-left:1.1em;margin:4px 0 0}
+.pmodal-body table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px;table-layout:fixed}
+.pmodal-body th,.pmodal-body td{border:1px solid var(--rule);padding:8px 9px;text-align:left;vertical-align:top;line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
+.pmodal-body th{background:var(--paper-soft);font-weight:700;color:var(--ink);width:30%}
+.pmodal-meta{margin-top:16px;font-size:12px;color:var(--muted)}
+@media(min-width:760px){.pmodal{align-items:center;padding:24px}.pmodal-panel{border-radius:18px;max-height:84vh}}

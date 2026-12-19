@@ -6,12 +6,14 @@
   --amber:#B0792F; --amber-dark:#8A5A1B; --amber-soft:rgba(176,121,47,.08); --amber-line:rgba(176,121,47,.5);
   --rule:#E9E3D8; --rule-strong:#D8CEBC;
   --header-h:72px; --ubar-h:36px; --max:1240px; --gutter:20px;
-  --font-sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-  --font-serif:'Hahmlet',Georgia,serif;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* 외부 CDN 폰트 요청 없음 — 미니앱 내장 이름(Pretendard·Hahmlet·JetBrains Mono) + 기기 시스템 폰트 */
+  --font-sans:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --font-serif:'Hahmlet','Noto Serif KR','Nanum Myeongjo',AppleMyungjo,Batang,Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + var(--ubar-h) + 12px);-webkit-text-size-adjust:100%}
+/* 상단 유틸리티 바는 스크롤하면 사라지므로 앵커 보정은 sticky 헤더 높이만 */
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink-2);font-family:var(--font-sans);font-size:1rem;line-height:1.7;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
@@ -50,7 +52,7 @@ button{font:inherit;cursor:pointer}
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
 .brand-name{font-family:var(--font-serif);font-weight:600;font-size:1.375rem;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .brand-name small{font-family:var(--font-sans);font-weight:700;font-size:.68rem;color:var(--amber-dark);letter-spacing:.02em;margin-left:6px;vertical-align:2px}
-.brand-sub{font-size:.6rem;font-weight:600;letter-spacing:.14em;color:var(--amber-dark);margin-top:3px}
+.brand-sub{font-size:.68rem;font-weight:600;letter-spacing:.14em;color:var(--amber-dark);margin-top:3px}
 .header-actions{display:flex;align-items:center;gap:10px}
 .header-cta{display:none;font-size:.875rem;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:9px 16px}
 .header-cta:hover{background:var(--ink-strong)}
@@ -130,7 +132,7 @@ button{font:inherit;cursor:pointer}
 .stat-k{font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--amber-dark);margin:0}
 .stat-num{display:flex;align-items:baseline;gap:3px;line-height:1.05;margin:6px 0 0;font-family:var(--font-serif);font-weight:600}
 .stat-num .v{font-size:clamp(1.5rem,2.5vw,2.15rem);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
-.stat-num .u{font-size:.9rem;font-weight:700;color:var(--amber-dark);margin-left:1px}
+.stat-num .u{font-size:.9rem;font-weight:700;color:var(--amber-dark);margin-left:1px;white-space:nowrap;flex:none}
 .stat-desc{margin:6px 0 0;font-size:.76rem;line-height:1.55;color:var(--muted)}
 
 /* 스크롤 시 상단 스티키 KPI 띠 (데스크톱) */
@@ -261,8 +263,18 @@ button{font:inherit;cursor:pointer}
 
 /* 개설 절차 47일 */
 .steps47{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:2px solid var(--ink)}
-.steps47 li{display:grid;grid-template-columns:52px 110px 1fr;gap:10px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule)}
-@media(max-width:640px){.steps47 li{grid-template-columns:40px 1fr}.steps47 li .step-desc{grid-column:1 / -1;padding-left:0}}
+.steps47 li{display:grid;grid-template-columns:52px 110px 1fr;gap:10px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule);position:relative}
+/* 모바일: 번호(왼쪽 칸) + 날짜·제목·설명은 오른쪽 한 칸 전체 — 2026-12-19 전수 수정
+   (이전에는 li>div 가 40px 첫 칸에 떨어져 본문이 세로로 1~2글자씩 찌그러졌음) */
+@media(max-width:640px){
+  .steps47 li{grid-template-columns:36px 1fr;gap:2px 10px;padding:16px 0 18px}
+  .steps47 li > div{grid-column:2 / -1;grid-row:2;min-width:0}
+  .steps47 .n{width:30px;height:30px}
+  .steps47 .d{padding-top:4px;font-size:.76rem;letter-spacing:.01em}
+  .steps47 li:not(:last-child)::before{content:"";position:absolute;left:14.5px;top:42px;bottom:-6px;width:1px;background:var(--rule-strong)}
+  .steps47 b{font-size:1.04rem;line-height:1.4;margin-top:2px}
+  .steps47 .step-desc{margin-top:4px;font-size:.9rem;line-height:1.65}
+}
 .steps47 .n{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.8rem;font-weight:800}
 .steps47 .d{font-family:var(--mono);font-size:.78rem;font-weight:800;color:var(--amber-dark);padding-top:5px;white-space:nowrap}
 .steps47 b{display:block;font-size:.98rem;color:var(--ink);font-weight:800}
@@ -384,3 +396,103 @@ button{font:inherit;cursor:pointer}
   .track-panel{padding:20px 18px 22px}
   .diag{padding:20px 18px}
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   2026-12-19 모바일 전수 수정 — 390px 기준 · 130% 글자 확대 포함
+   - 스탯 카드: 모바일 1열 행(번호·라벨·설명) — 2열 찌그러짐 제거
+   - 표(실적·비용): 모바일에서 행 카드로 스택 (thead 숨김)
+   - 2트랙 정의 목록: 모바일 1열 (라벨 위 · 값 아래)
+   - 상단 고지 바: 말줄임 대신 줄바꿈
+   - 하단 고정 바: safe-area 만큼 본문 여백 확보
+   ════════════════════════════════════════════════════════════════════ */
+@media(max-width:640px){
+  /* 상단 유틸리티 바 — 잘림 없이 2단 (고지 1줄 + 글자 크기 도구 1줄) */
+  .ubar-in{flex-wrap:wrap;gap:4px 10px;padding-top:6px;padding-bottom:6px}
+  .ubar-note{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}
+  .ubar-date{display:none}
+  .font-ctl{margin-left:0}
+
+  /* 히어로 스탯 — 2열 → 1열 스택 */
+  .hero-stats{grid-template-columns:1fr}
+  .stat{padding:14px 16px}
+  .stat + .stat{border-left:0;border-top:1px solid var(--rule)}
+  .stat-k{margin:0}
+  .stat-num{margin:4px 0 0}
+  .stat-num .v{font-size:min(1.65rem,7.2vw)}
+  .stat-desc{margin:4px 0 0}
+
+  /* 실적 표 — 3열 표 → 기간별 카드 스택 */
+  .proof-table{display:block;margin-top:12px}
+  .proof-table caption{display:block}
+  .proof-table thead{display:none}
+  .proof-table tbody{display:block}
+  .proof-table tr{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .proof-table tr:last-child{border-bottom:0;padding-bottom:2px}
+  .proof-table td{display:block;border:0;padding:2px 0;text-align:left;white-space:normal;vertical-align:baseline}
+  .proof-table td:first-child{padding:0 0 4px;font-weight:700;color:#fff;font-size:.92rem;line-height:1.5}
+  .proof-table td:last-child{text-align:left}
+  .proof-table td.n{white-space:normal;font-size:.92rem;line-height:1.55}
+  .proof-table td:nth-child(2)::before,
+  .proof-table td:nth-child(3)::before{display:inline-block;min-width:3.3em;margin-right:6px;font-family:var(--font-sans);font-size:.78rem;font-weight:600;letter-spacing:0;color:#B9B0A2}
+  .proof-table td:nth-child(2)::before{content:"매출"}
+  .proof-table td:nth-child(3)::before{content:"일평균"}
+
+  /* 비용 표 A·B — 열 표 → 항목(왼쪽)·금액(오른쪽) + 비고(아래 한 줄) */
+  .tbl, .tbl tbody, .tbl tr, .tbl td{display:block;width:100%}
+  .tbl thead{display:none}
+  .tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
+  .tbl td{border:0;padding:0;text-align:left;white-space:normal;vertical-align:baseline}
+  .tbl td:first-child{grid-column:1;grid-row:1;min-width:0;font-size:.94rem;font-weight:700;color:var(--ink);line-height:1.5}
+  .tbl td:first-child small{display:block;margin:2px 0 0;font-size:.76rem;font-weight:600;line-height:1.45}
+  .tbl td.r{grid-column:2;grid-row:1;text-align:right;white-space:nowrap;font-size:.95rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .tbl td:not(:first-child):not(.r){grid-column:1 / -1;grid-row:2;margin-top:2px;font-size:.8rem;line-height:1.5;color:var(--muted)}
+  .tbl td:empty{display:none}
+  .tbl tr.tot{border-top:1.5px solid var(--ink);border-bottom:0;padding-top:12px}
+  .tbl tr.tot td, .tbl tr.tot td:first-child{border:0;font-size:1rem}
+  .tbl tr.tot td.r{font-size:1.02rem}
+
+  /* 2트랙 정의 목록 — 96px 2열 → 라벨 위 · 값 아래 1열 */
+  .track-panel dl > div{grid-template-columns:1fr;gap:2px;padding:11px 0}
+  .track-panel dt{font-size:.8rem;color:var(--amber-dark);letter-spacing:.01em}
+  .track-panel dd{font-size:.95rem;line-height:1.65}
+
+  /* 섹션 하단 CTA 안내문 — 버튼과 겹치지 않게 줄 간격 고정 */
+  .visit-actions{gap:8px}
+  .visit-actions .tbl-note{line-height:1.55}
+
+  /* 하단 고정 바 — 홈 인디케이터(safe-area)만큼 본문 여백 */
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+  .mbar a{height:54px}
+}
+
+/* ※ 130% 글자 확대에서도 표·스탯이 컨테이너를 넘지 않도록 넘침 방지 */
+#cost .card, #proof .card.flush{overflow-x:clip}
+#proof .card.flush{overflow:hidden}
+
+/* ── 개인정보처리방침 모달 (미니앱에서도 privacy.html 없이 열림) ── */
+.link-inline{display:inline;padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+.link-inline:hover{color:var(--amber-dark)}
+.pmodal{position:fixed;inset:0;z-index:400;display:flex;align-items:flex-end;justify-content:center}
+.pmodal[hidden]{display:none}
+.pmodal-scrim{position:absolute;inset:0;background:rgba(10,8,6,.5)}
+.pmodal-panel{position:relative;z-index:1;width:100%;max-width:720px;max-height:88dvh;display:flex;flex-direction:column;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -20px 60px -20px rgba(0,0,0,.45)}
+.pmodal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 14px 20px;border-bottom:1px solid var(--rule);flex:none}
+.pmodal-head h2{margin:0;font-family:var(--font-serif);font-weight:600;font-size:1.2rem;line-height:1.3;color:var(--ink)}
+.pmodal-close{width:44px;height:44px;flex:none;border:0;background:transparent;border-radius:8px;font-size:1.9rem;line-height:1;color:var(--ink);font-weight:300}
+.pmodal-close:hover{background:var(--paper-soft)}
+.pmodal-body{flex:1 1 auto;overflow-y:auto;padding:4px 20px calc(24px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.pmodal-body h3{margin:18px 0 6px;font-size:.98rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.pmodal-body p,.pmodal-body li{margin:6px 0 0;font-size:.88rem;line-height:1.7;color:var(--ink-2)}
+.pmodal-body ul{padding-left:1.1em;margin:4px 0 0}
+.pmodal-body table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.82rem;table-layout:fixed}
+.pmodal-body th,.pmodal-body td{border:1px solid var(--rule);padding:8px 9px;text-align:left;vertical-align:top;line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
+.pmodal-body th{background:var(--paper-soft);font-weight:700;color:var(--ink);width:30%}
+.pmodal-meta{margin-top:16px;font-size:.75rem;color:var(--muted)}
+@media(min-width:760px){.pmodal{align-items:center;padding:24px}.pmodal-panel{border-radius:18px;max-height:84vh}}
+
+/* 2026-12-19 추가 수정 — 세부 간격/줄바꿈
+   - .visit-actions: 가맹 CSS에 flex 규칙이 없어 버튼과 안내문이 인라인으로 겹치던 문제(모바일·130%)
+   - .sub-head: 제목+작은 설명이 flex 한 줄에서 서로 폭을 잡아먹어 "표 B. / 기타비용"처럼 찢어지던 문제(130%) */
+.visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.sub-head{flex-wrap:wrap;row-gap:2px}
+.sub-head small{line-height:1.5}
