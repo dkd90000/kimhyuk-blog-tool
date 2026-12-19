@@ -5,10 +5,11 @@
 ## 핵심 정보
 
 - 공식 명칭: ESG로컬환경사회적협동조합
-- 소재지: 강원도 원주시 북원로 1389, 연세대학교 내 원주환경친화기술센터
+- 소재지: 강원도 원주시 우산동 우산초교길 10
 - 부속 거점: IQCS 강원지점 — 원주 상지대 앞 사무실 (ISO 심사원·국제자격 분야, 2027년 신설 사업)
-- 대표: 이사장 이정애 (ISO 9001·14001·45001·22001 선임심사원, IQCS)
-- 전문가 그룹: 20명 · 임원 5인
+- 대표: 이사장 이정애 (웰니스창업경영개발원 대표 · ESG로컬환경인증컴퍼니 대표 · ISO인증 선임심사원)
+- 전문가 그룹: 20명 · 임원 7인 — 이정애 이사장, 이승용·강성기·이상은·조원중 상임이사, 박찬명·설유진 이사
+- 슬로건: 사람·지역·환경이 함께 만드는 지속가능한 로컬공동체
 - 공식 홈페이지: https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/
 
 ## 3대 사업영역
@@ -35,7 +36,7 @@ STEP 01 사전 확인 → STEP 02 맞춤 설계 → STEP 03 현장 실행 → ST
 ## 자주 묻는 질문
 
 - **군부대·대학·관공서 모두 교육·컨설팅이 가능한가요?** 네. 3대 타깃별 맞춤 커리큘럼으로 일자리창출 교육과 컨설팅을 운영합니다.
-- **ISO 인증 컨설팅은 어떤 자격으로 하나요?** 이정애 이사장(IQCS ISO 선임심사원)과 이승용 이사(EXemplar Global ISO 선임심사원)가 직접 맡습니다.
+- **ISO 인증 컨설팅은 어떤 자격으로 하나요?** ISO인증 선임심사원 자격을 보유한 이정애 이사장·이승용 상임이사·조원중 상임이사·설유진 이사가 직접 맡습니다.
 - **실적이 없는 신생 조합인데 공공사업 수주가 가능한가요?** 실적 보유 기관과 컨소시엄을 구성하고 여성기업 가점·지역 가점을 반영해 제안서를 준비합니다.
 - **안전·소방·기후경영 진단도 받을 수 있나요?** 이사 전문성 현장 진단 패키지로 안전·소방·기후경영·ESG를 한 번에 점검합니다.
 - **IQCS 강원지점은 어떤 곳인가요?** 원주 상지대 앞 사무실의 ISO 심사원·국제자격 강원권 거점입니다.
@@ -46,6 +47,7 @@ STEP 01 사전 확인 → STEP 02 맞춤 설계 → STEP 03 현장 실행 → ST
 - [조합소개 · 이사장 인사말](https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/#about)
 - [전문가 그룹](https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/#people)
 - [3대 사업영역](https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/#areas)
+- [국제자격·인증 체계 (ISO/IEC 17024)](https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/#intl)
 - [맞춤형 ESG·안전교육](https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/#area-esg)
 - [IQCS 강원지점](https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/#area-iqcs)
 - [기업 ISO 인증 컨설팅](https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/#area-iso)
