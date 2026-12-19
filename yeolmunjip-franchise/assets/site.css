@@ -175,35 +175,88 @@ button{font:inherit;cursor:pointer}
 .diff-card p{margin:0 0 10px;font-size:.9rem;line-height:1.75;color:var(--ink-2)}
 .diff-card .ref{margin:0;font-size:.76rem;line-height:1.55;color:var(--muted);padding-top:10px;border-top:1px solid var(--rule)}
 
-/* 실적 (다크 밴드) */
-.proof{position:relative;overflow:hidden;background:#17130F;color:#fff}
-.proof > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
-.proof::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.95),rgba(14,11,8,.7))}
-.proof .wrap{position:relative;z-index:2}
-.proof .kicker{justify-content:center;color:#E8B57A}
-.proof h2{margin:14px 0 0;color:#fff;font-weight:800;font-size:clamp(1.7rem,3.4vw,2.875rem);line-height:1.24;letter-spacing:-.045em;text-align:center}
-.proof .sec-lead{color:#D8D0C2;text-align:center}
-.proof-kpis{display:grid;gap:12px;margin-top:26px}
-@media(min-width:760px){.proof-kpis{grid-template-columns:repeat(3,1fr)}}
-.proof-kpi{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.05)}
-.proof-kpi span{display:block;font-size:.76rem;color:#B9B0A2;font-weight:600}
-.proof-kpi b{display:block;margin-top:4px;font-family:var(--font-serif);font-weight:600;font-size:1.75rem;color:#fff;letter-spacing:-.02em}
-.proof-kpi i{font-style:normal;font-size:.8rem;color:#E8B57A;font-weight:700;margin-left:4px}
-.proof-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.9rem}
-.proof-table caption{text-align:left;font-size:.76rem;color:#B9B0A2;padding:0 0 8px}
-.proof-table th,.proof-table td{padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left;vertical-align:top}
-.proof-table th{font-size:.76rem;color:#B9B0A2;font-weight:600;white-space:nowrap}
-.proof-table td:last-child,.proof-table th:last-child{text-align:right}
-.proof-table td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
-.proof-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:.82rem;color:#D8D0C2}
-.proof-meta b{color:#fff}
-.gosu{margin-top:14px;font-size:.78rem;line-height:1.65;color:#B9B0A2}
-.gosu b{color:#E8B57A;font-weight:800}
-.proof-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
-.proof-actions .btn-outline{background:transparent;color:#fff;border-color:#fff}
-.proof-actions .btn-outline:hover{background:#fff;color:var(--ink)}
-.proof-actions .btn-amber{background:#B0792F}
-.proof-note{font-size:.82rem;color:#D8D0C2}
+/* 실적 — POS 정산내역서(감열지 영수증) */
+.proof{position:relative;overflow:hidden;color:var(--ink);
+  background:
+    radial-gradient(900px 360px at 50% 0%, rgba(255,255,255,.65), rgba(255,255,255,0) 72%),
+    linear-gradient(180deg,#F2EBDE 0%,#EAE0CE 100%)}
+.proof .wrap{position:relative;z-index:1}
+.proof .kicker{color:var(--amber-dark)}
+.proof h2{margin:14px 0 0;color:var(--ink);font-weight:800;font-size:clamp(1.7rem,3.4vw,2.875rem);line-height:1.24;letter-spacing:-.045em;text-align:center}
+.proof .sec-lead{color:var(--ink-2);text-align:center}
+
+.receipt{position:relative;max-width:640px;margin:clamp(30px,4.4vw,48px) auto 0;font-variant-numeric:tabular-nums;
+  filter:drop-shadow(0 24px 30px rgba(23,19,15,.16)) drop-shadow(0 2px 3px rgba(23,19,15,.08))}
+.receipt-paper{position:relative;background:#FFFDF7;color:var(--ink);
+  padding:clamp(26px,4.6vw,40px) clamp(18px,5vw,42px) clamp(22px,4vw,30px)}
+.receipt-paper::before,.receipt-paper::after{content:"";position:absolute;left:0;right:0;height:12px;
+  background-repeat:repeat-x;background-size:24px 12px;pointer-events:none}
+.receipt-paper::before{top:-11px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 12 L12 0 L24 12 Z' fill='%23FFFDF7'/%3E%3C/svg%3E")}
+.receipt-paper::after{bottom:-11px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 0 L12 12 L24 0 Z' fill='%23FFFDF7'/%3E%3C/svg%3E")}
+
+.rcpt-head{text-align:center;padding:14px 0 12px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.rcpt-brand{margin:0;font-family:var(--mono);font-size:.78rem;font-weight:800;letter-spacing:.18em;color:var(--amber-dark)}
+.rcpt-title{margin:6px 0 0;font-family:var(--font-serif);font-weight:600;font-size:clamp(1.5rem,4.4vw,1.8rem);line-height:1.2;letter-spacing:.08em;color:var(--ink-strong)}
+.rcpt-store{margin:8px 0 0;font-size:.88rem;font-weight:700;color:var(--ink)}
+.rcpt-no{margin:6px 0 0;font-family:var(--mono);font-size:.76rem;color:var(--muted);text-align:center}
+
+.rcpt-dash{height:2px;margin:18px 0;border-radius:1px;
+  background-image:repeating-linear-gradient(90deg,#BFAF97 0 8px,transparent 8px 14px)}
+
+.rcpt-block{margin:0}
+.rcpt-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 10px;
+  font-size:.78rem;font-weight:800;letter-spacing:.06em;color:var(--amber-dark)}
+.rcpt-k small{font-size:.74rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+.rcpt-mix{margin:0;font-size:1.06rem;font-weight:700;color:var(--ink);line-height:1.5;letter-spacing:-.02em}
+.rcpt-mix b{font-weight:800;color:var(--amber-dark)}
+
+.rcpt-kpis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rcpt-kpi{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:12px 14px;border:1px solid #E5DAC6;border-radius:10px;background:#FBF7EE}
+.rcpt-kpi .rk{min-width:0;font-size:.88rem;font-weight:700;color:var(--ink-2);line-height:1.45}
+.rcpt-kpi b{flex:none;font-family:var(--mono);font-weight:800;font-size:clamp(1.45rem,4.4vw,1.85rem);letter-spacing:-.04em;line-height:1.05;color:var(--ink-strong);white-space:nowrap}
+.rcpt-kpi b i{font-style:normal;font-family:var(--font-sans);font-size:.8rem;font-weight:700;color:var(--amber-dark);margin-left:3px;letter-spacing:0}
+.rcpt-kpi.is-hot{background:var(--amber-soft);border-color:var(--amber-line)}
+
+.proof-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.proof-table caption{text-align:left;font-size:.78rem;font-weight:800;letter-spacing:.04em;color:var(--amber-dark);padding:0 0 6px}
+.proof-table th,.proof-table td{padding:10px 4px;border-bottom:1px solid #E7DCC8;text-align:left;vertical-align:baseline}
+.proof-table thead th{font-size:.74rem;font-weight:700;color:var(--muted);border-bottom:1.5px solid #BFAF97;white-space:nowrap}
+.proof-table th:nth-child(2),.proof-table th:nth-child(3),.proof-table td:nth-child(2),.proof-table td:nth-child(3){text-align:right}
+.proof-table tbody tr:last-child td{border-bottom:0}
+.proof-table td:first-child{font-weight:700;color:var(--ink);font-size:.86rem;line-height:1.45}
+.proof-table td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:700;font-size:.86rem;letter-spacing:-.03em;color:var(--ink-strong);white-space:nowrap}
+
+.rcpt-facts{display:grid;gap:8px}
+.rcpt-row{display:flex;align-items:baseline;gap:8px;font-size:.86rem;line-height:1.5}
+.rcpt-row > span{flex:none;font-weight:700;color:var(--ink)}
+.rcpt-row .dots{flex:1 1 16px;min-width:12px;height:0;border-bottom:2px dotted #C6B79F;transform:translateY(-3px)}
+.rcpt-row b{flex:none;margin-left:auto;font-family:var(--mono);font-weight:800;font-size:.88rem;letter-spacing:-.02em;color:var(--ink-strong);text-align:right}
+.rcpt-row b small{font-family:var(--font-sans);font-weight:600;font-size:.72rem;letter-spacing:0;color:var(--muted)}
+
+.rcpt-fine{margin:14px 0 0;font-size:.78rem;line-height:1.65;color:var(--ink-2)}
+.gosu{margin-top:14px;font-size:.78rem;line-height:1.65;color:var(--muted)}
+.gosu b{color:var(--amber-dark);font-weight:800}
+.proof .gosu{margin-top:10px;font-size:.76rem;line-height:1.65}
+
+.rcpt-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.rcpt-bc{flex:1 1 auto;min-width:0}
+.rcpt-barcode{display:block;width:100%;height:42px;fill:var(--ink-strong)}
+.rcpt-code{margin:6px 0 0;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--muted)}
+.rcpt-stamp{flex:none;width:92px;height:92px;border-radius:50%;border:2.5px solid #A63E29;color:#A63E29;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;
+  transform:rotate(-5deg);opacity:.88;box-shadow:inset 0 0 0 3px #FFFDF7,inset 0 0 0 4.5px rgba(166,62,41,.55);
+  font-family:var(--font-sans);letter-spacing:0;user-select:none}
+.rcpt-stamp span,.rcpt-stamp b,.rcpt-stamp em{white-space:nowrap}
+.rcpt-stamp span{font-size:.7rem;font-weight:700;letter-spacing:.02em}
+.rcpt-stamp b{font-size:.8rem;font-weight:900;letter-spacing:-.02em}
+.rcpt-stamp em{font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.22em;padding-left:.22em}
+
+.proof-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin-top:26px;align-items:center}
+.proof-actions .btn-outline{background:#fff;color:var(--ink);border-color:var(--ink)}
+.proof-actions .btn-outline:hover{background:var(--ink);color:#fff}
+.proof-note{font-size:.84rem;color:var(--ink-2);text-align:center}
+.proof-note b{color:var(--ink)}
 
 /* 2트랙 */
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 18px}
@@ -422,21 +475,34 @@ button{font:inherit;cursor:pointer}
   .stat-num .v{font-size:min(1.65rem,7.2vw)}
   .stat-desc{margin:4px 0 0}
 
-  /* 실적 표 — 3열 표 → 기간별 카드 스택 */
-  .proof-table{display:block;margin-top:12px}
+  /* 실적 영수증 — 3열 표 → 기간별 카드 스택 */
+  .proof-table{display:block;margin-top:0}
   .proof-table caption{display:block}
   .proof-table thead{display:none}
   .proof-table tbody{display:block}
-  .proof-table tr{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14)}
-  .proof-table tr:last-child{border-bottom:0;padding-bottom:2px}
+  .proof-table tr{display:block;padding:12px 0;border-bottom:1px solid #E7DCC8}
+  .proof-table tr:last-child{border-bottom:0;padding-bottom:0}
   .proof-table td{display:block;border:0;padding:2px 0;text-align:left;white-space:normal;vertical-align:baseline}
-  .proof-table td:first-child{padding:0 0 4px;font-weight:700;color:#fff;font-size:.92rem;line-height:1.5}
+  .proof-table td:first-child{padding:0 0 4px;font-weight:700;color:var(--ink);font-size:.92rem;line-height:1.5}
   .proof-table td:last-child{text-align:left}
   .proof-table td.n{white-space:normal;font-size:.92rem;line-height:1.55}
   .proof-table td:nth-child(2)::before,
-  .proof-table td:nth-child(3)::before{display:inline-block;min-width:3.3em;margin-right:6px;font-family:var(--font-sans);font-size:.78rem;font-weight:600;letter-spacing:0;color:#B9B0A2}
+  .proof-table td:nth-child(3)::before{display:inline-block;min-width:3.3em;margin-right:6px;font-family:var(--font-sans);font-size:.78rem;font-weight:600;letter-spacing:0;color:var(--muted)}
   .proof-table td:nth-child(2)::before{content:"매출"}
   .proof-table td:nth-child(3)::before{content:"일평균"}
+  .proof-table td:nth-child(2),.proof-table td:nth-child(3){text-align:left}
+
+  /* 영수증 KPI — 좁은 화면에서 라벨 위 · 금액 아래 */
+  .rcpt-kpi{flex-wrap:wrap;gap:2px 10px;padding:12px 13px}
+  .rcpt-kpi .rk{flex:1 1 100%}
+  .rcpt-kpi b{font-size:clamp(1.55rem,7.4vw,2rem)}
+  .rcpt-row{flex-wrap:wrap}
+  .rcpt-row .dots{display:none}
+  .rcpt-row > span{flex:1 1 100%}
+  .rcpt-row b{flex:1 1 100%;margin-left:0;text-align:left;white-space:normal}
+  .rcpt-foot{gap:10px}
+  .rcpt-stamp{width:90px;height:90px}
+  .rcpt-barcode{height:36px}
 
   /* 비용 표 A·B — 열 표 → 항목(왼쪽)·금액(오른쪽) + 비고(아래 한 줄) */
   .tbl, .tbl tbody, .tbl tr, .tbl td{display:block;width:100%}
@@ -467,8 +533,7 @@ button{font:inherit;cursor:pointer}
 }
 
 /* ※ 130% 글자 확대에서도 표·스탯이 컨테이너를 넘지 않도록 넘침 방지 */
-#cost .card, #proof .card.flush{overflow-x:clip}
-#proof .card.flush{overflow:hidden}
+#cost .card{overflow-x:clip}
 
 /* ── 개인정보처리방침 모달 (미니앱에서도 privacy.html 없이 열림) ── */
 .link-inline{display:inline;padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
