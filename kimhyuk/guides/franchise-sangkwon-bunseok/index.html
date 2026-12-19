@@ -566,50 +566,6 @@
   upd();
 })();
 </script>
-<script>
-(function(){
-  var API="https://3.35.184.209.sslip.io/searchnet/api/track";
-  var CLIENT="kimhyuk";
-  var SUB="kimhyuk";
-  var SLUG="franchise-sangkwon-bunseok";
-  var KEYWORD="프랜차이즈 상권분석";
-  var GA4="";
-  var UTM_QS="utm_source=sub&utm_medium=onepage&utm_campaign="+encodeURIComponent(SLUG);
-  function send(ev, extra){
-    var p={
-      client_id: CLIENT, subdomain: SUB, slug: SLUG, keyword: KEYWORD,
-      utm_campaign: SLUG, event_type: ev, referrer: document.referrer||'',
-      ts: new Date().toISOString(), utm_source: 'sub', utm_medium: 'onepage', path: location.pathname
-    };
-    try{
-      var q=new URLSearchParams(location.search);
-      if(q.get('utm_campaign')) p.utm_campaign=q.get('utm_campaign');
-      if(q.get('utm_source')) p.utm_source=q.get('utm_source');
-      if(q.get('utm_medium')) p.utm_medium=q.get('utm_medium');
-    }catch(e){}
-    if(extra){ for(var k in extra){ p[k]=extra[k]; } }
-    try{
-      var body=JSON.stringify(p);
-      if(navigator.sendBeacon){ navigator.sendBeacon(API, new Blob([body],{type:'text/plain;charset=UTF-8'})); }
-      else if(window.fetch){ fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:body}).catch(function(){}); }
-    }catch(e){}
-    if(GA4 && typeof window.gtag==='function'){ try{ window.gtag('event', ev, {campaign:SLUG, cta:(extra&&extra.destination)||''}); }catch(e){} }
-  }
-  var links=document.querySelectorAll('a[data-cta]');
-  Array.prototype.forEach.call(links, function(a){
-    try{
-      var u=new URL(a.getAttribute('href'), location.href);
-      var q=new URLSearchParams(u.search);
-      q.set('utm_source','sub'); q.set('utm_medium','onepage'); q.set('utm_campaign',SLUG);
-      u.search=q.toString();
-      a.setAttribute('href', u.toString());
-    }catch(e){}
-    a.addEventListener('click', function(){
-      send('cta_click', {destination: a.getAttribute('data-cta')||a.getAttribute('href')||''});
-    });
-  });
-  send('view', {});
-})();
-</script>
+<script src="https://3.35.184.209.sslip.io/searchnet/px.js" data-client="kimhyuk" data-subdomain="kimhyuk" data-slug="franchise-sangkwon-bunseok" data-keyword="프랜차이즈 상권분석" data-destination="https://dkd90000.github.io/kimhyuk-blog-tool/kimhyuk/" defer></script>
 </body>
 </html>

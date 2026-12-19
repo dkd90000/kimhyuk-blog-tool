@@ -51,7 +51,7 @@ BRAND = "AI 서치넷 (AI Search Net)"
 TRACK_API = "https://3.35.184.209.sslip.io/searchnet/api/track"
 TRACK_CLIENT = "kimhyuk"
 TRACK_SUBDOMAIN = "kimhyuk"
-PX_SNIPPET = os.environ.get("KH_PX_SNIPPET", "") == "1"   # 1이면 px.js 1줄 스니펫 방식으로 전환
+INLINE_TRACK = os.environ.get("KH_INLINE_TRACK", "") == "1"   # 1이면 px.js 대신 내장 스크립트로 직접 전송
 # 선택 슬롯(1줄 설정으로 즉시 활성화):
 GA4_ID = os.environ.get("KH_GA4_ID", "")            # 예: "G-XXXXXXXXXX"
 GSC_VERIFY = os.environ.get("KH_GSC_VERIFY", "")      # GSC HTML 메타 content 토큰
@@ -149,16 +149,19 @@ TRACK_JS = r"""
 """
 
 
-def track_js(slug, keyword="", snippet=False):
-    """표준 비콘 스크립트. snippet=True 이면 관제 미니앱의 px.js 1줄 스니펫을 그대로 출력."""
-    if snippet:
+def track_js(slug, keyword="", destination=""):
+    """표준 1줄 추적 스니펫(기본) — AI 서치넷 통합 관제센터 px.js.
+    KH_INLINE_TRACK=1 이면 px.js 없이 같은 표준 payload 를 내장 스크립트로 직접 전송."""
+    if not INLINE_TRACK:
+        ga = (' data-ga4="%s"' % esc(GA4_ID)) if GA4_ID else ''
         return ('<script src="https://3.35.184.209.sslip.io/searchnet/px.js" data-client="%s" data-subdomain="%s" '
-                'data-slug="%s" data-keyword="%s" data-destination="hub" defer></script>'
-                % (TRACK_CLIENT, TRACK_SUBDOMAIN, esc(slug), esc(keyword)))
-    return (TRACK_JS.replace("__API__", TRACK_API).replace("__CLIENT__", TRACK_CLIENT)
+                'data-slug="%s" data-keyword="%s" data-destination="%s"%s defer></script>'
+                % (TRACK_CLIENT, TRACK_SUBDOMAIN, esc(slug), esc(keyword), esc(destination), ga))
+    code = (TRACK_JS.replace("__API__", TRACK_API).replace("__CLIENT__", TRACK_CLIENT)
             .replace("__SUB__", TRACK_SUBDOMAIN).replace("__SLUG__", slug)
             .replace("__KEYWORD__", keyword.replace("\\", "\\\\").replace('"', '\\"'))
             .replace("__GA4__", GA4_ID))
+    return "<script>" + code + "</script>"
 
 
 def read(path):
@@ -763,7 +766,7 @@ def render_guide(g, guides, base):
 
 {footer(2)}
 <script>{CHECK_JS}</script>
-<script>{track_js(slug, g["keyword"], PX_SNIPPET)}</script>
+{track_js(slug, g["keyword"], base)}
 </body>
 </html>
 '''
@@ -879,7 +882,7 @@ def render_guides_index(guides, base):
   }});
 }})();
 </script>
-<script>{track_js("guides", "칼럼·가이드", PX_SNIPPET)}</script>
+{track_js("guides", "칼럼·가이드", base)}
 </body>
 </html>
 '''
@@ -955,7 +958,7 @@ def render_hub(guides, base):
     if old_guides_link in s:
         s = s.replace(old_guides_link, '<p class="g-more-btn"><a class="btn btn-solid" data-cta="hub_guides" href="guides/">', 1)
     assert "</body>" in s
-    s = s.replace("</body>", "<script>" + track_js("hub", "김혁 원장", PX_SNIPPET) + "</script>\n</body>", 1)
+    s = s.replace("</body>", track_js("hub", "김혁 원장", FORUM_URL) + "\n</body>", 1)
 
     # 4) 칼럼·가이드 섹션 (히어로 다음, 채널 섹션 앞)
     cards = []
