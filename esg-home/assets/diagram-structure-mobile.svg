@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 528" role="img" aria-label="군부대·대학·관공서와 지역·기업 현장을 ESG로컬환경사회적협동조합의 ISO 인증·교육·리빙랩이 잇는 구조 다이어그램">
+  <title>ESG로컬환경사회적협동조합 연결 구조 — 군부대·대학·관공서 ↔ ESG로컬환경사회적협동조합 ISO 인증·교육·리빙랩 ↔ 지역·기업 현장</title>
+  <defs>
+    <marker id="diagT-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#8A6508"/>
+    </marker>
+  </defs>
+
+  <!-- Top: 군부대·대학·관공서 -->
+  <g>
+    <rect x="20" y="12" width="320" height="112" rx="2" fill="#FCFAF4" stroke="#C4B9A2" stroke-width="1.5"/>
+    <text x="40" y="40" font-family="'Site Mono','Pretendard',monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#8A6508">TARGET · 01</text>
+    <text x="40" y="76" font-family="Hahmlet,'Pretendard',serif" font-size="22" font-weight="600" fill="#123D2E">군부대·대학·관공서</text>
+    <text x="40" y="102" font-family="Pretendard,sans-serif" font-size="13" fill="#33473D">일자리창출 교육·위탁 · 산학협력</text>
+  </g>
+
+  <!-- Arrow: 공동 과제 -->
+  <line x1="180" y1="134" x2="180" y2="170" stroke="#8A6508" stroke-width="1.6" marker-start="url(#diagT-arrow)" marker-end="url(#diagT-arrow)"/>
+  <text x="196" y="157" font-family="Pretendard,sans-serif" font-size="12" font-weight="700" fill="#8A6508">공동 과제</text>
+
+  <!-- Center: ESG로컬환경사회적협동조합 -->
+  <g>
+    <rect x="20" y="180" width="320" height="168" rx="2" fill="#123D2E" stroke="#123D2E" stroke-width="1.5"/>
+    <rect x="30" y="190" width="300" height="148" fill="none" stroke="#B8860B" stroke-opacity="0.8" stroke-width="1"/>
+    <text x="46" y="218" font-family="'Site Mono','Pretendard',monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#D9BE7A">CORE · 02</text>
+    <text x="46" y="250" font-family="Hahmlet,'Pretendard',serif" font-size="18" font-weight="600" fill="#F7F3EA">ESG로컬환경사회적협동조합</text>
+    <text x="46" y="280" font-family="Pretendard,sans-serif" font-size="14" font-weight="600" fill="#D9BE7A">ISO 인증 · 교육 · 리빙랩</text>
+    <rect x="46" y="296" width="76" height="26" rx="13" fill="#B8860B" fill-opacity="0.18" stroke="#B8860B" stroke-opacity="0.75"/>
+    <text x="84" y="313" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="11.5" font-weight="600" fill="#F1E3BF">ISO 인증</text>
+    <rect x="130" y="296" width="82" height="26" rx="13" fill="#B8860B" fill-opacity="0.18" stroke="#B8860B" stroke-opacity="0.75"/>
+    <text x="171" y="313" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="11.5" font-weight="600" fill="#F1E3BF">교육·자격</text>
+    <rect x="220" y="296" width="64" height="26" rx="13" fill="#B8860B" fill-opacity="0.18" stroke="#B8860B" stroke-opacity="0.75"/>
+    <text x="252" y="313" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="11.5" font-weight="600" fill="#F1E3BF">리빙랩</text>
+  </g>
+
+  <!-- Arrow: 실증·확산 -->
+  <line x1="180" y1="360" x2="180" y2="396" stroke="#8A6508" stroke-width="1.6" marker-start="url(#diagT-arrow)" marker-end="url(#diagT-arrow)"/>
+  <text x="196" y="383" font-family="Pretendard,sans-serif" font-size="12" font-weight="700" fill="#8A6508">실증·확산</text>
+
+  <!-- Bottom: 지역·기업 현장 -->
+  <g>
+    <rect x="20" y="406" width="320" height="112" rx="2" fill="#FCFAF4" stroke="#C4B9A2" stroke-width="1.5"/>
+    <text x="40" y="434" font-family="'Site Mono','Pretendard',monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#8A6508">FIELD · 03</text>
+    <text x="40" y="470" font-family="Hahmlet,'Pretendard',serif" font-size="22" font-weight="600" fill="#123D2E">지역·기업 현장</text>
+    <text x="40" y="496" font-family="Pretendard,sans-serif" font-size="13" fill="#33473D">지역 일자리·지역산업·지역사회</text>
+  </g>
+</svg>
