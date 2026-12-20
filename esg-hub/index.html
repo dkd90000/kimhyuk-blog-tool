@@ -33,7 +33,7 @@
   "url": "https://dkd90000.github.io/kimhyuk-blog-tool/esg-hub/",
   "description": "ESG로컬환경사회적협동조합 임원·협력 기관이 함께 보는 협업·공유 허브 — 사업 추진 일정, 도메인·로고 확정안, IQCS 강원지점 설계안, 고객 문의함.",
   "inLanguage": "ko-KR",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-20",
   "about": {
     "@type": [
       "NGO",
@@ -206,7 +206,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 .task.is-done .task-title,.req-item.is-done .task-title{text-decoration:line-through;color:var(--muted)}
 .task.is-done .task-desc,.req-item.is-done .task-desc{opacity:.75}
 
-/* ── 1a. 📌 대표님·임원진 요청사항 (허브 상단) ── */
+/* ── 1a. 📌 지금 확인해 주실 4건 ── */
 .req-sec{margin-top:18px}
 .req-lead{margin:0 0 10px;font-size:.92rem;line-height:1.6;color:var(--ink-2)}
 .req-lead b{color:var(--ink)}
@@ -503,12 +503,25 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
   *{transition:none!important}
 }
 
-/* ── 2026-12-19 5차: IQCS 강원지점 · 벤치마킹 설계안 ── */
+/* ── IQCS 강원지점 · 벤치마킹 설계안 ── */
 .iqcs-sec{margin-top:18px;padding-top:4px}
 .iqcs-head{display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 10px}
 .iqcs-head .sec-title{margin:0}
 .iqcs-sec .plan-row{grid-template-columns:86px 1fr}
 @media (max-width:420px){ .iqcs-sec .plan-row{grid-template-columns:72px 1fr} .brand-name{font-size:15.5px} }
+
+/* ── 2026-12-20 v10: 허브 탭 3블록 정리 ── */
+.hero .home-cta{margin-top:14px}
+.hero .home-cta-alt{margin-top:4px}
+.req-done{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}
+.req-done summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:46px;padding:10px 0;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--ink-2);list-style:none}
+.req-done summary::-webkit-details-marker{display:none}
+.req-done summary::after{content:"▾";margin-left:auto;font-size:.82rem;color:var(--muted);transition:transform .15s}
+.req-done[open] summary::after{transform:rotate(180deg)}
+.req-done-tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--green);color:var(--on-green);font-size:.68rem;font-weight:700}
+.req-done .ticks{padding:0 0 12px}
+.hub-more{margin:14px 2px 0;font-size:.84rem;line-height:1.55;color:var(--muted)}
+.hub-more b{color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -519,7 +532,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
       <img class="brand-logo" src="assets/logo-official.webp" width="100" height="100" alt="ESG로컬환경사회적협동조합 공식 로고">
       <div>
         <p class="brand-name">ESG로컬환경사회적협동조합</p>
-        <p class="brand-sub">협업·공유 허브 · 2026.12.19</p>
+        <p class="brand-sub">협업·공유 허브 · 2026.12.20</p>
       </div>
     </div>
     <div class="fontctl" role="group" aria-label="본문 글자 크기 조절">
@@ -533,44 +546,39 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 
 <main id="main">
 
-  <!-- 1. 프로젝트 허브 & 바로가기 -->
+  <!-- 1. 프로젝트 허브 — 3개 핵심 블록 (브랜드·홈페이지 / 도메인 선택 / 지금 확인해 주실 4건) -->
   <section class="panel" id="panel-hub" role="tabpanel" aria-labelledby="tab-hub" tabindex="-1">
-    <div class="hero">
+    <!-- 1-1. 공식 로고 v7 · 법인 정보 · 공식 홈페이지 바로가기 (통합 카드) -->
+    <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-top">
         <img class="hero-mark" src="assets/logo-official.webp" width="100" height="100" alt="ESG로컬환경사회적협동조합 공식 로고">
         <div>
-          <p class="hero-kicker">협업·공유 허브 · 2026.12.19 대표님 자료 반영(v8 개편)</p>
-          <h2 class="hero-title">ESG로컬환경<br><em>사회적협동조합</em></h2>
+          <p class="hero-kicker">협업·공유 허브 · 공식 로고 v7</p>
+          <h2 class="hero-title" id="heroTitle">ESG로컬환경<br><em>사회적협동조합</em></h2>
           <p class="hero-en">ESG LOCAL ENVIRONMENT SOCIAL COOPERATIVE</p>
         </div>
       </div>
       <p class="hero-legal">정관상 공식 명칭 · 지역사업형 사회적협동조합</p>
-      <p class="hero-line">맞춤형 ESG·안전교육 · IQCS 강원지점 · 기업 ISO 인증 컨설팅</p>
-      <p class="hero-line hero-slogan">사람·지역·환경이 함께 만드는 지속가능한 로컬공동체 · 강원도 원주시 우산동 우산초교길 10</p>
-      <p class="hero-logotag"><span class="pill pill-confirm">공식 로고</span> 공식 로고(v7) — 그린 하트와 오렌지 두 사람, 딥그린 두 원·아카시아 잎, 「ESG로컬환경사회적협동조합」</p>
-    </div>
-
-    <!-- 1-0. 고객용 공식 홈페이지 바로가기 (허브 최상단) -->
-    <section class="home-cta-sec" aria-labelledby="homeCtaTitle">
-      <h3 class="sec-title home-cta-title" id="homeCtaTitle">고객용 공식 홈페이지 바로가기</h3>
+      <p class="hero-line">강원도 원주시 우산동 우산초교길 10 · 사람·지역·환경이 함께 만드는 지속가능한 로컬공동체</p>
+      <p class="hero-logotag"><span class="pill pill-confirm">공식 로고</span> 공식 로고(v7) — 그린 하트와 오렌지 두 사람, 딥그린 두 원·아카시아 잎</p>
       <a class="home-cta" id="homeCtaMain" href="https://3.35.184.209.sslip.io/localesglab/">
         <span class="home-cta-ico" aria-hidden="true">🌐</span>
         <span class="home-cta-tx">
-          <strong>ESG로컬환경 홈페이지 바로 열기</strong>
-          <small>고객용 공식 홈페이지 · 3대 사업영역 · 빠른 도입 문의</small>
+          <strong>공식 홈페이지 열기</strong>
+          <small>6분야 사업영역(대문 6종) · 빠른 도입 문의</small>
         </span>
         <span class="home-cta-go" aria-hidden="true">→</span>
       </a>
-      <p class="home-cta-alt">위 주소가 안 열리면 <a href="https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/">GitHub Pages 대체 주소로 열기 ↗</a> — 같은 홈페이지입니다.</p>
+      <p class="home-cta-alt">주소가 안 열리면 <a href="https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/">GitHub Pages 대체 주소로 열기 ↗</a> — 같은 홈페이지입니다.</p>
     </section>
 
-    <!-- 1-1. 🌐 도메인 선택 (대표님 택 1) -->
+    <!-- 1-2. 🌐 도메인 선택 (대표님 택 1) -->
     <section class="dom-sec" aria-labelledby="domTitle">
       <div class="dom-head">
         <h3 class="dom-title" id="domTitle">🌐 도메인 선택 — 대표님 택 1</h3>
-        <span class="pill pill-confirm">12/19(오늘) KISA 실조회 등록 가능</span>
+        <span class="pill pill-confirm">4개 모두 등록 가능</span>
       </div>
-      <p class="dom-lead">ESG로컬환경사회적협동조합의 공식 <b>.or.kr 주소</b>로 쓸 후보 4개입니다. 오늘(12/19) KISA WHOIS 실조회로 <b>4개 모두 등록 가능</b>함을 확인했습니다. 협동조합·비영리 법인에 맞는 <b>.or.kr</b>로 골랐습니다. 마음에 드는 도메인 1개를 눌러 선택해 주세요. 선택은 이 허브에 저장되고, <b>문자로 회신 주셔도</b> 바로 등록을 진행합니다.</p>
+      <p class="dom-lead">ESG로컬환경사회적협동조합의 공식 <b>.or.kr 주소</b> 후보 4개입니다. 2026-12-19 KISA 조회 기준 <b>4개 모두 등록 가능</b>하며, 협동조합·비영리 법인에 맞는 <b>.or.kr</b>로 골랐습니다. 마음에 드는 도메인 1개를 눌러 선택해 주세요. 선택은 이 허브에 저장되고, <b>문자로 회신해 주셔도</b> 바로 등록을 진행합니다.</p>
       <ul class="dom-list" id="domList" role="radiogroup" aria-labelledby="domTitle">
         <li>
           <button class="dom-opt is-top" type="button" role="radio" aria-checked="false" data-domain="esglocal.or.kr">
@@ -606,227 +614,74 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
         </li>
       </ul>
       <p class="dom-status" id="domStatus" aria-live="polite">아직 선택 전입니다 — 마음에 드는 도메인 1개를 눌러 주세요.</p>
-      <p class="dom-note">* 후보 4개 모두 2026-12-19 KISA WHOIS 실조회 기준 등록 가능(미등록) 상태입니다. (esg.or.kr은 이미 등록됨) 선택 후 등록 절차는 김혁 원장이 진행합니다.</p>
+      <p class="dom-note">* 후보 4개 모두 2026-12-19 KISA 조회 기준 등록 가능한 상태입니다. (esg.or.kr은 이미 등록됨) 선택해 주시면 등록을 진행합니다.</p>
     </section>
 
+    <!-- 1-3. 📌 지금 확인해 주실 4건 (+ 접힌 완료 목록) -->
     <section class="req-sec" aria-labelledby="reqTitle">
-      <h3 class="sec-title" id="reqTitle">📌 대표님·임원진 확인 요청사항 (12/18 미팅 후)</h3>
-      <p class="req-lead">12/18 미팅과 사용자 지시에서 나온 <b>확인 요청 6건</b>입니다. 전달·확인된 항목은 탭해 체크하세요. 항목마다 따로 저장됩니다.</p>
+      <h3 class="sec-title" id="reqTitle">📌 지금 확인해 주실 4건</h3>
+      <p class="req-lead">대표님·임원진께 받아야 할 자료와 확정이 필요한 <b>4건</b>입니다. 전달·확인된 항목은 탭해 체크하세요. 항목마다 따로 저장됩니다.</p>
 
       <div class="card progress req-progress">
-        <div class="progress-tx"><span>요청사항 확인</span><span><b id="reqCount">0</b> / 6 완료</span></div>
+        <div class="progress-tx"><span>확인 진행</span><span><b id="reqCount">0</b> / 4 완료</span></div>
         <div class="progress-bar" aria-hidden="true"><i id="reqBar"></i></div>
       </div>
 
-      <ul class="req-list" id="reqList" aria-label="대표님·임원진 확인 요청사항 6건">
+      <ul class="req-list" id="reqList" aria-label="지금 확인해 주실 4건">
         <li>
-          <button class="req-item" type="button" data-req-key="esg_hub_req_1" aria-pressed="false">
+          <button class="req-item" type="button" data-req-key="esg_hub_ask_1" aria-pressed="false">
             <span class="task-box" aria-hidden="true"></span>
             <span class="task-body">
-              <span class="task-no">요청 ① · 프로필 사진</span>
-              <span class="task-title">✅ 임원 6인 프로필 사진·약력 수령(12/19) — 홈페이지 02 전문가 그룹(7인) 반영 완료</span>
-              <span class="task-desc">12/19 이정애 대표님 전달 자료(이사진 첨부사안.hwpx)로 이승용·강성기·이상은·조원중·박찬명·설유진 6인 실물 사진과 약력을 받아 홈페이지 02 전문가 그룹(7인)에 반영했습니다. 이승용(422×480)·이상은(138×180) 사진은 저해상도라 고해상도 원본을 받으면 교체합니다.</span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button class="req-item" type="button" data-req-key="esg_hub_req_2" aria-pressed="false">
-            <span class="task-box" aria-hidden="true"></span>
-            <span class="task-body">
-              <span class="task-no">요청 ② · 약력 파일·결격사유</span>
-              <span class="task-title">✅ 조원중·박찬명·설유진 님 약력 수령(12/19) — 임원 결격사유 확인은 유지</span>
-              <span class="task-desc">12/19 자료에 조원중 상임이사(QM&amp;E 수석컨설턴트·KMAC 파트너컨설턴트)와 신규 임원 2인(박찬명 이사·설유진 이사)의 약력이 포함되어 홈페이지에 반영했습니다. 임원 결격사유 칸은 협동조합기본법 제36조 기준 ‘해당없음’ 표기 확인이 계속 필요합니다.</span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button class="req-item" type="button" data-req-key="esg_hub_req_3" aria-pressed="false">
-            <span class="task-box" aria-hidden="true"></span>
-            <span class="task-body">
-              <span class="task-no">요청 ③ · 수행 실적</span>
+              <span class="task-no">확인 ① · 수행 실적</span>
               <span class="task-title">대표님·임원진 과거 수행 실적 3~4건</span>
-              <span class="task-desc">지자체·대학·기업 컨설팅·교육 사례 — 홈페이지 신뢰도 보강용. 사업명·기관·연도만 간단히 받아 홈페이지 수행 실적에 반영합니다.</span>
+              <span class="task-desc">지자체·대학·기업·군부대 컨설팅·교육 사례를 사업명·기관·연도만 간단히 알려주세요. 홈페이지 수행 실적에 반영합니다.</span>
             </span>
           </button>
         </li>
         <li>
-          <button class="req-item" type="button" data-req-key="esg_hub_req_4" aria-pressed="false">
+          <button class="req-item" type="button" data-req-key="esg_hub_ask_2" aria-pressed="false">
             <span class="task-box" aria-hidden="true"></span>
             <span class="task-body">
-              <span class="task-no">요청 ④ · 공식 연락처</span>
+              <span class="task-no">확인 ② · 공식 연락처</span>
               <span class="task-title">공식 대표 전화번호·수신 이메일 확정</span>
-              <span class="task-desc">홈페이지 하단 표기 및 문의 접수 메일 동시 수신용. 확정되면 홈페이지 푸터와 문의 알림 수신 주소에 바로 반영합니다.</span>
+              <span class="task-desc">홈페이지 하단 표기와 문의 접수 메일 동시 수신에 사용합니다. 확정되면 홈페이지와 문의 알림에 바로 반영합니다.</span>
             </span>
           </button>
         </li>
         <li>
-          <button class="req-item" type="button" data-req-key="esg_hub_req_5" aria-pressed="false">
+          <button class="req-item" type="button" data-req-key="esg_hub_ask_3" aria-pressed="false">
             <span class="task-box" aria-hidden="true"></span>
             <span class="task-body">
-              <span class="task-no">요청 ⑤ · 도메인 최종 선택</span>
-              <span class="task-title">도메인(.or.kr 4개) 최종 선택 · 공식 로고 v7(녹색 하트) 적용 확인</span>
-              <span class="task-desc">공식 명칭은 정관상 ESG로컬환경사회적협동조합으로 확정(12/19), 새 딥그린 로고를 고객 홈페이지·공유 허브에 적용했습니다. 위 「🌐 도메인 선택」 4개(.or.kr) 중 1개를 골라 주시면 바로 등록을 진행합니다. 임원 7인 역할 분담 확정도 함께 확인이 필요합니다.</span>
+              <span class="task-no">확인 ③ · 도메인·로고·역할 분담</span>
+              <span class="task-title">도메인(.or.kr 4개) 최종 선택 · 공식 로고 v7 확인 · 임원 7인 역할 분담 확정</span>
+              <span class="task-desc">위 「🌐 도메인 선택」에서 도메인 1개를 골라 주시고, 공식 로고(v7 녹색 하트)와 임원 7인 역할 분담을 확정해 주세요.</span>
             </span>
           </button>
         </li>
         <li>
-          <button class="req-item" type="button" data-req-key="esg_hub_req_6" aria-pressed="false">
+          <button class="req-item" type="button" data-req-key="esg_hub_ask_4" aria-pressed="false">
             <span class="task-box" aria-hidden="true"></span>
             <span class="task-body">
-              <span class="task-no">요청 ⑥ · ISO 담당 이사·자격</span>
-              <span class="task-title">ISO 담당 이사·자격 확인 — ISO 14001·45001·9001 / ISO 22000</span>
-              <span class="task-desc">임원약력 기준 이정애 이사장(IQCS, ISO 9001·14001·45001·22001 선임심사원) · 이승용 이사(EXemplar Global, ISO 9001·14001·45001 선임심사원) 확인. ISO 22000(식품안전) 담당 이사와 안전·소방·기후경영 강사 풀 연계 범위를 확인합니다.</span>
+              <span class="task-no">확인 ④ · ISO 22000 · IQCS 강원지점</span>
+              <span class="task-title">ISO 22000 담당 이사·자격 · IQCS 강원지점 자료</span>
+              <span class="task-desc">ISO 22000(식품안전) 담당 이사·자격 범위와 IQCS 강원지점의 과정·일정·주소·연락처·인터뷰 자료를 받으면 홈페이지에 반영합니다. 자세한 목록은 「계획·체크」 탭에 있습니다.</span>
             </span>
           </button>
         </li>
       </ul>
+
+      <details class="req-done">
+        <summary><span class="req-done-tag">완료</span> 12/19 수령 완료 — 임원 6인 프로필 사진·약력, 조원중·박찬명·설유진 님 약력</summary>
+        <ul class="ticks">
+          <li><b>임원 6인 프로필 사진·약력 수령</b> — 이승용·강성기·이상은·조원중·박찬명·설유진 6인 사진·약력을 받아 홈페이지 전문가 그룹(7인)에 반영했습니다.</li>
+          <li><b>조원중·박찬명·설유진 님 약력 수령</b> — 홈페이지에 반영했습니다. 임원 결격사유 확인은 「계획·체크」 탭에서 이어서 확인합니다.</li>
+          <li><b>사진 원본</b> — 이승용·이상은 님 사진은 해상도가 낮아 고해상도 원본을 받으면 교체합니다.</li>
+        </ul>
+      </details>
     </section>
 
-    <h3 class="sec-title">전체 추진 일정표</h3>
-    <p class="sec-lead">조합 임원 7인 중심으로 추진하는 단계별 마일스톤입니다. 구축·마케팅 지원 파트너 — 김혁 원장(상권 분석 및 사업 모델 기획·전략 · 온라인 채널 구축) · 강상현 원장(경영 마케팅 · 기획관리)</p>
-    <ol class="timeline" aria-label="전체 추진 일정표">
-      <li class="tl-item is-now">
-        <span class="tl-when">12월 · NOW <span class="tl-now-tag">오늘</span></span>
-        <p class="tl-title">기반 다지기</p>
-        <ul class="tl-items">
-          <li>오늘 미팅</li>
-          <li>약력 보완</li>
-          <li>새 딥그린 로고·.or.kr 도메인 선택</li>
-          <li>홈페이지 5차 개편 (3대 사업영역)</li>
-        </ul>
-      </li>
-      <li class="tl-item">
-        <span class="tl-when">1월</span>
-        <p class="tl-title">본격 준비</p>
-        <ul class="tl-items">
-          <li>법인 인가 보완</li>
-          <li>IQCS 강원지점 자료·인터뷰</li>
-          <li>블로그·SNS 가동</li>
-          <li>민간자격 등록 신청</li>
-          <li>ISO 바우처·공공 공고 분석</li>
-        </ul>
-      </li>
-      <li class="tl-item">
-        <span class="tl-when">1분기</span>
-        <p class="tl-title">첫 실행</p>
-        <ul class="tl-items">
-          <li>군부대·대학·관공서 3대 타깃 제안</li>
-          <li>대학 RISE 연계</li>
-          <li>농어촌 파일럿</li>
-          <li>ISO 14001·45001·9001·22000 파일럿</li>
-        </ul>
-      </li>
-      <li class="tl-item">
-        <span class="tl-when">2~4분기</span>
-        <p class="tl-title">성과 확산</p>
-        <ul class="tl-items">
-          <li>로컬환경코치 1기 배출</li>
-          <li>지자체 위탁</li>
-          <li>컨소시엄·여성기업 가점 공공 수주</li>
-          <li>성과 확산</li>
-        </ul>
-      </li>
-    </ol>
+    <p class="hub-more">전체 추진 일정표는 <b>역할·일정</b> 탭, 브랜드 확정안·IQCS 강원지점 설계안·자료 바로가기는 <b>계획·체크</b> 탭에 있습니다.</p>
 
-    <h3 class="sec-title">바로가기</h3>
-    <div class="links">
-      <a class="link-card link-main" href="https://3.35.184.209.sslip.io/localesglab/">
-        <span class="link-ico" aria-hidden="true">🌐</span>
-        <span class="link-tx"><strong>ESG로컬환경 홈페이지 열기 (3대 사업영역)</strong><small>고객용 공식 홈페이지 · 3대 사업영역 · 고객 문의 연동</small></span>
-        <span class="link-go" aria-hidden="true">↗</span>
-      </a>
-      <a class="link-card" href="https://dkd90000.github.io/kimhyuk-blog-tool/esg-home/">
-        <span class="link-ico" aria-hidden="true">🌐</span>
-        <span class="link-tx"><strong>홈페이지 대체 주소 (GitHub Pages)</strong><small>위 주소가 안 열릴 때 여는 같은 홈페이지</small></span>
-        <span class="link-go" aria-hidden="true">↗</span>
-      </a>
-      <a class="link-card" href="https://drive.google.com/drive/folders/12I6AV-fRuOUcSKX4dbustcmZwihLL6ZG">
-        <span class="link-ico" aria-hidden="true">📁</span>
-        <span class="link-tx"><strong>구글 드라이브 공유 폴더 열기</strong><small>사업계획서 · 약력 · 공유 자료</small></span>
-        <span class="link-go" aria-hidden="true">↗</span>
-      </a>
-      <a class="link-card" href="https://drive.google.com/file/d/1knWFai2GY2XSsZgLz7l4hELl7qXQNt4O/view">
-        <span class="link-ico" aria-hidden="true">📄</span>
-        <span class="link-tx"><strong>세부사업계획서 수정본 PDF</strong><small>ESG로컬환경사회적협동조합_세부사업계획서_수정본 (12쪽 · 12/18 3차 반영)</small></span>
-        <span class="link-go" aria-hidden="true">↗</span>
-      </a>
-    </div>
-
-    <h3 class="sec-title">브랜드 확정안</h3>
-    <div class="facts">
-      <div class="fact"><span class="fact-k">공식 명칭</span><span class="fact-v">ESG로컬환경사회적협동조합 (정관상 공식 명칭 — 임시 별칭은 사용하지 않음)</span></div>
-      <div class="fact"><span class="fact-k">공식 로고</span><span class="fact-v">공식 로고 v7 (2026-12-20 하트 녹색 반영) — 그린 하트·오렌지 #D96B27 두 사람, 딥그린 #1B5E3F 두 원·아카시아 잎·글씨, 「ESG로컬환경사회적협동조합」</span></div>
-      <div class="fact"><span class="fact-k">도메인</span><span class="fact-v">.or.kr 4개 후보(esglocal.or.kr 추천) — 맨 위 「🌐 도메인 선택」에서 대표님 택 1</span></div>
-      <div class="fact"><span class="fact-k">3대 타깃</span><span class="fact-v">군부대 · 대학 · 관공서(지자체)</span></div>
-      <div class="fact"><span class="fact-k">3대 사업영역</span><span class="fact-v">① 맞춤형 ESG·안전교육 ② IQCS 강원지점(ISO 심사원·국제자격) ③ 기업 ISO 인증 컨설팅</span></div>
-      <div class="fact"><span class="fact-k">ISO 상품</span><span class="fact-v">공공·수출 ISO 통합(ISO 14001·45001·9001) / 식품안전 ISO 22000 + 매장·위생 매뉴얼</span></div>
-      <div class="fact"><span class="fact-k">핵심 팔레트</span>
-        <span class="fact-v swatches">
-          <span class="sw"><i style="background:#1B5E3F"></i>#1B5E3F</span>
-          <span class="sw"><i style="background:#D96B27"></i>#D96B27</span>
-          <span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span>
-        </span>
-      </div>
-    </div>
-
-    <!-- 🧭 IQCS 강원지점 · 홈페이지 개편 설계안 (아르카/IQCS 벤치마킹) -->
-    <section class="iqcs-sec" id="iqcsSec" aria-labelledby="iqcsTitle">
-      <div class="iqcs-head">
-        <h3 class="sec-title" id="iqcsTitle">🧭 IQCS 강원지점 · 홈페이지 개편 설계안 (아르카·IQCS 벤치마킹)</h3>
-        <span class="pill pill-confirm">12/19 12:11 통화 · 12/18 미팅 2부 기준</span>
-      </div>
-      <p class="sec-lead">12/18 미팅에서 대표님이 말씀하신 <b>「IQCS 강원지점」</b>은 <b>내년도(2027년) 신설 사업</b>입니다. 녹음에서 확인된 사실만 정리했고, <b>ISO 규격명(9001·14001·45001·22000 등)과 단가·수익 배분·과정 수는 녹음에 없어 넣지 않았습니다</b> — 대표님 인터뷰·자료로 확정한 뒤 넣습니다.</p>
-
-      <div class="card plan-sec" style="margin-top:10px">
-        <h4 class="plan-h"><span class="plan-no">A</span>IQCS 강원지점 — 녹음에서 확인된 사실</h4>
-        <div class="plan-rows">
-          <div class="plan-row"><div class="k">명칭</div><div class="v"><b>IQCS 강원지점</b> · 내년도 사업 신설 항목(2부 60:29~60:59). 강원지역 곳곳에서 「IQCS 강원지점」·「내년도 사업 신설」·「인터뷰를 좀 해야 이거 집어넣어서 작업」으로 확인.</div></div>
-          <div class="plan-row"><div class="k">소재지</div><div class="v"><b>원주 상지대 앞 사무실</b>(2부 12:58~13:27) — 「지점이지만 전국을 대상으로 하는」 구조라고 발언.</div></div>
-          <div class="plan-row"><div class="k">계약 창구</div><div class="v">강원도로 들어오는 계약 건은 <b>강원지점으로</b> 넘겨 달라고 회장에게 요청, 그 내용을 슬라이드로 제작(2부 50:43~51:13).</div></div>
-          <div class="plan-row"><div class="k">벤치마킹</div><div class="v">여의도 본부처럼 검색에서 잘 보이고 <b>상담 전화가 연결</b>되게 홈페이지를 벤치마킹(2부 50:43~51:13).</div></div>
-          <div class="plan-row"><div class="k">반영 조건</div><div class="v"><b>대표 인터뷰·자료 확보 후</b> 문구 작업 — 지금은 확인된 사실과 「자료 수령 후 반영 예정」만 표시합니다.</div></div>
-        </div>
-        <p class="plan-src">근거: works/2026-12-19-이정애대표님-회의-ISO-IQCS-정밀재전사.md (2부·3부 large-v3-turbo 재전사, 3패스 교차 확인)</p>
-      </div>
-
-      <div class="card plan-sec">
-        <h4 class="plan-h"><span class="plan-no">B</span>벤치마킹 — 아르카안전교육컨설팅 · IQCS 구조</h4>
-        <div class="plan-rows">
-          <div class="plan-row"><div class="k">아르카<br>arcasafety.co.kr</div><div class="v"><b>아르카안전교육컨설팅(설유진 대표)</b> — ① 상단 배너 → ② 「이런 교육이 필요하신가요?」 니즈 4문항 → ③ <b>3대 사업영역</b>(맞춤형 안전교육 · ISO 심사원 교육 · ISO 경영시스템 컨설팅) → ④ <b>4단계 준비 과정</b>(사전 확인 → 맞춤 설계 → 실제 사례·참여 → 예방행동 연결) → ⑤ 현장 경험·전문성 → ⑥ <b>자격 현황</b> → ⑦ 공지·자료실 → ⑧ 문의·푸터.</div></div>
-          <div class="plan-row"><div class="k">IQCS<br>iqcsplus.co.kr</div><div class="v">여의도 본부(서울 영등포구 은행로 29) — <b>ISO 심사원 등록</b> / <b>국제자격</b>(캐나다 SCC 승인 ISO/IEC 17024 기반) / <b>연수기관</b>(심사원 양성교육) 3축 구성. 공개 파트너 사례로 미네르바아카데미·키스콥(포항·대구)이 같은 교육·시험·등록 구조를 운영.</div></div>
-          <div class="plan-row"><div class="k">적용</div><div class="v">고객 홈페이지 03 사업영역을 <b>3대 사업영역</b> 카드 + <b>4단계 프로세스</b> + <b>자격 현황</b>으로 개편하고, IQCS 강원지점은 확인된 사실만 우선 표시했습니다.</div></div>
-        </div>
-      </div>
-
-      <div class="card plan-sec">
-        <h4 class="plan-h"><span class="plan-no">C</span>홈페이지 개편 설계안 — 3대 사업영역</h4>
-        <div class="plan-rows">
-          <div class="plan-row"><div class="k">① 맞춤형<br>ESG·안전교육</div><div class="v"><b>대상</b>: 군부대(장병·간부) · 대학 · 관공서(지자체) · 기업. <b>내용</b>: 일자리창출 교육(취업·창업·창직), ESG·AI 그린잡, 창업 실전, 안전·소방·기후경영 현장 교육. <b>방식</b>: 사전 확인 → 맞춤 강의 설계 → 사례·참여형 → 현장 적용.</div></div>
-          <div class="plan-row"><div class="k">② IQCS<br>강원지점</div><div class="v"><b>ISO 심사원 교육 · 국제자격</b> — 2027년 신설 사업, 원주 상지대 앞 사무실. <b>강원권 상담·접수 거점</b>. 과정·일정·비용·등록 절차 — <b>자료 수령 후 반영 예정</b>.</div></div>
-          <div class="plan-row"><div class="k">③ 기업 ISO<br>인증 컨설팅</div><div class="v">ISO 선임심사원 이사진이 직접 수행 — 공공·수출 ISO 통합(ISO 14001·45001·9001), 식품안전 ISO 22000 + 매장·위생 매뉴얼, 수출바우처·SBA·지자체 지원사업 연계, 사후심사 유지관리.</div></div>
-          <div class="plan-row"><div class="k">4단계<br>프로세스</div><div class="v"><b>01 사전 확인</b> → <b>02 맞춤 설계</b> → <b>03 현장 실행</b> → <b>04 결과·후속</b>. 홈페이지 03 사업영역 바로 아래에 한눈에 보이게 배치.</div></div>
-          <div class="plan-row"><div class="k">자격 현황</div><div class="v">ISO 9001·14001·45001·22001 선임심사원(IQCS) 이정애 이사장 · ISO 9001·14001·45001 선임심사원(EXemplar Global) 이승용 이사 · 온실가스 감축심사원 강성기 이사 등 임원 자격을 사이트에 표시.</div></div>
-        </div>
-      </div>
-
-      <div class="card plan-sec">
-        <h4 class="plan-h"><span class="plan-no">D</span>이정애 대표님께 받을 필요 자료 리스트</h4>
-        <ul class="ticks" id="iqcsNeedList">
-          <li><b>IQCS 강원지점 정식 명칭·지위</b> — 「지점」이 맞는지(지사·지회 아님), 본부와의 협약·계약 상태, 강원지역 계약권한 범위.</li>
-          <li><b>강원지점 개설 과정</b> — ISO 심사원 양성과정 등 과정 목록, 교육 일정, 수강 대상·자격 요건, 비용, 신청 방법.</li>
-          <li><b>국제자격 안내</b> — IQCS 국제자격(ISO/IEC 17024) 명칭, 응시·시험·발급 절차, 갱신·유지 조건.</li>
-          <li><b>강원지점 연락처·주소</b> — 원주 상지대 앞 사무실 정확한 주소, 상담 전화번호, 담당자·이메일.</li>
-          <li><b>대표 인터뷰</b> — IQCS 강원지점 소개 문구·비전, 강원권 운영 계획(「인터뷰를 좀 해야 이거 집어넣어서 작업」).</li>
-          <li><b>수행 실적·사례</b> — 대표님·임원진 과거 ISO 심사원 교육·인증 컨설팅·ESG 교육 실적 3~4건 (사업명·기관·연도).</li>
-          <li><b>임원 자료</b> — 임원 4분(이승용·강성기·이상은·조원중) 프로필 사진, 조원중 님 약력 파일, 결격사유 확인.</li>
-          <li><b>맞춤형 ESG·안전교육 자료</b> — 프로그램 목록·교안 요약, 강사진 자격 현황, 군부대·대학·관공서 교육 사례.</li>
-          <li><b>공식 연락처·법인 정보</b> — 대표 전화번호, 수신 이메일, 사업자·법인등록번호, 공개 가능한 주소.</li>
-          <li><b>공지·자료실 공개 자료</b> — 홈페이지 공지·자료실에 올릴 공고문·양식·개정 지침 등 (예: 아르카 자료실의 「사업장 위험성평가 지침」).</li>
-          <li><b>현장 사진</b> — 교육·심사·상담 현장 고유 사진(같은 사진 재사용 금지 — 새로 받은 사진만 사용).</li>
-        </ul>
-        <p class="plan-src">※ 녹음에 없는 추정 수치(단가·수익 배분·과정 수)와 규격명(ISO 9001·14001·45001·22000 등)은 새로 넣지 않았습니다. 위 자료를 받은 뒤 확정 문구로 반영합니다.</p>
-      </div>
-    </section>
   </section>
 
   <!-- 2. 사업계획서 핵심 & 후속 확인 체크리스트 -->
@@ -845,8 +700,8 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
           <span class="task-box" aria-hidden="true"></span>
           <span class="task-body">
             <span class="task-no">01 · 임원약력</span>
-            <span class="task-title">조원중 님 약력 파일 및 임원 결격사유 확인</span>
-            <span class="task-desc">기존 임원약력 HWP 1쪽 누락분(조원중 님 약력 — 시엔아이경영컨설팅 대표 · 한국능률협회 파트너컨설턴트 · 아주대 경영학 석사) 추가 · 4인 결격사유 공란은 협동조합기본법 제36조 기준 ‘해당없음’으로 표기.</span>
+            <span class="task-title">임원 7인 약력 반영 완료 · 결격사유 확인</span>
+            <span class="task-desc">12/19 받은 자료로 조원중·박찬명·설유진 님 약력을 포함한 임원 7인 약력을 반영했습니다. 협동조합기본법 제36조 기준 결격사유 ‘해당없음’ 표기만 확인하면 됩니다.</span>
           </span>
         </button>
       </li>
@@ -856,7 +711,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
           <span class="task-body">
             <span class="task-no">02 · 예산</span>
             <span class="task-title">예산 1,600만 원 정합(주사업 68.75% ≥ 40%) 확정 확인</span>
-            <span class="task-desc">주사업 1~3 소계 1,100만 원 ÷ 총 1,600만 원 = 68.75% — 협동조합기본법 제93조제2항 40% 요건 충족. 수정본 PDF(9쪽)·DOCX 반영분 최종 확인.</span>
+            <span class="task-desc">주사업 1~3 소계 1,100만 원 ÷ 총 1,600만 원 = 68.75% — 협동조합기본법 제93조제2항 40% 요건 충족. 수정본 PDF(12쪽)·DOCX 반영분 최종 확인.</span>
           </span>
         </button>
       </li>
@@ -876,7 +731,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
           <span class="task-body">
             <span class="task-no">04 · 정책 연계</span>
             <span class="task-title">2026 정책 연계(행안부 사회연대경제 종합계획 · 대학 RISE 리빙랩 · AI 진단 모델)</span>
-            <span class="task-desc">2026.6.30 관계부처 합동 「사회연대경제 발전 종합계획」(주무부처 행안부 · 4대 선도분야) · RISE 지역혁신중심 대학지원체계·리빙랩 · AI 기반 ESG 진단 모델·모니터링 대시보드 · 12/18 3대 타깃(군부대·대학·관공서) 및 ISO 이사 전문성 상품화 반영.</span>
+            <span class="task-desc">2026.6.30 관계부처 합동 「사회연대경제 발전 종합계획」(주무부처 행안부 · 4대 선도분야) · RISE 지역혁신중심 대학지원체계·리빙랩 · AI 기반 ESG 진단 모델·모니터링 대시보드 · 3대 타깃(군부대·대학·관공서) 및 ISO 이사 전문성 상품화 반영.</span>
           </span>
         </button>
       </li>
@@ -886,7 +741,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     <div class="stats">
       <div class="stat"><b>1,600<span>만 원</span></b><span>예산 수입·지출 정합 (부가세 포함)</span></div>
       <div class="stat"><b>68.75<span>%</span></b><span>주사업 1~3 비중 — 40% 기준 충족</span></div>
-      <div class="stat"><b>4<span>대</span></b><span>핵심 사업 영역</span></div>
+      <div class="stat"><b>4<span>대</span></b><span>핵심 사업</span></div>
     </div>
     <div class="card keylist">
       <p><b>4대 핵심 사업</b> ① 농산업·지역산업 ESG 전환 ② 창업·취업·창직 일자리 교육 ③ 공공·대학 RISE ESG 실행체계 ④ 협동조합·로컬코치 역량강화</p>
@@ -897,8 +752,25 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
       <p><b>주소</b> 강원도 원주시 우산동 우산초교길 10</p>
     </div>
 
-    <h3 class="sec-title">수정본 사업계획서 핵심 정리 <span class="pill">수정본 9쪽</span></h3>
-    <p class="sec-lead">PDF를 열지 않아도 허브에서 바로 내려 읽도록 수정본(9쪽)의 핵심을 담았습니다.</p>
+    <h3 class="sec-title">브랜드 확정안</h3>
+    <div class="facts">
+      <div class="fact"><span class="fact-k">공식 명칭</span><span class="fact-v">ESG로컬환경사회적협동조합 (정관상 공식 명칭)</span></div>
+      <div class="fact"><span class="fact-k">공식 로고</span><span class="fact-v">공식 로고 v7 — 그린 하트·오렌지 #D96B27 두 사람, 딥그린 #1B5E3F 두 원·아카시아 잎·글씨, 「ESG로컬환경사회적협동조합」</span></div>
+      <div class="fact"><span class="fact-k">도메인</span><span class="fact-v">.or.kr 4개 후보(esglocal.or.kr 추천) — 허브 탭 맨 위 「🌐 도메인 선택」에서 대표님 택 1</span></div>
+      <div class="fact"><span class="fact-k">3대 타깃</span><span class="fact-v">군부대 · 대학 · 관공서(지자체)</span></div>
+      <div class="fact"><span class="fact-k">6분야 사업영역 (대문 6종)</span><span class="fact-v">① 맞춤형 ESG·안전교육 ② IQCS 강원지점(ISO 심사원·국제자격) ③ 기업 ISO·품질경영 인증 컨설팅 ④ 관공서·대학·군부대 맞춤 교육 ⑤ 중대재해·산업안전 현장 예방 컨설팅 ⑥ 로컬 친환경·사회적경제·RISE 산학협력</span></div>
+      <div class="fact"><span class="fact-k">ISO 상품</span><span class="fact-v">공공·수출 ISO 통합(ISO 14001·45001·9001) / 식품안전 ISO 22000 + 매장·위생 매뉴얼</span></div>
+      <div class="fact"><span class="fact-k">핵심 팔레트</span>
+        <span class="fact-v swatches">
+          <span class="sw"><i style="background:#1B5E3F"></i>#1B5E3F</span>
+          <span class="sw"><i style="background:#D96B27"></i>#D96B27</span>
+          <span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span>
+        </span>
+      </div>
+    </div>
+
+    <h3 class="sec-title">수정본 사업계획서 핵심 정리 <span class="pill">수정본 12쪽</span></h3>
+    <p class="sec-lead">수정본(12쪽)의 핵심을 허브에서 바로 내려 읽도록 정리했습니다.</p>
     <p class="plan-toc">바로 가기 · <a href="#plan-1">① 조합 개요·설립 목적</a><span class="sep">|</span><a href="#plan-2">② 임원 7인</a><span class="sep">|</span><a href="#plan-3">③ 4대 핵심 사업</a><span class="sep">|</span><a href="#plan-4">④ 예산 1,600만 원</a><span class="sep">|</span><a href="#plan-5">⑤ 1~4분기 로드맵</a><span class="sep">|</span><a href="#plan-6">⑥ 자격 로드맵</a><span class="sep">|</span><a href="#plan-7">⑦ 정책·AI·자격</a><span class="sep">|</span><a href="#plan-8">⑧ 수정 내역</a><span class="sep">|</span><a href="#plan-9">⑨ 3대 타깃·ISO 상품화</a></p>
 
     <section class="plan-sec" id="plan-1">
@@ -914,21 +786,21 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
         <div class="plan-row"><div class="k">추진 배경</div><div class="v">기후위기·탄소중립 정책, 지방소멸 대응, 대학 LINC·RISE 연계사업 확대 — 그런데 현장에는 ESG 정책을 실행할 <b>중간지원조직·전문 플랫폼이 부족</b>합니다.</div></div>
         <div class="plan-row"><div class="k">주 사업유형</div><div class="v"><b>지역사업형</b> — 지역사회 재생·지역경제 활성화·주민 복리 증진·당면 문제 해결 사업. 행정과 현장을 잇는 중간지원조직으로, 청장년 유입과 정착을 잇는 순환 모델을 지향합니다.</div></div>
         <div class="plan-row"><div class="k">사업 목표</div><div class="v">실행 중심 ESG 경영 확산 · 지역+주민 / 대학 / 기업 / 지자체 연계 플랫폼 구축 · 맞춤형 자격사 교육으로 취업·창업·창직 일자리 창출 · 협동조합 활성화 교육서비스 · 2026 사회연대경제 발전 종합계획·RISE와 정합하는 실행조직.</div></div>
-        <div class="plan-row"><div class="k">3대 핵심 타깃<br>(12/18 확정)</div><div class="v"><b>군부대 · 대학 · 관공서(지자체)</b> 3축 중심의 <b>교육 및 컨설팅</b> — 콘텐츠(사업 분야)는 <b>일자리 창출</b>로 취업·창업·창직을 포괄.</div></div>
+        <div class="plan-row"><div class="k">3대 핵심 타깃</div><div class="v"><b>군부대 · 대학 · 관공서(지자체)</b> 3축 중심의 <b>교육 및 컨설팅</b> — 콘텐츠(사업 분야)는 <b>일자리 창출</b>로 취업·창업·창직을 포괄.</div></div>
         <div class="plan-row"><div class="k">수익 상품<br>(ISO 이사 전문성)</div><div class="v">① <b>공공·수출 ISO 통합 패키지</b>(ISO 14001·45001·9001) ② <b>식품안전 ISO 22000 + 매장·위생 매뉴얼 패키지</b> ③ 군부대·대학·관공서 맞춤형 일자리창출 교육 ④ 지자체·대학 RISE 리빙랩 위탁 ⑤ 이사 전문성 현장 진단(안전·소방·기후경영·ESG).</div></div>
       </div>
     </section>
 
     <section class="plan-sec" id="plan-2">
-      <h4 class="plan-h"><span class="plan-no">2</span>임원 7인 <span class="ptag">12/19 대표님 자료로 2인 추가</span></h4>
+      <h4 class="plan-h"><span class="plan-no">2</span>임원 7인</h4>
       <div class="plan-people">
         <div class="plan-person"><strong>이정애</strong><span class="prole">이사장 · 대표</span><p>웰니스창업경영개발원 대표(2008.10~) · 대전대 경영컨설팅학 박사(기술경영) · KAIST ESG KEEP 7기 · <b>ISO 9001·14001·45001·22001 선임심사원(IQCS)</b> · 한국농어촌공사 농어촌기후변화 전문위원 · 강원지속가능경제지원센터·한국사회적기업진흥원 전문위원</p></div>
         <div class="plan-person"><strong>이승용</strong><span class="prole">이사</span><p>한컨설팅그룹 컨설팅본부(ESG·탄소중립·경영전략) 대표이사 · 단국대 경영학 박사(인사조직) · <b>ISO 9001·14001·45001 선임심사원(EXemplar Global)</b> · 경영지도사(인적자원관리 제8153호) · 사회복지사 1급 · 온실가스 감축사</p></div>
         <div class="plan-person"><strong>강성기</strong><span class="prole">이사</span><p>㈜한컨설팅그룹 교육사업본부장 · 前 KMAC 6시그마컨설팅그룹 그룹장(2006.06~2015.12, 약 10년) · 호서대 MOT대학원 기술경영공학 석사 · 온실가스 감축사·감축심사원 · ESG공급망실사원 · CBAM 지도사</p></div>
         <div class="plan-person"><strong>이상은</strong><span class="prole">이사</span><p>유원대 충남RISE사업단 행정전담교수 · 前 농림축산식품부 농촌사회서비스과 사회적경제 특별행정(2022.03~2024.12, 약 3년) · 대전대 경영컨설팅학 박사 · 행정사 · 평생교육사 · ESG경영컨설턴트 1급</p></div>
         <div class="plan-person"><strong>조원중</strong><span class="prole">상임이사</span><p>QM&amp;E 수석컨설턴트 · 한국능률협회 파트너컨설턴트 · 아주대 경영학 석사 · ISO인증 선임심사원</p></div>
-        <div class="plan-person"><strong>박찬명</strong><span class="prole">이사 (12/19 추가)</span><p>CM금융경제연구소(CMFnERI) 대표 · 한국금융인재개발원 금융교수 · 한남대 경영대학원 통합과정 회계학 박사 · 창업지도사·ESG공급망평가사·금융자산관리사</p></div>
-        <div class="plan-person"><strong>설유진</strong><span class="prole">이사 (12/19 추가)</span><p>아르카안전교육컨설팅 · KAIST ESG최고경영자 KEEP과정 졸업 · 호서대 산업안전공학과 박사과정 · 대한민국 군안전협회 안전 전담강사 · ISO인증 선임심사원 · 산업안전기사</p></div>
+        <div class="plan-person"><strong>박찬명</strong><span class="prole">이사</span><p>CM금융경제연구소(CMFnERI) 대표 · 한국금융인재개발원 금융교수 · 한남대 경영대학원 통합과정 회계학 박사 · 창업지도사·ESG공급망평가사·금융자산관리사</p></div>
+        <div class="plan-person"><strong>설유진</strong><span class="prole">이사</span><p>아르카안전교육컨설팅 · KAIST ESG최고경영자 KEEP과정 졸업 · 호서대 산업안전공학과 박사과정 · 대한민국 군안전협회 안전 전담강사 · ISO인증 선임심사원 · 산업안전기사</p></div>
       </div>
     </section>
 
@@ -1051,7 +923,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
         <div class="plan-row"><div class="k">RISE 연계</div><div class="v">지역혁신중심 대학지원체계(RISE) · 대학 USR·RISE 연계 ESG 프로그램과 <b>지역 리빙랩 실증</b>(농어촌·전통시장·소상공인 ESG 진단)으로 대학의 지역사회 기여·취·창업 실적에 기여.</div></div>
         <div class="plan-row"><div class="k">AI · 디지털</div><div class="v">AI 기반 지역 상권·소상공인·농촌 <b>ESG 진단 모델·데이터 모니터링 체계</b>를 주사업 1~3에 공통 적용 — ① 농·어촌·전통시장·소상공인 ESG 진단 모델 ② AI·디지털 그린잡 실무역량 교육 ③ AI 기반 ESG 성과지표 모형·모니터링 대시보드.</div></div>
         <div class="plan-row"><div class="k">자격</div><div class="v">로컬환경코치(가칭) 민간자격 — 설립인가 후 한국직업능력연구원(PQI) 등록(약 3개월) 완료 후 운영·발급(자격기본법 제17조).</div></div>
-        <div class="plan-row"><div class="k">3대 타깃<br>(12/18)</div><div class="v"><b>군부대 · 대학 · 관공서(지자체)</b> — 국방부 방침 변화로 법인 진입 가능(군 경력 전문강사 풀 연계), 대학 RISE·리빙랩, 지자체 KPI·공고 분석. 콘텐츠는 <b>일자리 창출</b>로 포괄.</div></div>
+        <div class="plan-row"><div class="k">3대 타깃</div><div class="v"><b>군부대 · 대학 · 관공서(지자체)</b> — 국방부 방침 변화로 법인 진입 가능(군 경력 전문강사 풀 연계), 대학 RISE·리빙랩, 지자체 KPI·공고 분석. 콘텐츠는 <b>일자리 창출</b>로 포괄.</div></div>
         <div class="plan-row"><div class="k">ISO·이사<br>전문성 상품화</div><div class="v"><b>공공·수출 ISO 통합 패키지</b>(ISO 14001·45001·9001 — 수출바우처 2026년 한도 최대 900만 원 중 컨설팅 20%=180만 원, SBA·지자체 지원사업, 매년 사후심사 유지관리) / <b>식품안전 ISO 22000 + 매장·위생 매뉴얼 패키지</b>(ISO 22000 최대 900만 원 바우처 연계 + 표준 매뉴얼·위생관리 일괄 세팅) / 이사 전문성 현장 진단(안전·소방·기후경영·ESG).</div></div>
         <div class="plan-row"><div class="k">컨소시엄·<br>여성기업 가점</div><div class="v">2026.10 설립 신생 조합(실적 없음) → 실적 보유 기관과 <b>컨소시엄</b> 수주 · <b>여성기업 가점(최대 3점)</b>·지역 가점 반영 공고 분석 · 지자체 KPI·성과지표 제안서 반영.</div></div>
       </div>
@@ -1063,23 +935,98 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
         <li><b>예산 정합</b> — 단위 오류(5,000,000만원·7,900,000만원), 산식 불일치(100,000×50명) 제거 → 수입=지출 16,000,000원, 주사업 68.75%.</li>
         <li><b>표·문장 정비</b> — 표 페이지 절단 제거, 오타·문체 정리(콘텐트→콘텐츠, 창지→창직, (가상)→(가칭)).</li>
         <li><b>임원 경력</b> — 강성기 이사 KMAC 약 10년(9년 7개월), 이상은 이사 농림축산식품부 약 3년(2년 10개월)로 기간 정정.</li>
-        <li><b>12/18 3차 반영</b> — 3대 핵심 타깃(군부대·대학·관공서), ISO 이사 전문성 상품화(ISO 14001·45001·9001 / ISO 22000 + 위생 매뉴얼), 이사별 자격 매트릭스, 컨소시엄·여성기업 가점 전략 추가(예산 16,000,000원·68.75% 유지).</li>
-        <li><b>남은 확인사항</b> — 임원 4분 프로필 사진·조원중 이사 약력 파일·결격사유·ISO 22000 담당 이사·자격 확인 등 6건은 🏠 허브 「📌 대표님·임원진 확인 요청사항 (12/18 미팅 후)」에 정리.</li>
+        <li><b>3차 반영</b> — 3대 핵심 타깃(군부대·대학·관공서), ISO 이사 전문성 상품화(ISO 14001·45001·9001 / ISO 22000 + 위생 매뉴얼), 이사별 자격 매트릭스, 컨소시엄·여성기업 가점 전략 추가(예산 16,000,000원·68.75% 유지).</li>
+        <li><b>남은 확인사항</b> — 수행 실적 3~4건, 공식 대표 전화번호·수신 이메일, 도메인·로고·역할 분담, ISO 22000·IQCS 강원지점 자료 4건은 🏠 허브 「📌 지금 확인해 주실 4건」에 정리.</li>
       </ul>
-      <p class="plan-src">원본: 세부사업계획서 수정본 PDF(12쪽 · 12/18 3차 반영)·DOCX — 드라이브 공유 폴더에 있습니다.</p>
+      <p class="plan-src">원본: 세부사업계획서 수정본 PDF(12쪽)·DOCX — 드라이브 공유 폴더에 있습니다.</p>
     </section>
 
     <section class="plan-sec" id="plan-9">
-      <h4 class="plan-h"><span class="plan-no">9</span>3대 타깃 · ISO 이사 전문성 상품화 (12/18 반영)</h4>
+      <h4 class="plan-h"><span class="plan-no">9</span>3대 타깃 · ISO 이사 전문성 상품화</h4>
       <div class="plan-rows">
         <div class="plan-row"><div class="k">3대 타깃</div><div class="v"><b>군부대</b> — 장병·간부 대상 전역 전 진로·창업·취업·자격(안전·소방·기후경영) 교육, 군 경력 전문강사 풀 연계 · <b>대학</b> — RISE·리빙랩·현장실습, 취·창업·창직 교육, 자격사 양성 · <b>관공서(지자체)</b> — 공공위탁 ESG 전략·성과지표, 지역 일자리 사업, 노후 구도심·전통시장 지원.</div></div>
         <div class="plan-row"><div class="k">공공·수출<br>ISO 통합 패키지</div><div class="v"><b>ISO 14001</b>(환경·ESG) + <b>ISO 45001</b>(안전보건) + <b>ISO 9001</b>(품질) 통합 구축·인증 심사 대응. 대상: 군납·조달 기업, 지자체·공공기관 협력사, 대학 가족회사, 수출바우처 선정사. <b>수출바우처 2026년 한도 최대 900만 원 중 컨설팅 20%(180만 원)</b>, SBA·지자체 지원사업, 매년 사후심사 유지관리 연계. 담당: 이정애 이사장(IQCS)·이승용 이사(EXemplar Global) ISO 선임심사원.</div></div>
         <div class="plan-row"><div class="k">식품안전<br>ISO 22000 +<br>매장·위생 매뉴얼</div><div class="v"><b>ISO 22000</b> 식품안전경영시스템 인증 + 표준 매뉴얼·위생관리 일괄 세팅(HACCP 원칙 기반 매장·위생 매뉴얼·점검표·교육자료). 대상: 외식 프랜차이즈 본사·가맹점, 밀키트·OEM 납품, 군납·대형몰·수출 준비 외식업체. <b>ISO 22000 최대 900만 원 바우처 연계</b>, 매년 사후심사 유지관리. 담당 이사·자격 범위는 확인 후 확정(이정애 이사장 ISO 22001 선임심사원 자격 보유).</div></div>
         <div class="plan-row"><div class="k">이사 전문성<br>매트릭스</div><div class="v">이정애 이사장 — ISO 9001·14001·45001·22001 선임심사원(IQCS) → ISO 통합·ISO 22000·ESG·기후경영 / 이승용 이사 — ISO 9001·14001·45001 선임심사원(EXemplar Global)·온실가스 감축사·CSAP 국제검증원 → ISO 통합·지속가능보고서·탄소감축 / 강성기 이사 — 온실가스 감축심사원·CBAM 지도사·ESG공급망실사원 → 기후경영·공급망 실사 / 이상은 이사 — 前 농림축산식품부 사회적경제·유원대 RISE 행정전담교수 → 대학·관공서·일자리창출 교육 / 조원중 이사 — 경영컨설팅·한국능률협회 파트너컨설턴트 → 경영진단·현장 진단.</div></div>
-        <div class="plan-row"><div class="k">컨소시엄·<br>여성기업 가점</div><div class="v">2026.10 설립 신생 조합(실적 없음) → 실적 보유 기관과 <b>컨소시엄</b>으로 수주, <b>여성기업 가점(최대 3점)</b>·지역 가점 반영 공고 분석, 지자체 KPI·ESG·로컬·일자리 성과지표 제안. 12/18 미팅: 철원 지역 조사 응답(김혁 원장).</div></div>
-        <div class="plan-row"><div class="k">확인 필요</div><div class="v">ISO 22000(식품안전) 담당 이사·자격 범위 / 안전·소방 자격 기반 강사 풀 연계 범위 / 임원별 역할 분담 / 임원 4분 프로필 사진 / 조원중 님 약력·결격사유 / 브랜드명·로고 최종 확인.</div></div>
+        <div class="plan-row"><div class="k">컨소시엄·<br>여성기업 가점</div><div class="v">2026.10 설립 신생 조합(실적 없음) → 실적 보유 기관과 <b>컨소시엄</b>으로 수주, <b>여성기업 가점(최대 3점)</b>·지역 가점 반영 공고 분석, 지자체 KPI·ESG·로컬·일자리 성과지표 제안.</div></div>
+        <div class="plan-row"><div class="k">확인 필요</div><div class="v">ISO 22000(식품안전) 담당 이사·자격 범위 / 안전·소방 자격 기반 강사 풀 연계 범위 / 임원 7인 역할 분담 / 도메인 최종 선택 / IQCS 강원지점 자료.</div></div>
       </div>
     </section>
+
+    <!-- 🧭 IQCS 강원지점 · 홈페이지 개편 설계안 (아르카/IQCS 벤치마킹) -->
+    <section class="iqcs-sec" id="iqcsSec" aria-labelledby="iqcsTitle">
+      <div class="iqcs-head">
+        <h3 class="sec-title" id="iqcsTitle">🧭 IQCS 강원지점 · 홈페이지 개편 설계안 (아르카·IQCS 벤치마킹)</h3>
+        <span class="pill pill-confirm">2027년 신설 예정 사업</span>
+      </div>
+      <p class="sec-lead"><b>「IQCS 강원지점」</b>은 <b>2027년 신설 예정 사업</b>입니다. 대표님 통화에서 확인된 내용을 정리했고, 세부 과정·일정·비용·주소·연락처는 <b>대표님 자료를 받은 뒤 반영</b>합니다.</p>
+
+      <div class="card plan-sec" style="margin-top:10px">
+        <h4 class="plan-h"><span class="plan-no">A</span>IQCS 강원지점 — 확인된 내용</h4>
+        <div class="plan-rows">
+          <div class="plan-row"><div class="k">명칭</div><div class="v"><b>IQCS 강원지점</b> · 2027년 신설 예정 사업</div></div>
+          <div class="plan-row"><div class="k">소재지</div><div class="v"><b>원주 상지대 앞 사무실</b> — 「지점이지만 전국을 대상으로 하는」 구조</div></div>
+          <div class="plan-row"><div class="k">계약 창구</div><div class="v">강원도로 들어오는 계약 건은 <b>강원지점으로</b> 연결</div></div>
+          <div class="plan-row"><div class="k">벤치마킹</div><div class="v">여의도 본부처럼 검색에서 잘 보이고 <b>상담 전화가 연결</b>되게 홈페이지 구성</div></div>
+          <div class="plan-row"><div class="k">반영 조건</div><div class="v"><b>대표 인터뷰·자료 확보 후</b> 문구 확정 — 지금은 확인된 내용과 「자료 수령 후 반영 예정」만 표시합니다.</div></div>
+        </div>
+      </div>
+
+      <div class="card plan-sec">
+        <h4 class="plan-h"><span class="plan-no">B</span>벤치마킹 — 아르카안전교육컨설팅 · IQCS 구조</h4>
+        <div class="plan-rows">
+          <div class="plan-row"><div class="k">아르카<br>arcasafety.co.kr</div><div class="v"><b>아르카안전교육컨설팅(설유진 대표)</b> — ① 상단 배너 → ② 「이런 교육이 필요하신가요?」 니즈 4문항 → ③ <b>사업영역 3개</b>(맞춤형 안전교육 · ISO 심사원 교육 · ISO 경영시스템 컨설팅) → ④ <b>4단계 준비 과정</b>(사전 확인 → 맞춤 설계 → 실제 사례·참여 → 예방행동 연결) → ⑤ 현장 경험·전문성 → ⑥ <b>자격 현황</b> → ⑦ 공지·자료실 → ⑧ 문의·푸터.</div></div>
+          <div class="plan-row"><div class="k">IQCS<br>iqcsplus.co.kr</div><div class="v">여의도 본부(서울 영등포구 은행로 29) — <b>ISO 심사원 등록</b> / <b>국제자격</b>(캐나다 SCC 승인 ISO/IEC 17024 기반) / <b>연수기관</b>(심사원 양성교육) 3축 구성. 공개 파트너 사례로 미네르바아카데미·키스콥(포항·대구)이 같은 교육·시험·등록 구조를 운영.</div></div>
+          <div class="plan-row"><div class="k">적용</div><div class="v">고객 홈페이지 사업영역을 <b>6분야 사업영역(대문 6종)</b> + <b>4단계 프로세스</b> + <b>자격 현황</b>으로 구성하고, IQCS 강원지점은 확인된 내용만 우선 표시했습니다.</div></div>
+        </div>
+      </div>
+
+      <div class="card plan-sec">
+        <h4 class="plan-h"><span class="plan-no">C</span>홈페이지 설계 — 6분야 사업영역(대문 6종)</h4>
+        <div class="plan-rows">
+          <div class="plan-row"><div class="k">① 맞춤형<br>ESG·안전교육</div><div class="v"><b>대상</b>: 군부대(장병·간부) · 대학 · 관공서(지자체) · 기업. <b>주제</b>: ESG·AI 그린잡, 창업 실전, 안전·소방·기후경영 현장 교육. <b>방식</b>: 2~6시간 단회 ~ 학기·연속 회차, 현장 사례 중심 실습.</div></div>
+          <div class="plan-row"><div class="k">② IQCS<br>강원지점</div><div class="v"><b>ISO 심사원 교육 · 국제자격</b> — 2027년 신설 예정, 원주 상지대 앞 사무실. <b>강원권 상담·접수 거점</b>. 과정·일정·비용·등록 절차 — <b>자료 수령 후 반영 예정</b>.</div></div>
+          <div class="plan-row"><div class="k">③ 기업 ISO·<br>품질경영 인증</div><div class="v">ISO 선임심사원 이사진이 직접 수행 — 공공·수출 ISO 통합(ISO 14001·45001·9001), 식품안전 ISO 22000 + 매장·위생 매뉴얼, 수출바우처·SBA·지자체 지원사업 연계, 사후심사 유지관리.</div></div>
+          <div class="plan-row"><div class="k">④ 관공서·대학·<br>군부대 맞춤 교육</div><div class="v">군부대(장병·간부)·대학·관공서(지자체) 대상 <b>일자리창출·취·창업·창직·AI 그린잡</b> 교육. 대상과 목적에 맞춘 실습 교안 + 결과보고서.</div></div>
+          <div class="plan-row"><div class="k">⑤ 중대재해·<br>산업안전 컨설팅</div><div class="v">사업장 <b>위험성평가·안전보건 관리체계</b> 현장 진단. ISO 45001(안전보건) 인증 연계, 경영진단 이사 + 안전·소방·기후경영 자격 전문강사 풀.</div></div>
+          <div class="plan-row"><div class="k">⑥ 로컬 친환경·<br>RISE 산학협력</div><div class="v">대학 RISE·지자체 <b>리빙랩 위탁 운영</b>, 로컬순환경제·친환경 로컬브랜드·사회적경제 프로젝트. 결과보고서·성과 지표·정책·사업 연계.</div></div>
+          <div class="plan-row"><div class="k">4단계<br>프로세스</div><div class="v"><b>01 사전 확인</b> → <b>02 맞춤 설계</b> → <b>03 현장 실행</b> → <b>04 결과·후속</b>. 사업영역 바로 아래에 한눈에 보이게 배치.</div></div>
+          <div class="plan-row"><div class="k">자격 현황</div><div class="v">ISO 9001·14001·45001·22001 선임심사원(IQCS) 이정애 이사장 · ISO 9001·14001·45001 선임심사원(EXemplar Global) 이승용 이사 · 온실가스 감축심사원 강성기 이사 등 임원 자격을 사이트에 표시.</div></div>
+        </div>
+      </div>
+
+      <div class="card plan-sec">
+        <h4 class="plan-h"><span class="plan-no">D</span>이정애 대표님께 받을 필요 자료 리스트</h4>
+        <ul class="ticks" id="iqcsNeedList">
+          <li><b>IQCS 강원지점 정식 명칭·지위</b> — 「지점」이 맞는지(지사·지회 아님), 본부와의 협약·계약 상태, 강원지역 계약권한 범위.</li>
+          <li><b>강원지점 개설 과정</b> — ISO 심사원 양성과정 등 과정 목록, 교육 일정, 수강 대상·자격 요건, 비용, 신청 방법.</li>
+          <li><b>국제자격 안내</b> — IQCS 국제자격(ISO/IEC 17024) 명칭, 응시·시험·발급 절차, 갱신·유지 조건.</li>
+          <li><b>강원지점 연락처·주소</b> — 원주 상지대 앞 사무실 정확한 주소, 상담 전화번호, 담당자·이메일.</li>
+          <li><b>대표 인터뷰</b> — IQCS 강원지점 소개 문구·비전, 강원권 운영 계획.</li>
+          <li><b>수행 실적·사례</b> — 대표님·임원진 과거 ISO 심사원 교육·인증 컨설팅·ESG 교육 실적 3~4건 (사업명·기관·연도).</li>
+          <li><b>맞춤형 ESG·안전교육 자료</b> — 프로그램 목록·교안 요약, 강사진 자격 현황, 군부대·대학·관공서 교육 사례.</li>
+          <li><b>공식 연락처·법인 정보</b> — 대표 전화번호, 수신 이메일, 사업자·법인등록번호, 공개 가능한 주소.</li>
+          <li><b>공지·자료실 공개 자료</b> — 홈페이지 공지·자료실에 올릴 공고문·양식·개정 지침 등 (예: 아르카 자료실의 「사업장 위험성평가 지침」).</li>
+          <li><b>현장 사진</b> — 교육·심사·상담 현장 고유 사진(같은 사진 재사용 금지 — 새로 받은 사진만 사용).</li>
+        </ul>
+        <p class="plan-src">※ 위 자료를 받은 뒤 확정 문구로 반영합니다. ISO 22000(식품안전) 담당 이사·자격 범위도 함께 확인합니다.</p>
+      </div>
+    </section>
+
+    <h3 class="sec-title">자료 바로가기</h3>
+    <div class="links">
+      <a class="link-card" href="https://drive.google.com/drive/folders/12I6AV-fRuOUcSKX4dbustcmZwihLL6ZG">
+        <span class="link-ico" aria-hidden="true">📁</span>
+        <span class="link-tx"><strong>구글 드라이브 공유 폴더 열기</strong><small>사업계획서 · 약력 · 공유 자료</small></span>
+        <span class="link-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://drive.google.com/file/d/1knWFai2GY2XSsZgLz7l4hELl7qXQNt4O/view">
+        <span class="link-ico" aria-hidden="true">📄</span>
+        <span class="link-tx"><strong>세부사업계획서 수정본 PDF</strong><small>ESG로컬환경사회적협동조합_세부사업계획서_수정본 (12쪽)</small></span>
+        <span class="link-go" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
   </section>
 
   <!-- 3. 로고 시안 · 브랜드 네이밍 -->
@@ -1087,12 +1034,12 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     <h2 class="sec-h">로고 · 브랜드 네이밍</h2>
 
     <div class="subtabs" role="tablist" aria-label="로고·네이밍 보기 전환">
-      <button class="subtab" id="subtab-logo" type="button" role="tab" aria-selected="true" aria-controls="subpanel-logo" data-subtab="logo">로고 (새 로고 + 시안 7종)</button>
+      <button class="subtab" id="subtab-logo" type="button" role="tab" aria-selected="true" aria-controls="subpanel-logo" data-subtab="logo">로고 (공식 + 시안 7종)</button>
       <button class="subtab" id="subtab-naming" type="button" role="tab" aria-selected="false" aria-controls="subpanel-naming" data-subtab="naming" tabindex="-1">브랜드 확정 · 도메인</button>
     </div>
 
     <div class="subpanel" id="subpanel-logo" role="tabpanel" aria-labelledby="subtab-logo">
-    <p class="sec-lead">공식 로고는 <b>2026-12-20 v7 원본의 하트만 녹색으로 바꾼 최종 확정 v7 로고</b>(그린 하트·오렌지 #D96B27 두 사람 + 딥그린 #1B5E3F 두 원·아카시아 잎·글씨)입니다. 12/18 원형 엠블럼과 v1 새 딥그린 로고, v4·v5·v8은 v7(녹색 하트)로 교체했습니다. 기존 1~6안 시안은 <b>참고용</b>으로 남겨 둡니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+    <p class="sec-lead">공식 로고는 <b>v7</b>(그린 하트·오렌지 #D96B27 두 사람 + 딥그린 #1B5E3F 두 원·아카시아 잎·글씨)입니다. 아래 1~6안 시안은 <b>참고용</b>입니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
 
     <figure class="card logo-feature official">
       <div class="logo-imgwrap">
@@ -1101,7 +1048,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
           <img src="assets/logo-full.png" width="1024" height="1024" alt="ESG로컬환경사회적협동조합 공식 로고 — 그린 하트·오렌지 두 사람, 딥그린 v7" data-cap="공식 채택 — ESG로컬환경사회적협동조합 공식 로고 v7">
         </button>
       </div>
-      <figcaption><strong>공식 로고 · v7 (그린 하트·오렌지 두 사람 + 딥그린) — 공식 채택</strong><span>그린 하트와 오렌지 두 사람, 딥그린 두 원·아카시아 잎 엠블럼 + 「ESG로컬환경사회적협동조합」 아치 워드마크 — 2026-12-20 v7 원본에서 하트만 녹색으로 바꾼 최종 확정 v7, 투명 PNG(1024×1024) · 헤더·파비콘은 엠블럼(logo-official) 사용</span></figcaption>
+      <figcaption><strong>공식 로고 · v7 (그린 하트·오렌지 두 사람 + 딥그린) — 공식 채택</strong><span>그린 하트와 오렌지 두 사람, 딥그린 두 원·아카시아 잎 엠블럼 + 「ESG로컬환경사회적협동조합」 아치 워드마크 · 투명 PNG(1024×1024) · 헤더·파비콘은 엠블럼(logo-official) 사용</span></figcaption>
     </figure>
 
     <h3 class="sec-title">참고용 로고 시안 · 총 7종</h3>
@@ -1155,8 +1102,8 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     </div>
 
     <div class="subpanel" id="subpanel-naming" role="tabpanel" aria-labelledby="subtab-naming" hidden>
-      <p class="sec-lead">공식 명칭은 정관상 <b>ESG로컬환경사회적협동조합</b>으로 확정했습니다(12/19). 12/18까지 검토한 별칭 후보는 사용하지 않습니다.</p>
-      <p class="naming-domlink">🌐 <b>.or.kr 도메인 4개 후보</b>(esglocal.or.kr · esglocalcoop.or.kr · esgkr.or.kr · localesg.or.kr)는 <b>[🏠 허브] 탭 맨 위 「도메인 선택」</b>에서 대표님이 1개를 고르실 수 있습니다.</p>
+      <p class="sec-lead">공식 명칭은 정관상 <b>ESG로컬환경사회적협동조합</b>입니다.</p>
+      <p class="naming-domlink">🌐 <b>.or.kr 도메인 4개 후보</b>(esglocal.or.kr · esglocalcoop.or.kr · esgkr.or.kr · localesg.or.kr)는 <b>허브 탭 맨 위 「🌐 도메인 선택」</b>에서 대표님이 1개를 고르실 수 있습니다.</p>
       <div class="naming-grid">
         <article class="card naming-card is-top">
           <div class="naming-rank"><span class="naming-no">01</span><span class="naming-badges"><span class="pill pill-confirm">1순위 추천</span></span></div>
@@ -1184,7 +1131,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
         </article>
       </div>
       <div class="naming-note">
-        <p><b>조회</b> · 후보 4개 모두 2026-12-19 KISA WHOIS 실조회 기준 등록 가능(미등록)입니다.</p>
+        <p><b>조회</b> · 후보 4개 모두 KISA 조회(2026-12-19) 기준 등록 가능합니다.</p>
         <p><b>제외</b> · <code>esg.or.kr</code>은 이미 등록된 도메인으로 제외했습니다.</p>
         <p><b>참고</b> · 협동조합·비영리 법인에 맞는 <b>.or.kr</b>로 4개 후보를 구성했습니다.</p>
       </div>
@@ -1196,21 +1143,67 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     <h2 class="sec-h">역할 분담 &amp; 협업 안내</h2>
     <p class="sec-lead"><b>ESG로컬환경사회적협동조합</b>은 <b>조합 임원 7인</b>이 중심이 되어 인가·약력을 갖추고 사업을 실행합니다. 김혁 원장·강상현 원장은 <b>구축·마케팅 지원 파트너</b>로 함께합니다.</p>
 
-    <h3 class="sec-title">조합 임원 7인 <span class="pill">역할 분담은 12/18 미팅에서도 미확정 — 확인 필요</span></h3>
+    <h3 class="sec-title">전체 추진 일정표</h3>
+    <p class="sec-lead">조합 임원 7인 중심으로 추진하는 단계별 마일스톤입니다. 구축·마케팅 지원 파트너 — 김혁 원장(상권 분석 및 사업 모델 기획·전략 · 온라인 채널 구축) · 강상현 원장(경영 마케팅 · 기획관리)</p>
+    <ol class="timeline" aria-label="전체 추진 일정표">
+      <li class="tl-item is-now">
+        <span class="tl-when">12월 · NOW <span class="tl-now-tag">지금</span></span>
+        <p class="tl-title">기반 다지기</p>
+        <ul class="tl-items">
+          <li>공식 홈페이지·공유 허브 정리</li>
+          <li>공식 로고 v7·도메인 선택</li>
+          <li>임원 사진·약력 반영</li>
+          <li>사업계획서 수정본 반영</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <span class="tl-when">1월</span>
+        <p class="tl-title">본격 준비</p>
+        <ul class="tl-items">
+          <li>법인 인가 보완</li>
+          <li>IQCS 강원지점 자료·인터뷰</li>
+          <li>블로그·SNS 가동</li>
+          <li>민간자격 등록 신청</li>
+          <li>ISO 바우처·공공 공고 분석</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <span class="tl-when">1분기</span>
+        <p class="tl-title">첫 실행</p>
+        <ul class="tl-items">
+          <li>군부대·대학·관공서 3대 타깃 제안</li>
+          <li>대학 RISE 연계</li>
+          <li>농어촌 파일럿</li>
+          <li>ISO 14001·45001·9001·22000 파일럿</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <span class="tl-when">2~4분기</span>
+        <p class="tl-title">성과 확산</p>
+        <ul class="tl-items">
+          <li>로컬환경코치 1기 배출</li>
+          <li>지자체 위탁</li>
+          <li>컨소시엄·여성기업 가점 공공 수주</li>
+          <li>성과 확산</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3 class="sec-title">조합 임원 7인 <span class="pill">역할 분담 확정 필요</span></h3>
     <div class="card member-list" role="list" aria-label="조합 임원 7인">
       <div class="member" role="listitem"><strong>이정애</strong><span class="member-pos">이사장</span><span class="member-role">역할 미확정 · 전문성: ISO 9001·14001·45001·22001 선임심사원(IQCS) — ISO 인증·ESG·기후경영</span></div>
       <div class="member" role="listitem"><strong>이승용</strong><span class="member-pos">임원</span><span class="member-role">역할 미확정 · 전문성: ISO 9001·14001·45001 선임심사원(EXemplar Global) — ISO 인증·탄소감축·지속가능보고서</span></div>
       <div class="member" role="listitem"><strong>강성기</strong><span class="member-pos">임원</span><span class="member-role">역할 미확정 · 전문성: 온실가스 감축심사원·CBAM 지도사·ESG공급망실사원 — 기후경영·공급망 실사</span></div>
       <div class="member" role="listitem"><strong>이상은</strong><span class="member-pos">임원</span><span class="member-role">역할 미확정 · 전문성: 前 농림축산식품부 사회적경제·유원대 RISE 행정전담교수 — 대학·관공서·일자리창출 교육</span></div>
       <div class="member" role="listitem"><strong>조원중</strong><span class="member-pos">상임이사</span><span class="member-role">역할 미확정 · 전문성: QM&E 수석컨설턴트·KMAC 파트너컨설턴트·ISO인증 선임심사원 — 경영진단·중대재해·디지털전환</span></div>
-      <div class="member" role="listitem"><strong>박찬명</strong><span class="member-pos">이사</span><span class="member-role">12/19 추가 · CM금융경제연구소 대표·한남대 회계학 박사 — 금융·회계·ESG 공급망 평가</span></div>
-      <div class="member" role="listitem"><strong>설유진</strong><span class="member-pos">이사</span><span class="member-role">12/19 추가 · 아르카안전교육컨설팅·KAIST ESG KEEP·ISO인증 선임심사원 — 안전교육·산업안전·AI 활용교육</span></div>
+      <div class="member" role="listitem"><strong>박찬명</strong><span class="member-pos">이사</span><span class="member-role">CM금융경제연구소 대표·한남대 회계학 박사 — 금융·회계·ESG 공급망 평가</span></div>
+      <div class="member" role="listitem"><strong>설유진</strong><span class="member-pos">이사</span><span class="member-role">아르카안전교육컨설팅·KAIST ESG KEEP·ISO인증 선임심사원 — 안전교육·산업안전·AI 활용교육</span></div>
     </div>
     <div class="card note">
-      <p><b>ISO 이사 전문성 상품 (12/18 반영)</b> — ① 공공·수출 ISO 통합 패키지(ISO 14001·45001·9001): 이정애 이사장·이승용 이사(ISO 선임심사원) ② 식품안전 ISO 22000 + 매장·위생 매뉴얼 패키지: 이정애 이사장(ISO 22001 선임심사원), 담당 이사·자격 범위 확인 필요 ③ 이사 전문성 현장 진단(안전·소방·기후경영·ESG): 이사 전원 + 군 경력 전문강사 풀.</p>
+      <p><b>ISO 이사 전문성 상품</b> — ① 공공·수출 ISO 통합 패키지(ISO 14001·45001·9001): 이정애 이사장·이승용 이사(ISO 선임심사원) ② 식품안전 ISO 22000 + 매장·위생 매뉴얼 패키지: 이정애 이사장(ISO 22001 선임심사원), 담당 이사·자격 범위 확인 필요 ③ 이사 전문성 현장 진단(안전·소방·기후경영·ESG): 이사 전원 + 군 경력 전문강사 풀.</p>
     </div>
     <div class="card note">
-      <p><b>📌 대표님·임원진 확인 요청사항 (12/18 미팅 후)</b> — 6건을 🏠 허브 상단에 정리했습니다. ① 임원 사진·약력 → 12/19 6인 실물 사진·약력 수령 후 7인 반영 완료 ② 임원 결격사유 확인 유지 ③ 과거 수행 실적 3~4건 ④ 공식 대표 전화번호·수신 이메일 ⑤ 도메인(.or.kr) 최종 선택·임원 7인 역할 분담 ⑥ ISO 담당 이사·자격 확인.</p>
+      <p><b>📌 지금 확인해 주실 4건</b> — 🏠 허브 탭에 정리했습니다. ① 과거 수행 실적 3~4건 ② 공식 대표 전화번호·수신 이메일 ③ 도메인 최종 선택·공식 로고 v7 확인·임원 7인 역할 분담 ④ ISO 22000 담당 이사·자격·IQCS 강원지점 자료. 임원 6인 사진·약력은 12/19 수령 완료했습니다.</p>
     </div>
 
     <h3 class="sec-title">구축·마케팅 지원 파트너</h3>
@@ -1221,8 +1214,8 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
         <ul class="ticks">
           <li><b>상권 분석</b> — 지역 상권·입지·수요 데이터 분석으로 사업 전략 수립 지원</li>
           <li><b>사업 모델 기획·전략</b> — ESG로컬환경사회적협동조합 사업 구조·수익 모델·협업 모델 설계 지원</li>
-          <li><b>온라인 채널 구축</b> — 6개 메뉴(소개·전문가·서비스·자격·인사이트·문의) 반응형 홈페이지 · 3대 타깃·ISO 5대 상품 반영 · AI 플랫폼 구축 지원 · 문의 접수 연동 · 기초 SEO · 모바일 최적화</li>
-          <li>1안 로고 적용 라이브 시안 — <a href="https://3.35.184.209.sslip.io/localesglab/">홈페이지 시안 열기 ↗</a></li>
+          <li><b>온라인 채널 구축</b> — 6분야 사업영역(대문 6종) 반응형 공식 홈페이지 · 3대 타깃·ISO 상품 반영 · AI 플랫폼 구축 지원 · 문의 접수 연동 · 기초 SEO · 모바일 최적화</li>
+          <li>공식 홈페이지 라이브 — <a href="https://3.35.184.209.sslip.io/localesglab/">공식 홈페이지 열기 ↗</a></li>
         </ul>
       </article>
       <article class="card role">
@@ -1240,7 +1233,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     <div class="card schedule">
       <span class="schedule-label">일정</span>
       <strong class="schedule-date">자료 수령 후 2주 내외</strong>
-      <p>1주차 디자인·메뉴 확정 → 2주차 구축·오픈 · 12/18 1차 반영 완료(홈페이지·허브·사업계획서 3종) → 확인사항 회신 후 2차 보완</p>
+      <p>1주차 디자인·메뉴 확정 → 2주차 구축·오픈 → 확인사항 회신 후 보완</p>
     </div>
 
     <h3 class="sec-title">정산 원칙 (사회적협동조합)</h3>
@@ -1295,7 +1288,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     <p class="inbox-empty" id="inboxEmpty">아직 접수된 고객 문의가 없습니다.</p>
   </section>
 
-  <p class="footnote">ESG로컬환경사회적협동조합 협업·공유 허브 · 2026.12.19 · 김혁 원장 · 이정애 대표 · 강상현 원장</p>
+  <p class="footnote">ESG로컬환경사회적협동조합 협업·공유 허브 · 2026.12.20 · 김혁 원장 · 이정애 대표 · 강상현 원장</p>
 </main>
 
 <nav class="tabbar" aria-label="허브 메뉴">
