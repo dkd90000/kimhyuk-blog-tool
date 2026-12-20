@@ -522,6 +522,19 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 .req-done .ticks{padding:0 0 12px}
 .hub-more{margin:14px 2px 0;font-size:.84rem;line-height:1.55;color:var(--muted)}
 .hub-more b{color:var(--ink-2)}
+
+/* ── 2026-12-20 로고 색감 시안 3종 비교 ── */
+.logo-compare{margin:0 0 26px;padding:0 0 20px;border-bottom:2px solid var(--green)}
+.logo-compare .sec-title{margin-top:0}
+.logo-compare-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 10px}
+@media (min-width:760px){.logo-compare-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.logo-compare-card{background:#fff}
+.logo-compare-card .logo-btn img{width:100%;height:auto;display:block;background:#fff}
+.logo-compare-card figcaption{padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px}
+.logo-compare-card .pill{align-self:flex-start}
+.logo-compare-card figcaption strong{font-size:1rem;letter-spacing:-.01em}
+.logo-compare-card figcaption span:last-child{font-size:.82rem;line-height:1.5;color:var(--muted)}
+.logo-compare-more{cursor:pointer;border:0;font:inherit;font-weight:700;min-height:36px;padding:4px 12px}
 </style>
 </head>
 <body>
@@ -561,6 +574,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
       <p class="hero-legal">정관상 공식 명칭 · 지역사업형 사회적협동조합</p>
       <p class="hero-line">강원도 원주시 우산동 우산초교길 10 · 사람·지역·환경이 함께 만드는 지속가능한 로컬공동체</p>
       <p class="hero-logotag"><span class="pill pill-confirm">공식 로고</span> 공식 로고(v7) — 그린 하트와 오렌지 두 사람, 딥그린 두 원·아카시아 잎</p>
+      <p class="hero-logotag"><button class="pill pill-confirm logo-compare-more" type="button" data-goto-logo="1">🎨 로고 색감 시안 3종(A·B·C) 크게 비교해 보기 →</button></p>
       <a class="home-cta" id="homeCtaMain" href="https://3.35.184.209.sslip.io/localesglab/">
         <span class="home-cta-ico" aria-hidden="true">🌐</span>
         <span class="home-cta-tx">
@@ -634,7 +648,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
             <span class="task-body">
               <span class="task-no">확인 ① · 수행 실적</span>
               <span class="task-title">대표님·임원진 과거 수행 실적 3~4건</span>
-              <span class="task-desc">지자체·대학·기업·군부대 컨설팅·교육 사례를 사업명·기관·연도만 간단히 알려주세요. 홈페이지 수행 실적에 반영합니다.</span>
+              <span class="task-desc">지자체·대학·기업·군부대 컨설팅·교육 사례를 사업명·기관·연도만 간단히 알려주세요. 12/20 통화에서는 신생 조합이라 <b>실적 대신 연혁과 임원 이력</b>으로 보여 주기로 하고, 12/20 받은 임원 이력서·경력증명서를 홈페이지 「연혁」·임원 약력에 반영했습니다.</span>
             </span>
           </button>
         </li>
@@ -644,7 +658,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
             <span class="task-body">
               <span class="task-no">확인 ② · 공식 연락처</span>
               <span class="task-title">공식 대표 전화번호·수신 이메일 확정</span>
-              <span class="task-desc">홈페이지 하단 표기와 문의 접수 메일 동시 수신에 사용합니다. 확정되면 홈페이지와 문의 알림에 바로 반영합니다.</span>
+              <span class="task-desc">홈페이지 하단 표기와 문의 접수 메일 동시 수신에 사용합니다. 12/20 통화에서 대표번호 개설(033 원주 또는 02 강남 번호)이 거론됐고 아직 확정 전입니다. 확정되면 홈페이지와 문의 알림에 바로 반영합니다.</span>
             </span>
           </button>
         </li>
@@ -664,18 +678,20 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
             <span class="task-body">
               <span class="task-no">확인 ④ · ISO 22000 · IQCS 강원지점</span>
               <span class="task-title">ISO 22000 담당 이사·자격 · IQCS 강원지점 자료</span>
-              <span class="task-desc">ISO 22000(식품안전) 담당 이사·자격 범위와 IQCS 강원지점의 과정·일정·주소·연락처·인터뷰 자료를 받으면 홈페이지에 반영합니다. 자세한 목록은 「계획·체크」 탭에 있습니다.</span>
+              <span class="task-desc">ISO 22000(식품안전) 담당 이사·자격 범위와 IQCS 강원지점의 과정·일정·주소·연락처·인터뷰 자료를 받으면 홈페이지에 반영합니다. 12/20 <b>IQCS Training Provider 최초 지정서(KRT0254)</b>를 받아 홈페이지에 반영했습니다. 자세한 목록은 「계획·체크」 탭에 있습니다.</span>
             </span>
           </button>
         </li>
       </ul>
 
       <details class="req-done">
-        <summary><span class="req-done-tag">완료</span> 12/19 수령 완료 — 임원 6인 프로필 사진·약력, 조원중·박찬명·설유진 님 약력</summary>
+        <summary><span class="req-done-tag">완료</span> 12/19~12/20 수령·반영 — 임원 7인 프로필·이력서, IQCS Training Provider 최초 지정서(KRT0254), 이승용 이사 원래 사진</summary>
         <ul class="ticks">
-          <li><b>임원 6인 프로필 사진·약력 수령</b> — 이승용·강성기·이상은·조원중·박찬명·설유진 6인 사진·약력을 받아 홈페이지 전문가 그룹(7인)에 반영했습니다.</li>
-          <li><b>조원중·박찬명·설유진 님 약력 수령</b> — 홈페이지에 반영했습니다. 임원 결격사유 확인은 「계획·체크」 탭에서 이어서 확인합니다.</li>
-          <li><b>사진 원본</b> — 이승용·이상은 님 사진은 해상도가 낮아 고해상도 원본을 받으면 교체합니다.</li>
+          <li><b>임원 6인 프로필 사진·약력 수령</b>(12/19) — 이승용·강성기·이상은·조원중·박찬명·설유진 6인 사진·약력을 받아 홈페이지 전문가 그룹(7인)에 반영했습니다.</li>
+          <li><b>임원진프로필 ZIP 반영</b>(12/20) — 이정애 이사장 경력증명서, 이승용·강성기·이상은·조원중·박찬명·설유진 이력서로 임원 7인 약력(학력·경력·자격)을 보강했습니다.</li>
+          <li><b>이승용 이사 사진 교체</b>(12/20) — 통화에서 정한 대로 이력서에 실린 <b>원래 사진</b>으로 교체했습니다.</li>
+          <li><b>IQCS Training Provider 최초 지정서</b>(12/20) — 지정번호 KRT0254 · 2026.12.14 발급 · 2027.12.13까지 유효(갱신 2029.12.13) · 14개 ISO 표준 — 홈페이지 「국제자격·인증 체계」에 반영했습니다.</li>
+          <li><b>12/20 통화 반영</b> — 자격명을 <b>로컬환경관리사</b>로 변경(코치→관리사), 협력기관에서 연세대학교 원주환경친화기술센터 제거, 「연혁」·「주요사업」 보강, 로고 색감 시안 3종(A·B·C)을 로고 탭 맨 위에 올렸습니다.</li>
         </ul>
       </details>
     </section>
@@ -720,7 +736,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
           <span class="task-box" aria-hidden="true"></span>
           <span class="task-body">
             <span class="task-no">03 · 자격</span>
-            <span class="task-title">로컬환경코치 민간자격 PQI 정식 등록(3개월) 신청 일정</span>
+            <span class="task-title">로컬환경관리사 민간자격 PQI 정식 등록(3개월) 신청 일정</span>
             <span class="task-desc">설립인가 후 한국직업능력연구원(PQI) 민간자격 등록 신청 → 심사 약 3개월 → 등록 완료 후 운영·발급 (자격기본법 제17조).</span>
           </span>
         </button>
@@ -744,7 +760,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
       <div class="stat"><b>4<span>대</span></b><span>핵심 사업</span></div>
     </div>
     <div class="card keylist">
-      <p><b>4대 핵심 사업</b> ① 농산업·지역산업 ESG 전환 ② 창업·취업·창직 일자리 교육 ③ 공공·대학 RISE ESG 실행체계 ④ 협동조합·로컬코치 역량강화</p>
+      <p><b>4대 핵심 사업</b> ① 농산업·지역산업 ESG 전환 ② 창업·취업·창직 일자리 교육 ③ 공공·대학 RISE ESG 실행체계 ④ 협동조합·로컬관리사 역량강화</p>
       <p><b>3대 핵심 타깃</b> 군부대 · 대학 · 관공서(지자체) — 콘텐츠는 일자리 창출(취·창업·창직) 포괄</p>
       <p><b>5대 상품 패키지</b> ① 공공·수출 ISO 통합(ISO 14001·45001·9001) ② 식품안전 ISO 22000 + 매장·위생 매뉴얼 ③ 군부대·대학·관공서 맞춤형 일자리창출 교육 ④ 지자체·대학 RISE 리빙랩 위탁 ⑤ 이사 전문성 현장 진단(안전·소방·기후경영·ESG)</p>
       <p><b>신생 조합 전략</b> 2026.10 설립 — 실적 보유 기관과 컨소시엄 · 여성기업 가점(최대 3점) 활용 · 지자체 KPI·공고 분석 · 철원 등 접경지역 조사</p>
@@ -837,7 +853,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
         <strong>기타사업 · 협동조합 활성화 교육서비스 <span class="ptag">5,000,000원</span></strong>
         <ul>
           <li>협동조합 설립·운영 교육, 사회적경제 경영·회계·법률 교육, ESG 기반 협동조합 전환 컨설팅, 실습형 워크숍·사례연구</li>
-          <li>당해연도: 조합 홍보·지역사회 사업, 조합원·직원 상담·교육훈련·정보제공, 내부 리더 양성과정(로컬환경코치), 조합 간 협력</li>
+          <li>당해연도: 조합 홍보·지역사회 사업, 조합원·직원 상담·교육훈련·정보제공, 내부 리더 양성과정(로컬환경관리사), 조합 간 협력</li>
         </ul>
       </div>
     </section>
@@ -873,7 +889,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
           <li><b>주사업 1</b> 지역 ESG 수요조사(농·어촌·전통시장) · AI 기반 ESG 진단 모델 설계 · 지자체 협력사업 공고 분석·제안서 기획</li>
           <li><b>주사업 2</b> 군부대·대학·관공서 맞춤형 일자리창출 교육과정 설계 · 자격사 양성과정 커리큘럼 개발</li>
           <li><b>주사업 3</b> 지자체·공공기관 ESG 전략 컨설팅 대상 발굴 · 대학 USR·RISE 연계 과제 기획 · ISO 인증 컨설팅 수요조사(수출바우처·공고 분석)</li>
-          <li><b>기타사업</b> 홈페이지·네이버 블로그·기업 SNS 구축 · 로컬환경코치 교육과정·검정기준 설계</li>
+          <li><b>기타사업</b> 홈페이지·네이버 블로그·기업 SNS 구축 · 로컬환경관리사 교육과정·검정기준 설계</li>
         </ul>
       </div>
       <div class="plan-q">
@@ -891,7 +907,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
           <li><b>주사업 1</b> 지자체 협력사업 2건 수주 · ESG 경영교육 프로그램 1건 수행</li>
           <li><b>주사업 2</b> ESG 교육 프로그램 2~3회 운영 · 군부대·대학·관공서 일자리창출 교육 운영 · AI 기반 지역문제 분석·창직 프로그램 운영</li>
           <li><b>주사업 3</b> 지역 맞춤형 ESG 성과지표 모형 1건 개발 · 데이터 모니터링 체계 구축</li>
-          <li><b>기타사업</b> 로컬환경코치 PQI 등록 완료·내부 리더 양성과정 운영 · 조합 홍보·조합 간 협력</li>
+          <li><b>기타사업</b> 로컬환경관리사 PQI 등록 완료·내부 리더 양성과정 운영 · 조합 홍보·조합 간 협력</li>
         </ul>
       </div>
       <div class="plan-q">
@@ -900,13 +916,13 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
           <li><b>주사업 1</b> 친환경·저탄소 전환 프로그램·브랜드화·판로연계 지원 · 사업 성과보고</li>
           <li><b>주사업 2</b> 자격사 전문인력 배양·양성 프로그램 1건 수주·수료 · 취·창업 연계 지원</li>
           <li><b>주사업 3</b> 대학 USR·RISE 연계 ESG 프로그램 1건 운영 · ESG 성과지표 적용·결과보고 · ISO 인증 취득·사후심사 유지관리</li>
-          <li><b>기타사업</b> 로컬환경코치 자격검정·수료자 배출 · 성과평가 및 차년도 사업계획 수립</li>
+          <li><b>기타사업</b> 로컬환경관리사 자격검정·수료자 배출 · 성과평가 및 차년도 사업계획 수립</li>
         </ul>
       </div>
     </section>
 
     <section class="plan-sec" id="plan-6">
-      <h4 class="plan-h"><span class="plan-no">6</span>로컬환경코치 민간자격 추진 로드맵</h4>
+      <h4 class="plan-h"><span class="plan-no">6</span>로컬환경관리사 민간자격 추진 로드맵</h4>
       <div class="plan-steps">
         <div class="plan-step"><div class="when">1단계 · 설립인가 전(1분기)</div><div>자격 직무분석, 교육과정·검정기준·교재 설계</div></div>
         <div class="plan-step"><div class="when">2단계 · 설립인가 후(2분기)</div><div>한국직업능력연구원(PQI) 민간자격 등록 신청 및 심사 — 등록 절차 약 3개월</div></div>
@@ -922,7 +938,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
         <div class="plan-row"><div class="k">사회연대경제<br>발전 종합계획</div><div class="v">2026.6.30 관계부처 합동(주무부처 행정안전부) · 4대 선도분야 <b>돌봄·주거·에너지·농어촌</b> · 공공서비스 위탁 시 사회연대경제조직 <b>우선 고려</b> · 지방 공공계약 <b>입찰보증금(5%) 면제</b> · 기본법 시행 후 공공부문 의무구매 → 지자체·공공기관 ESG 위탁사업의 제도적 기반.</div></div>
         <div class="plan-row"><div class="k">RISE 연계</div><div class="v">지역혁신중심 대학지원체계(RISE) · 대학 USR·RISE 연계 ESG 프로그램과 <b>지역 리빙랩 실증</b>(농어촌·전통시장·소상공인 ESG 진단)으로 대학의 지역사회 기여·취·창업 실적에 기여.</div></div>
         <div class="plan-row"><div class="k">AI · 디지털</div><div class="v">AI 기반 지역 상권·소상공인·농촌 <b>ESG 진단 모델·데이터 모니터링 체계</b>를 주사업 1~3에 공통 적용 — ① 농·어촌·전통시장·소상공인 ESG 진단 모델 ② AI·디지털 그린잡 실무역량 교육 ③ AI 기반 ESG 성과지표 모형·모니터링 대시보드.</div></div>
-        <div class="plan-row"><div class="k">자격</div><div class="v">로컬환경코치(가칭) 민간자격 — 설립인가 후 한국직업능력연구원(PQI) 등록(약 3개월) 완료 후 운영·발급(자격기본법 제17조).</div></div>
+        <div class="plan-row"><div class="k">자격</div><div class="v">로컬환경관리사(가칭) 민간자격 — 설립인가 후 한국직업능력연구원(PQI) 등록(약 3개월) 완료 후 운영·발급(자격기본법 제17조).</div></div>
         <div class="plan-row"><div class="k">3대 타깃</div><div class="v"><b>군부대 · 대학 · 관공서(지자체)</b> — 국방부 방침 변화로 법인 진입 가능(군 경력 전문강사 풀 연계), 대학 RISE·리빙랩, 지자체 KPI·공고 분석. 콘텐츠는 <b>일자리 창출</b>로 포괄.</div></div>
         <div class="plan-row"><div class="k">ISO·이사<br>전문성 상품화</div><div class="v"><b>공공·수출 ISO 통합 패키지</b>(ISO 14001·45001·9001 — 수출바우처 2026년 한도 최대 900만 원 중 컨설팅 20%=180만 원, SBA·지자체 지원사업, 매년 사후심사 유지관리) / <b>식품안전 ISO 22000 + 매장·위생 매뉴얼 패키지</b>(ISO 22000 최대 900만 원 바우처 연계 + 표준 매뉴얼·위생관리 일괄 세팅) / 이사 전문성 현장 진단(안전·소방·기후경영·ESG).</div></div>
         <div class="plan-row"><div class="k">컨소시엄·<br>여성기업 가점</div><div class="v">2026.10 설립 신생 조합(실적 없음) → 실적 보유 기관과 <b>컨소시엄</b> 수주 · <b>여성기업 가점(최대 3점)</b>·지역 가점 반영 공고 분석 · 지자체 KPI·성과지표 제안서 반영.</div></div>
@@ -968,6 +984,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
           <div class="plan-row"><div class="k">소재지</div><div class="v"><b>원주 상지대 앞 사무실</b> — 「지점이지만 전국을 대상으로 하는」 구조</div></div>
           <div class="plan-row"><div class="k">계약 창구</div><div class="v">강원도로 들어오는 계약 건은 <b>강원지점으로</b> 연결</div></div>
           <div class="plan-row"><div class="k">벤치마킹</div><div class="v">여의도 본부처럼 검색에서 잘 보이고 <b>상담 전화가 연결</b>되게 홈페이지 구성</div></div>
+          <div class="plan-row"><div class="k">지정</div><div class="v"><b>IQCS Training Provider 최초 지정</b> — 지정번호 <b>KRT0254</b> · 2026.12.14 발급 · 2027.12.13까지 유효(갱신 2029.12.13) · 14개 ISO 표준(ISO 9001·14001·45001·ISO/IEC 42001·ISO 50001·ISO 22000·ISO/UNDP 53001·ISO 13485·ISO/IEC 27001·ISO 22716·ISO 21001·ISO 14064·ISO 21902·ISO 31000). 12/20 받은 지정서를 홈페이지 「국제자격·인증 체계」에 반영했습니다.</div></div>
           <div class="plan-row"><div class="k">반영 조건</div><div class="v"><b>대표 인터뷰·자료 확보 후</b> 문구 확정 — 지금은 확인된 내용과 「자료 수령 후 반영 예정」만 표시합니다.</div></div>
         </div>
       </div>
@@ -1039,6 +1056,46 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     </div>
 
     <div class="subpanel" id="subpanel-logo" role="tabpanel" aria-labelledby="subtab-logo">
+
+    <section class="logo-compare" id="logoCompare" aria-labelledby="logoCompareTitle">
+      <h3 class="sec-title" id="logoCompareTitle">🎨 로고 시안 비교 — 색감 3종 (A · B · C)</h3>
+      <p class="sec-lead">2026-12-20 통화 후속 — 공식 로고 <b>v7 녹색하트</b>를 기준으로 <b>색감만 다르게</b> 만든 큰 시안 3장입니다. 나란히 놓고 비교해 보시고, <b>이미지를 누르면 화면 가득 크게</b> 볼 수 있습니다.</p>
+      <div class="logo-compare-grid">
+        <figure class="logo-card logo-compare-card">
+          <button class="logo-btn" type="button" aria-label="시안 A 기존 안 크게 보기">
+            <img src="assets/logo-draft-a.png" width="2048" height="2048" alt="로고 시안 A — 기존 안, v7 녹색 하트 원본" data-cap="시안 A · 기존 안 — v7 녹색하트 원본 그대로 (2048×2048)">
+          </button>
+          <figcaption>
+            <span class="pill pill-confirm">A · 기존 안</span>
+            <strong>기존 안 — v7 녹색 하트 원본</strong>
+            <span>그린 하트 #1D5C3A · 오렌지 두 사람 #DC6926 · 딥그린 두 원·아카시아 잎·글씨 — 지금 공식 로고 그대로</span>
+          </figcaption>
+        </figure>
+        <figure class="logo-card logo-compare-card">
+          <button class="logo-btn" type="button" aria-label="시안 B 전체 색감 진하게 크게 보기">
+            <img src="assets/logo-draft-b.png" width="2048" height="2048" alt="로고 시안 B — 전체 색감 진하게" data-cap="시안 B · 전체 색감 진하게 — 초록·오렌지·글씨 모두 진하고 선명하게 (2048×2048)">
+          </button>
+          <figcaption>
+            <span class="pill">B · 전체 진하게</span>
+            <strong>전체 색감 진하게</strong>
+            <span>초록·오렌지·글씨까지 전체 색의 채도·대비를 진하고 선명하게 보정 — 하트 #00421A · 사람 #D65103</span>
+          </figcaption>
+        </figure>
+        <figure class="logo-card logo-compare-card">
+          <button class="logo-btn" type="button" aria-label="시안 C 오렌지만 진하게 크게 보기">
+            <img src="assets/logo-draft-c.png" width="2048" height="2048" alt="로고 시안 C — 오렌지만 진하게" data-cap="시안 C · 오렌지만 진하게 — 하트·글씨 등 초록은 유지 (2048×2048)">
+          </button>
+          <figcaption>
+            <span class="pill">C · 오렌지만 진하게</span>
+            <strong>오렌지만 진하게</strong>
+            <span>하트·잎·글씨 등 딥그린(#1D5C3A)은 그대로 두고 두 사람(오렌지 #DC6926 → #D54B00)만 진하고 선명하게</span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="dom-note">※ 시안 A는 현재 공식 로고 그대로이고, B·C는 색감 후보입니다. 대표님·원장님이 하나를 고르시면 공식 로고로 반영합니다.</p>
+    </section>
+
+    <h3 class="sec-title">공식 로고 · 참고 시안</h3>
     <p class="sec-lead">공식 로고는 <b>v7</b>(그린 하트·오렌지 #D96B27 두 사람 + 딥그린 #1B5E3F 두 원·아카시아 잎·글씨)입니다. 아래 1~6안 시안은 <b>참고용</b>입니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
 
     <figure class="card logo-feature official">
@@ -1181,7 +1238,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
         <span class="tl-when">2~4분기</span>
         <p class="tl-title">성과 확산</p>
         <ul class="tl-items">
-          <li>로컬환경코치 1기 배출</li>
+          <li>로컬환경관리사 1기 배출</li>
           <li>지자체 위탁</li>
           <li>컨소시엄·여성기업 가점 공공 수주</li>
           <li>성과 확산</li>
@@ -1495,6 +1552,15 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     });
   });
   renderDomain();
+
+  /* ───────────── 로고 시안 비교 바로가기 ───────────── */
+  $$('[data-goto-logo]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      showTab('logo', true);
+      var el = $('#logoCompare');
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
 
   /* ───────────── 로고 크게 보기 ───────────── */
   var lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbClose = $('#lbClose');
