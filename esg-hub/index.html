@@ -535,6 +535,119 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
 .logo-compare-card figcaption strong{font-size:1rem;letter-spacing:-.01em}
 .logo-compare-card figcaption span:last-child{font-size:.82rem;line-height:1.5;color:var(--muted)}
 .logo-compare-more{cursor:pointer;border:0;font:inherit;font-weight:700;min-height:36px;padding:4px 12px}
+
+/* ── 2026-12-20 로고 시안 제안서 (디자인 회사 정식 시안 폼) ── */
+.logo-proposal{margin:0 0 28px;padding:0 0 22px;border-bottom:2px solid var(--green);scroll-margin-top:86px}
+.lp-head{background:var(--card);border:1.5px solid var(--green);border-radius:16px;padding:18px 18px 16px;position:relative;margin-bottom:14px}
+.lp-head::after{content:"";position:absolute;inset:5px;border:1px solid var(--brass);border-radius:10px;pointer-events:none}
+.lp-kicker{margin:0 0 4px;font-size:.66rem;font-weight:700;letter-spacing:.18em;color:var(--brass-ink)}
+.lp-head .sec-title{margin:0 0 6px;font-size:1.2rem}
+.lp-head .sec-lead{margin:0 0 8px}
+.lp-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none;position:relative;z-index:1}
+.lp-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:.74rem;font-weight:700;color:var(--ink-2)}
+.lp-tag i{width:10px;height:10px;border-radius:50%;display:block;flex:none}
+.lp-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 16px}
+@media(min-width:860px){.lp-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.lp-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.lp-card.is-rec{border-color:var(--brass);box-shadow:0 0 0 2px rgba(217,107,39,.16)}
+.lp-card.is-picked{border-color:var(--green);box-shadow:0 0 0 3px rgba(27,94,63,.2)}
+.lp-img{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;line-height:0;position:relative}
+.lp-img img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.lp-badge{position:absolute;top:10px;left:10px;z-index:1;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:700;line-height:1.4;background:var(--green);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);max-width:calc(100% - 20px)}
+.lp-badge.rec{background:var(--brass)}
+.lp-body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lp-name{margin:0;font-family:Hahmlet,Georgia,serif;font-weight:600;font-size:1.1rem;line-height:1.3;letter-spacing:-.02em}
+.lp-desc{margin:0;font-size:.84rem;line-height:1.55;color:var(--ink-2)}
+.lp-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.lp-chips li{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:8px;background:#F6F8F6;border:1px solid var(--line);font-size:.68rem;line-height:1.3;color:var(--ink-2);white-space:nowrap}
+.lp-chips i{width:12px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.08)}
+.lp-chips b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.lp-info{margin:0;display:flex;flex-direction:column;gap:6px}
+.lp-info div{display:grid;grid-template-columns:54px 1fr;gap:6px;align-items:start}
+.lp-info dt{font-size:.68rem;font-weight:700;color:var(--brass-ink);letter-spacing:.02em;padding-top:1px}
+.lp-info dd{margin:0;font-size:.8rem;line-height:1.5;color:var(--ink-2)}
+.lp-pick{margin-top:auto;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:700;font-size:.86rem;cursor:pointer}
+.lp-pick[aria-pressed="true"]{background:var(--green);color:#fff}
+.lp-pick:active{transform:scale(.99)}
+.lp-sub{margin:16px 0 8px;font-family:Hahmlet,Georgia,serif;font-weight:600;font-size:1.04rem;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lp-sub span{font-family:Pretendard,sans-serif;font-size:.64rem;font-weight:700;letter-spacing:.14em;color:var(--brass-ink)}
+.lp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0;max-width:100%}
+.lp-table{width:100%;min-width:600px;border-collapse:collapse;font-size:.78rem;line-height:1.45}
+.lp-table th,.lp-table td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.lp-table thead th{background:var(--green);color:#fff;font-weight:700;font-size:.76rem;border-bottom:0}
+.lp-table tbody th{background:#F3F6F3;color:var(--ink-2);font-weight:700;width:72px;white-space:nowrap}
+.lp-table td.rec{background:#FDF4E9}
+.lp-table tr:last-child th,.lp-table tr:last-child td{border-bottom:0}
+.lp-table .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lp-table .rec-tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--brass);color:#fff;font-size:.6rem;font-weight:700;vertical-align:1px;white-space:nowrap}
+.lp-swipe{display:block;margin:6px 2px 0;font-size:.72rem;color:var(--muted)}
+@media(min-width:680px){.lp-swipe{display:none}}
+.lp-note{margin:0 0 10px;font-size:.8rem;line-height:1.55;color:var(--muted)}
+.lp-mocks{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.lp-mocks{grid-template-columns:1fr 1fr}}
+.lp-mock-item{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.lp-mockstage{padding:16px 12px;background:#F2EFE7;display:flex;align-items:center;justify-content:center;min-height:190px;flex:1}
+.lp-mock-item figcaption{padding:10px 12px 12px;font-size:.78rem;line-height:1.5;color:var(--ink-2)}
+.lp-mock-item figcaption b{display:block;font-size:.86rem;color:var(--ink);margin-bottom:2px}
+/* 명함 목업 */
+.lp-bcards{display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px}
+.lp-bc{width:100%;aspect-ratio:90/54;border-radius:6px;position:relative;overflow:hidden;box-shadow:0 5px 14px rgba(20,35,25,.22)}
+.lp-bc.front{background:var(--green);display:flex;align-items:center;justify-content:center}
+.lp-bc.front::before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,107,39,.85);border-radius:4px}
+.lp-bc.front img{width:24%;height:auto;position:relative}
+.lp-bc-t{position:absolute;left:14px;top:12px;color:#E9F0EA;font-size:.5rem;font-weight:700;letter-spacing:.05em}
+.lp-bc-b{position:absolute;right:14px;bottom:12px;color:#F0CBAD;font-size:.52rem;font-weight:700;letter-spacing:.04em}
+.lp-bc.back{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;padding:12px 14px}
+.lp-bc.back img{width:100%;height:auto}
+.lp-bc.back strong{display:block;font-family:Hahmlet,Georgia,serif;font-size:1rem;line-height:1.15}
+.lp-bc.back em{display:block;font-style:normal;font-size:.56rem;font-weight:700;color:var(--brass-ink);margin:2px 0 4px}
+.lp-bc.back span{display:block;font-size:.6rem;font-weight:700;line-height:1.35}
+.lp-bc.back small{display:block;font-size:.54rem;color:var(--muted);line-height:1.4}
+/* 홈페이지 헤더 목업 */
+.lp-browser{width:100%;max-width:330px;background:#fff;border-radius:10px;border:1px solid #CFC8B9;overflow:hidden;box-shadow:0 5px 14px rgba(20,35,25,.16)}
+.lp-br-top{display:flex;align-items:center;gap:4px;background:#EAE6DC;padding:6px 9px}
+.lp-br-top i{width:6px;height:6px;border-radius:50%;background:#C7C0B1}
+.lp-br-url{flex:1;margin-left:6px;background:#fff;border-radius:999px;font-size:.5rem;color:var(--muted);padding:2px 9px}
+.lp-br-head{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line-soft)}
+.lp-br-head img{width:22px;height:22px;object-fit:contain}
+.lp-br-name{font-family:Hahmlet,Georgia,serif;font-weight:600;font-size:.62rem;line-height:1.15;letter-spacing:-.01em}
+.lp-br-cta{margin-left:auto;background:var(--green);color:#fff;border-radius:999px;padding:3px 8px;font-size:.5rem;font-weight:700;white-space:nowrap}
+.lp-br-hero{background:#F3EEE3;padding:16px 14px 18px}
+.lp-br-k{font-size:.48rem;letter-spacing:.14em;color:var(--brass-ink);font-weight:700}
+.lp-br-h1{font-family:Hahmlet,Georgia,serif;font-weight:600;font-size:1rem;line-height:1.3;margin:4px 0}
+.lp-br-p{margin:0;font-size:.58rem;line-height:1.5;color:var(--ink-2)}
+/* 카톡·SNS 프로필 목업 */
+.lp-kk{width:100%;max-width:330px;background:#fff;border-radius:12px;border:1px solid #CFC8B9;overflow:hidden;box-shadow:0 5px 14px rgba(20,35,25,.14)}
+.lp-kk-top{background:#F4E9D8;padding:12px;display:flex;align-items:center;gap:10px}
+.lp-kk-av{width:52px;height:52px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff}
+.lp-kk-av img{width:32px;height:32px;object-fit:contain}
+.lp-kk-top strong{display:block;font-family:Hahmlet,Georgia,serif;font-size:.84rem;line-height:1.25;letter-spacing:-.02em}
+.lp-kk-top span{display:block;font-size:.6rem;color:var(--ink-2);margin-top:2px}
+.lp-kk-chat{background:#B9CFC0;padding:10px 12px 14px;display:flex;flex-direction:column;gap:7px}
+.lp-kk-bubble{align-self:flex-start;background:#fff;border-radius:3px 10px 10px 10px;padding:7px 10px;font-size:.64rem;line-height:1.45;max-width:88%}
+.lp-kk-me{align-self:flex-end;background:#FCE7C9;border-radius:10px 3px 10px 10px;padding:5px 10px;font-size:.62rem;color:#4A3520}
+/* 공문서 헤더 목업 */
+.lp-doc{width:100%;max-width:250px;background:#fff;border:1px solid #CFC8B9;box-shadow:0 5px 14px rgba(20,35,25,.18);padding:14px 14px 12px}
+.lp-doc-head{display:flex;align-items:center;gap:8px;padding-bottom:7px;border-bottom:2px solid var(--green)}
+.lp-doc-head img{width:28px;height:28px;object-fit:contain}
+.lp-doc-head strong{font-family:Hahmlet,Georgia,serif;font-size:.66rem;line-height:1.2;letter-spacing:-.02em}
+.lp-doc-title{text-align:center;font-family:Hahmlet,Georgia,serif;font-weight:600;font-size:.8rem;margin:14px 0 10px;letter-spacing:-.02em}
+.lp-doc-lines{display:flex;flex-direction:column;gap:5px}
+.lp-doc-lines i{display:block;height:5px;border-radius:999px;background:#E8E4DA}
+/* 운용 가이드 · 선택 · PDF */
+.lp-guide{margin:14px 0 0;display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:680px){.lp-guide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lp-g{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:.8rem;line-height:1.55;color:var(--ink-2)}
+.lp-g b{color:var(--ink);font-size:.78rem;line-height:1.55}
+.lp-pickbar{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--green-soft);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.lp-pickbar strong{font-size:.88rem}
+.lp-pickbar p{margin:0;font-size:.82rem;line-height:1.5;color:var(--ink-2)}
+.lp-dlrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:14px}
+.lp-dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none;border:2px solid var(--brass)}
+.lp-dl:active{transform:scale(.99)}
+.lp-dlrow small{font-size:.74rem;color:var(--muted)}
+.lp-footnote{margin:12px 0 0}
+
 </style>
 </head>
 <body>
@@ -574,7 +687,7 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
       <p class="hero-legal">정관상 공식 명칭 · 지역사업형 사회적협동조합</p>
       <p class="hero-line">강원도 원주시 우산동 우산초교길 10 · 사람·지역·환경이 함께 만드는 지속가능한 로컬공동체</p>
       <p class="hero-logotag"><span class="pill pill-confirm">공식 로고</span> 공식 로고(v7) — 그린 하트와 오렌지 두 사람, 딥그린 두 원·아카시아 잎</p>
-      <p class="hero-logotag"><button class="pill pill-confirm logo-compare-more" type="button" data-goto-logo="1">🎨 로고 색감 시안 3종(A·B·C) 크게 비교해 보기 →</button></p>
+      <p class="hero-logotag"><button class="pill pill-confirm logo-compare-more" type="button" data-goto-logo="1">🎨 로고 시안 제안서(A·B·C) 보기 →</button></p>
       <a class="home-cta" id="homeCtaMain" href="https://3.35.184.209.sslip.io/localesglab/">
         <span class="home-cta-ico" aria-hidden="true">🌐</span>
         <span class="home-cta-tx">
@@ -1052,48 +1165,174 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
     <h2 class="sec-h">로고 · 브랜드 네이밍</h2>
 
     <div class="subtabs" role="tablist" aria-label="로고·네이밍 보기 전환">
-      <button class="subtab" id="subtab-logo" type="button" role="tab" aria-selected="true" aria-controls="subpanel-logo" data-subtab="logo">로고 (색감 시안 3종·공식·참고 7종)</button>
+      <button class="subtab" id="subtab-logo" type="button" role="tab" aria-selected="true" aria-controls="subpanel-logo" data-subtab="logo">로고 (시안 제안서·공식·참고 7종)</button>
       <button class="subtab" id="subtab-naming" type="button" role="tab" aria-selected="false" aria-controls="subpanel-naming" data-subtab="naming" tabindex="-1">브랜드 확정 · 도메인</button>
     </div>
 
     <div class="subpanel" id="subpanel-logo" role="tabpanel" aria-labelledby="subtab-logo">
 
-    <section class="logo-compare" id="logoCompare" aria-labelledby="logoCompareTitle">
-      <h3 class="sec-title" id="logoCompareTitle">🎨 로고 시안 비교 — 색감 3종 (A · B · C)</h3>
-      <p class="sec-lead">2026-12-20 통화 후속 — 공식 로고 <b>v7 녹색하트</b>를 기준으로 <b>색감만 다르게</b> 만든 큰 시안 3장입니다. 나란히 놓고 비교해 보시고, <b>이미지를 누르면 화면 가득 크게</b> 볼 수 있습니다.</p>
-      <div class="logo-compare-grid">
-        <figure class="logo-card logo-compare-card">
-          <button class="logo-btn" type="button" aria-label="시안 A 기존 안 크게 보기">
+    <section class="logo-compare logo-proposal" id="logoCompare" aria-labelledby="logoCompareTitle">
+      <div class="lp-head">
+        <p class="lp-kicker">LOGO IDENTITY PROPOSAL · 2026. 12.</p>
+        <h3 class="sec-title" id="logoCompareTitle">로고 시안 제안서 — 디자인 시안 3종 (A · B · C)</h3>
+        <p class="sec-lead">2026-12-20 통화 후속 — 공식 로고 <b>v7 녹색하트</b>를 기준으로 <b>형태는 그대로 두고 색감만 다르게</b> 만든 시안 3종을 정식 제안서 형식으로 정리했습니다. 나란히 비교해 보시고, <b>이미지를 누르면 화면 가득 크게</b> 볼 수 있습니다.</p>
+        <ul class="lp-tags" aria-label="제안 요약">
+          <li class="lp-tag"><i style="background:#1D5C3A"></i>시안 A · 기존 안</li>
+          <li class="lp-tag"><i style="background:#00421A"></i>시안 B · 전체 색감 진하게</li>
+          <li class="lp-tag"><i style="background:#D35000"></i>시안 C · 오렌지만 진하게 · 추천</li>
+        </ul>
+      </div>
+
+      <div class="lp-cards">
+        <article class="lp-card" data-draft="a">
+          <button class="lp-img logo-btn" type="button" aria-label="시안 A 기존 안 크게 보기">
+            <span class="lp-badge">시안 A · 기존 안</span>
             <img src="assets/logo-draft-a.png" width="2048" height="2048" alt="로고 시안 A — 기존 안, v7 녹색 하트 원본" data-cap="시안 A · 기존 안 — v7 녹색하트 원본 그대로 (2048×2048)">
           </button>
-          <figcaption>
-            <span class="pill pill-confirm">A · 기존 안</span>
-            <strong>기존 안 — v7 녹색 하트 원본</strong>
-            <span>그린 하트 #1D5C3A · 오렌지 두 사람 #DC6926 · 딥그린 두 원·아카시아 잎·글씨 — 지금 공식 로고 그대로</span>
-          </figcaption>
-        </figure>
-        <figure class="logo-card logo-compare-card">
-          <button class="logo-btn" type="button" aria-label="시안 B 전체 색감 진하게 크게 보기">
+          <div class="lp-body">
+            <h4 class="lp-name">기존 안 — v7 녹색하트 원본</h4>
+            <p class="lp-desc">현재 공식 로고로 사용 중인 v7 녹색하트 원본입니다. 딥그린(#1D5C3A)과 웜 오렌지(#DA6D2A)의 조합으로 차분하고 안정적인 인상을 전합니다.</p>
+            <ul class="lp-chips" aria-label="시안 A 컬러">
+              <li><i style="background:#1D5C3A"></i><b>#1D5C3A</b><span>RGB 29·92·58 · 딥그린</span></li>
+              <li><i style="background:#DA6D2A"></i><b>#DA6D2A</b><span>RGB 218·109·42 · 웜 오렌지</span></li>
+              <li><i style="background:#498B66"></i><b>#498B66</b><span>RGB 73·139·102 · 라이트 그린</span></li>
+            </ul>
+            <dl class="lp-info">
+              <div><dt>의미</dt><dd>초록의 신뢰감과 오렌지의 온기를 균형 있게 담은 기본형. 기존 아이덴티티와 홈페이지·문서의 색감 톤을 그대로 유지합니다.</dd></div>
+              <div><dt>추천 용도</dt><dd>공문서·내부 문서·보고서 / 인쇄물(명함·리플릿·현수막) / 기존 매체와의 연속성 유지</dd></div>
+              <div><dt>선택 포인트</dt><dd>변화보다 일관성이 중요할 때. 이미 배포된 로고·자료를 그대로 이어 쓸 수 있습니다. (흰 배경 대비 그린 7.9:1 · 오렌지 3.4:1)</dd></div>
+            </dl>
+            <button class="lp-pick" type="button" data-logo-pick="a" aria-pressed="false">이 시안 선택</button>
+          </div>
+        </article>
+
+        <article class="lp-card" data-draft="b">
+          <button class="lp-img logo-btn" type="button" aria-label="시안 B 전체 색감 진하게 크게 보기">
+            <span class="lp-badge">시안 B · 전체 색감 진하게</span>
             <img src="assets/logo-draft-b.png" width="2048" height="2048" alt="로고 시안 B — 전체 색감 진하게" data-cap="시안 B · 전체 색감 진하게 — 초록·오렌지·글씨 모두 진하고 선명하게 (2048×2048)">
           </button>
-          <figcaption>
-            <span class="pill">B · 전체 진하게</span>
-            <strong>전체 색감 진하게</strong>
-            <span>초록·오렌지·글씨까지 전체 색의 채도·대비를 진하고 선명하게 보정 — 하트 #00421A · 사람 #D65103</span>
-          </figcaption>
-        </figure>
-        <figure class="logo-card logo-compare-card">
-          <button class="logo-btn" type="button" aria-label="시안 C 오렌지만 진하게 크게 보기">
+          <div class="lp-body">
+            <h4 class="lp-name">전체 색감 진하게</h4>
+            <p class="lp-desc">초록·오렌지·글씨까지 모든 색의 채도와 대비를 함께 올린 시안입니다. 딥그린은 #00421A로 깊어지고, 두 사람은 #D45608로 더 선명해졌습니다.</p>
+            <ul class="lp-chips" aria-label="시안 B 컬러">
+              <li><i style="background:#00421A"></i><b>#00421A</b><span>RGB 0·66·26 · 포레스트 그린</span></li>
+              <li><i style="background:#D45608"></i><b>#D45608</b><span>RGB 212·86·8 · 딥 오렌지</span></li>
+              <li><i style="background:#2C784E"></i><b>#2C784E</b><span>RGB 44·120·78 · 라이트 그린</span></li>
+            </ul>
+            <dl class="lp-info">
+              <div><dt>의미</dt><dd>가장 또렷한 대비로 멀리서도 존재감이 살아납니다. 브랜드의 첫인상을 강하게 각인시키는 ‘임팩트’ 방향입니다.</dd></div>
+              <div><dt>추천 용도</dt><dd>현판·간판·배너 등 옥외 매체 / SNS 프로필·모바일 아이콘·앱 파비콘 / 작은 크기에서 존재감이 필요한 매체</dd></div>
+              <div><dt>선택 포인트</dt><dd>작은 크기·먼 거리에서의 가시성이 최우선일 때. 단, 인쇄 시 진한 잉크 사용량이 늘고 홈페이지 기본 초록(#1B5E3F)과의 톤 맞춤이 필요합니다. (흰 배경 대비 그린 11.7:1 · 오렌지 4.1:1)</dd></div>
+            </dl>
+            <button class="lp-pick" type="button" data-logo-pick="b" aria-pressed="false">이 시안 선택</button>
+          </div>
+        </article>
+
+        <article class="lp-card is-rec" data-draft="c">
+          <button class="lp-img logo-btn" type="button" aria-label="시안 C 오렌지만 진하게 크게 보기">
+            <span class="lp-badge rec">시안 C · 오렌지만 진하게 · 추천</span>
             <img src="assets/logo-draft-c.png" width="2048" height="2048" alt="로고 시안 C — 오렌지만 진하게" data-cap="시안 C · 오렌지만 진하게 — 하트·글씨 등 초록은 유지 (2048×2048)">
           </button>
-          <figcaption>
-            <span class="pill">C · 오렌지만 진하게</span>
-            <strong>오렌지만 진하게</strong>
-            <span>하트·잎·글씨 등 딥그린(#1D5C3A)은 그대로 두고 두 사람(오렌지 #DC6926 → #D54B00)만 진하고 선명하게</span>
-          </figcaption>
+          <div class="lp-body">
+            <h4 class="lp-name">오렌지만 진하게 · 디자이너 추천</h4>
+            <p class="lp-desc">하트·원·잎·글씨의 딥그린(#1D5C3A)은 그대로 두고, 두 사람의 오렌지만 #D35000으로 진하고 선명하게 조정했습니다.</p>
+            <ul class="lp-chips" aria-label="시안 C 컬러">
+              <li><i style="background:#1D5C3A"></i><b>#1D5C3A</b><span>RGB 29·92·58 · 딥그린(유지)</span></li>
+              <li><i style="background:#D35000"></i><b>#D35000</b><span>RGB 211·80·0 · 비비드 오렌지(변경)</span></li>
+              <li><i style="background:#498B66"></i><b>#498B66</b><span>RGB 73·139·102 · 라이트 그린(유지)</span></li>
+            </ul>
+            <dl class="lp-info">
+              <div><dt>의미</dt><dd>초록의 차분한 신뢰감은 유지하면서 ‘사람’을 상징하는 오렌지가 또렷하게 살아납니다. 사람 중심의 조합 철학을 가장 직접적으로 전하는 균형형입니다.</dd></div>
+              <div><dt>추천 용도</dt><dd>홈페이지·명함 등 브랜드 전반 / 공문서 헤더·보고서 표지 / SNS·카카오톡 채널 프로필</dd></div>
+              <div><dt>선택 포인트</dt><dd>디자이너 추천안. 기존 초록 톤을 바꾸지 않아 홈페이지·자료와의 연속성이 좋고, 오렌지 대비가 3.39:1 → 4.27:1로 높아져 작은 화면에서도 두 사람이 선명합니다.</dd></div>
+            </dl>
+            <button class="lp-pick" type="button" data-logo-pick="c" aria-pressed="false">이 시안 선택</button>
+          </div>
+        </article>
+      </div>
+
+      <h4 class="lp-sub">한눈에 비교 <span>COMPARISON</span></h4>
+      <div class="lp-scroll">
+        <table class="lp-table">
+          <caption class="sr-only">로고 시안 A·B·C 색상 및 추천 용도 비교표</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">시안 A · 기존 안</th><th scope="col">시안 B · 전체 색감 진하게</th><th scope="col">시안 C · 오렌지만 진하게 <span class="rec-tag">추천</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">핵심 색상</th><td><span class="sw" style="background:#1D5C3A"></span>그린 #1D5C3A<br><span class="sw" style="background:#DA6D2A"></span>오렌지 #DA6D2A</td><td><span class="sw" style="background:#00421A"></span>그린 #00421A<br><span class="sw" style="background:#D45608"></span>오렌지 #D45608</td><td class="rec"><span class="sw" style="background:#1D5C3A"></span>그린 #1D5C3A<br><span class="sw" style="background:#D35000"></span>오렌지 #D35000</td></tr>
+            <tr><th scope="row">색감 특징</th><td>차분하고 안정된 기본 톤</td><td>전체 대비 최대, 가장 선명하고 묵직함</td><td class="rec">초록의 신뢰감은 유지, 사람만 또렷함</td></tr>
+            <tr><th scope="row">가시성·대비</th><td>그린 7.9:1 · 오렌지 3.4:1</td><td>그린 11.7:1 · 오렌지 4.1:1</td><td class="rec">그린 7.9:1 · 오렌지 4.3:1</td></tr>
+            <tr><th scope="row">추천 매체</th><td>공문서 · 인쇄물 · 기존 자료 연속성</td><td>현판·간판·배너 · SNS · 모바일 아이콘</td><td class="rec">홈페이지 · 명함 · 브랜드 전반</td></tr>
+            <tr><th scope="row">한 줄 제안</th><td>기존 로고를 그대로 이어갈 때</td><td>존재감과 가시성이 최우선일 때</td><td class="rec">균형과 조화, 사람 중심의 인상을 원할 때</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lp-swipe">← 좌우로 밀어 표 전체를 볼 수 있습니다.</p>
+
+      <h4 class="lp-sub">적용 예시 목업 <span>APPLICATION MOCKUP</span></h4>
+      <p class="lp-note">아래 목업은 <b>시안 A(기준)</b>로 만든 예시입니다. 최종 선택 시 같은 배치에 선택하신 시안의 색상을 적용합니다.</p>
+      <div class="lp-mocks">
+        <figure class="lp-mock-item">
+          <div class="lp-mockstage">
+            <div class="lp-bcards">
+              <div class="lp-bc front"><span class="lp-bc-t">ESG로컬환경사회적협동조합</span><img src="assets/logo-emblem-white.png" width="512" height="512" alt="명함 앞면 — 흰색 반전 엠블럼"><span class="lp-bc-b">로컬환경지도사</span></div>
+              <div class="lp-bc back"><img src="assets/logo-official-256.png" width="256" height="256" alt="명함 뒷면 — 컬러 엠블럼"><div><strong>이정애</strong><em>대표 · 로컬환경지도사</em><span>ESG로컬환경사회적협동조합</span><small>강원도 원주시 우산동 우산초교길 10</small></div></div>
+            </div>
+          </div>
+          <figcaption><b>명함 (앞 · 뒤)</b>딥그린 바탕 + 화이트 반전 엠블럼 · 화이트 바탕 + 컬러 엠블럼과 대표 정보</figcaption>
+        </figure>
+
+        <figure class="lp-mock-item">
+          <div class="lp-mockstage">
+            <div class="lp-browser" role="img" aria-label="홈페이지 헤더 적용 예시 — 엠블럼과 조합 명칭, 문의 버튼">
+              <div class="lp-br-top" aria-hidden="true"><i></i><i></i><i></i><span class="lp-br-url">esglocal.or.kr</span></div>
+              <div class="lp-br-head"><img src="assets/logo-official-256.png" width="256" height="256" alt="홈페이지 헤더 엠블럼"><span class="lp-br-name">ESG로컬환경<br>사회적협동조합</span><span class="lp-br-cta">문의하기</span></div>
+              <div class="lp-br-hero"><div class="lp-br-k">ESG · SAFETY EDUCATION</div><div class="lp-br-h1">맞춤형 ESG·안전교육</div><p class="lp-br-p">현장을 이해하고 대상에 맞게 설계하는 ESG·안전 교육 — 지역과 함께하는 지속가능한 실천</p></div>
+            </div>
+          </div>
+          <figcaption><b>홈페이지 헤더</b>엠블럼 + 조합 명칭을 좌측에, 메뉴·문의 버튼을 우측에 배치한 기본형</figcaption>
+        </figure>
+
+        <figure class="lp-mock-item">
+          <div class="lp-mockstage">
+            <div class="lp-kk" role="img" aria-label="카카오톡 채널 프로필 적용 예시 — 딥그린 원 안의 화이트 반전 엠블럼">
+              <div class="lp-kk-top"><span class="lp-kk-av"><img src="assets/logo-emblem-white.png" width="512" height="512" alt="카카오톡 프로필 — 화이트 반전 엠블럼"></span><div><strong>ESG로컬환경사회적협동조합</strong><span>로컬환경지도사 · 맞춤형 ESG·안전교육</span></div></div>
+              <div class="lp-kk-chat"><span class="lp-kk-bubble">안녕하세요! 궁금하신 점을 남겨 주시면 친절하게 안내해 드립니다.</span><span class="lp-kk-me">로컬환경지도사 과정에 대해 문의드립니다.</span></div>
+            </div>
+          </div>
+          <figcaption><b>SNS · 카카오톡 프로필</b>딥그린 원 안에 화이트 반전 엠블럼을 중앙 정렬 — 작은 크기에서도 하트와 두 사람이 또렷합니다</figcaption>
+        </figure>
+
+        <figure class="lp-mock-item">
+          <div class="lp-mockstage">
+            <div class="lp-doc" role="img" aria-label="공문서 헤더 적용 예시 — 엠블럼과 기관 명칭, 문서 제목">
+              <div class="lp-doc-head"><img src="assets/logo-official-256.png" width="256" height="256" alt="공문서 헤더 엠블럼"><strong>ESG로컬환경사회적협동조합</strong></div>
+              <div class="lp-doc-title">로컬환경지도사 양성과정 운영 계획(안)</div>
+              <div class="lp-doc-lines" aria-hidden="true"><i></i><i style="width:85%"></i><i style="width:70%"></i><i></i><i style="width:55%"></i><i style="width:85%"></i></div>
+            </div>
+          </div>
+          <figcaption><b>공문서 헤더</b>엠블럼 + 기관 명칭을 좌측에 두고 아래에 얇은 딥그린 괘선을 둔 헤더</figcaption>
         </figure>
       </div>
-      <p class="dom-note">※ 시안 A는 현재 공식 로고 그대로이고, B·C는 색감 후보입니다. 대표님·원장님이 하나를 고르시면 공식 로고로 반영합니다.</p>
+
+      <div class="lp-guide" aria-label="로고 운용 가이드 요약">
+        <div class="lp-g"><b>최소 여백</b><span>로고 바깥 사방으로 최소 <b>1x</b>(엠블럼 가로폭의 1/8) 이상의 여백을 비우고, 그 안에는 문자·그래픽을 넣지 않습니다.</span></div>
+        <div class="lp-g"><b>최소 크기</b><span>디지털 <b>24px 이상</b> · 인쇄 <b>12mm 이상</b>에서 사용하며, 그보다 작을 때는 엠블럼만 사용합니다.</span></div>
+        <div class="lp-g"><b>흑백·반전</b><span>복사·팩스·각인·자수 등 단색 출력에는 <b>1도 흑백</b>, 어두운 바탕·사진 위에는 <b>화이트 반전</b>을 사용합니다.</span></div>
+        <div class="lp-g"><b>금지 규정</b><span>비율 변형·임의 회전·임의 색상 변경·그림자/테두리 추가·복잡한 사진 위 그대로 배치는 하지 않습니다.</span></div>
+      </div>
+
+      <div class="lp-pickbar">
+        <strong>대표님 최종 선택</strong>
+        <p id="logoPickStatus" aria-live="polite">아직 선택되지 않았습니다 — 위 시안 카드의 ‘이 시안 선택’ 버튼을 눌러 주세요.</p>
+      </div>
+
+      <div class="lp-dlrow">
+        <a class="lp-dl" href="https://3.35.184.209.sslip.io/localesglab-hub/assets/logo-proposal-2026-12.pdf" download="ESG로고-시안제안서.pdf">📄 로고 디자인 시안 제안서 PDF 내려받기</a>
+        <small>12쪽 · A4 가로 (297×210mm) · 표지·콘셉트·시안 비교·목업·선택 체크표 수록</small>
+      </div>
+
+      <p class="dom-note lp-footnote">※ 시안 A는 현재 공식 로고 그대로이고, B·C는 색감 후보입니다. 대표님·원장님이 하나를 고르시면 공식 로고로 반영합니다. HEX·RGB는 시안 이미지 실측값이며 CMYK는 인쇄 참고용 환산값입니다.</p>
     </section>
 
     <h3 class="sec-title">공식 로고 · 참고 시안</h3>
@@ -1816,5 +2055,38 @@ main{max-width:960px;margin:0 auto;padding:0 0 calc(88px + env(safe-area-inset-b
   setInterval(function(){ if (!document.getElementById('panel-inbox').hidden) fetchInbox(false); }, 15000);
 })();
 </script>
+
+<script>
+/* 2026-12-20 로고 시안 제안서 — 대표님 최종 선택(localStorage 'esg_hub_logo_pick') */
+(function(){
+  var KEY = 'esg_hub_logo_pick';
+  var NAMES = {a:'시안 A · 기존 안', b:'시안 B · 전체 색감 진하게', c:'시안 C · 오렌지만 진하게 (디자이너 추천)'};
+  var btns = [].slice.call(document.querySelectorAll('[data-logo-pick]'));
+  var st = document.getElementById('logoPickStatus');
+  function paint(v){
+    btns.forEach(function(b){
+      var on = b.getAttribute('data-logo-pick') === v;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '✓ 선택됨' : '이 시안 선택';
+      var card = b.closest ? b.closest('.lp-card') : null;
+      if (card) card.classList.toggle('is-picked', on);
+    });
+    if (st) st.textContent = (v && NAMES[v])
+      ? '현재 저장된 선택: ' + NAMES[v] + ' — 대표님·원장님이 확정하시면 공식 로고로 반영합니다.'
+      : '아직 선택되지 않았습니다 — 위 시안 카드의 ‘이 시안 선택’ 버튼을 눌러 주세요.';
+  }
+  var cur = null;
+  try { cur = localStorage.getItem(KEY); } catch(e){}
+  if (cur && NAMES[cur]) paint(cur);
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-logo-pick');
+      try { localStorage.setItem(KEY, v); } catch(e){}
+      paint(v);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
