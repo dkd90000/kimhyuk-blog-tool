@@ -46,27 +46,23 @@
   var heroDesc = doc.querySelector('[data-hero-desc]');
   var heroCta = doc.querySelector('[data-hero-cta]');
   var heroSection = doc.querySelector('.arca-hero');
+  var heroCopy = doc.querySelector('.hero-copy');
   var heroIndex = 0;
   var heroTimer = null;
+  var heroLeaveTimers = [];
+  var heroTextTimer = null;
   var heroHover = false;
   var heroFocus = false;
-  var HERO_INTERVAL = 5000;
+  /* 2026-12-23 사용자 확정 리듬 — 2.0초 선명 유지 + 1.2초 겹침 크로스 디졸브 = 3.2초 주기 */
+  var HERO_INTERVAL = 3200;
+  var HERO_FADE_MS = 1200;    /* opacity 크로스 디졸브 — style.css transition과 동일 값 */
+  var HERO_LEAVE_MS = 1250;   /* 나가는 장 .is-leaving 제거 — 겹침이 끝난 뒤에만 (다음 전환 3200ms와 여유) */
+  var HERO_TEXT_OUT_MS = 280; /* 캡션 페이드아웃 뒤 글자 교체 */
   var heroMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  /* hover 일시정지는 PC 마우스(hover:hover and pointer:fine)에서만 — 모바일 터치에서 영구 정지 방지 */
+  var heroHoverQuery = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
 
-  function showHeroSlide(next) {
-    if (!heroSlides.length) return;
-    heroIndex = ((next % heroSlides.length) + heroSlides.length) % heroSlides.length;
-    heroSlides.forEach(function (slide, i) {
-      var on = i === heroIndex;
-      slide.classList.toggle('is-active', on);
-      if (on) slide.removeAttribute('aria-hidden'); else slide.setAttribute('aria-hidden', 'true');
-    });
-    heroDots.forEach(function (dot, i) {
-      var on = i === heroIndex;
-      dot.classList.toggle('is-active', on);
-      dot.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    var cur = heroSlides[heroIndex];
+  function applyHeroCaption(cur) {
     if (heroEn && cur.getAttribute('data-en')) heroEn.textContent = cur.getAttribute('data-en');
     if (heroTitle && cur.getAttribute('data-title')) heroTitle.innerHTML = cur.getAttribute('data-title');
     if (heroDesc && cur.getAttribute('data-desc')) heroDesc.textContent = cur.getAttribute('data-desc');
@@ -74,6 +70,72 @@
       var href = cur.getAttribute('data-target') || cur.getAttribute('href') || '#';
       heroCta.setAttribute('href', href);
       heroCta.innerHTML = (cur.getAttribute('data-cta') || '교육 알아보기') + ' <span class="arrow" aria-hidden="true">→</span>';
+    }
+  }
+
+  function showHeroSlide(next) {
+    if (!heroSlides.length) return;
+    var prevIndex = heroIndex;
+    heroIndex = ((next % heroSlides.length) + heroSlides.length) % heroSlides.length;
+    var cur = heroSlides[heroIndex];
+    var prev = heroSlides[prevIndex];
+    var changed = cur !== prev;
+
+    /* 이전 전환에서 남은 .is-leaving 제거 타이머 정리 */
+    heroLeaveTimers.forEach(function (t) { window.clearTimeout(t); });
+    heroLeaveTimers = [];
+
+    heroSlides.forEach(function (slide) {
+      if (slide === cur) return;
+      if (changed && slide === prev) {
+        /* 나가는 장: z-index:1 · opacity:1 · visibility:visible 상태를 1.2초 내내 유지 */
+        slide.classList.remove('is-active');
+        slide.classList.remove('is-reset');
+        slide.classList.add('is-leaving');
+        slide.setAttribute('aria-hidden', 'true');
+        var leaveTimer = window.setTimeout(function () {
+          if (slide.classList.contains('is-leaving')) slide.classList.remove('is-leaving');
+        }, HERO_LEAVE_MS);
+        heroLeaveTimers.push(leaveTimer);
+      } else {
+        slide.classList.remove('is-active');
+        slide.classList.remove('is-leaving');
+        slide.classList.remove('is-reset');
+        slide.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    /* 들어오는 장: z-index:2 로 앞 장 위에 겹쳐 opacity 0 → 1 (1.2초) */
+    if (cur.classList.contains('is-leaving')) {
+      /* 전환 도중 되돌아온 경우 — 깜빡임 없이 0에서 다시 시작 */
+      cur.classList.remove('is-leaving');
+      cur.classList.add('is-reset');
+      void cur.offsetWidth;
+      cur.classList.remove('is-reset');
+    }
+    cur.classList.add('is-active');
+    cur.removeAttribute('aria-hidden');
+
+    heroDots.forEach(function (dot, i) {
+      var on = i === heroIndex;
+      dot.classList.toggle('is-active', on);
+      dot.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+
+    if (!changed) { applyHeroCaption(cur); return; }
+
+    /* 캡션: 0.28초 페이드아웃 → 글자 교체 → 0.9초 페이드인 (이미지 1.2초 크로스페이드와 박자 일치) */
+    if (heroTextTimer) { window.clearTimeout(heroTextTimer); heroTextTimer = null; }
+    if (heroCopy && !heroMotion.matches) {
+      heroCopy.classList.add('is-text-out');
+      heroTextTimer = window.setTimeout(function () {
+        heroTextTimer = null;
+        applyHeroCaption(cur);
+        heroCopy.classList.remove('is-text-out');
+      }, HERO_TEXT_OUT_MS);
+    } else {
+      if (heroCopy) heroCopy.classList.remove('is-text-out');
+      applyHeroCaption(cur);
     }
   }
 
@@ -95,9 +157,17 @@
       });
     });
     if (heroSection) {
-      heroSection.addEventListener('mouseenter', function () { heroHover = true; stopHeroTimer(); });
-      heroSection.addEventListener('mouseleave', function () { heroHover = false; startHeroTimer(); });
-      heroSection.addEventListener('focusin', function () { heroFocus = true; stopHeroTimer(); });
+      if (heroHoverQuery.matches) {
+        heroSection.addEventListener('mouseenter', function () { heroHover = true; stopHeroTimer(); });
+        heroSection.addEventListener('mouseleave', function () { heroHover = false; startHeroTimer(); });
+      }
+      heroSection.addEventListener('focusin', function (e) {
+        /* 키보드 탐색(:focus-visible)일 때만 일시정지 — 터치·마우스 클릭 포커스로는 멈추지 않는다 */
+        var kb = false;
+        try { kb = !!(e.target && e.target.matches && e.target.matches(':focus-visible')); } catch (err) { kb = false; }
+        if (!kb) return;
+        heroFocus = true; stopHeroTimer();
+      });
       heroSection.addEventListener('focusout', function () { heroFocus = false; startHeroTimer(); });
     }
     doc.addEventListener('visibilitychange', function () { if (doc.hidden) stopHeroTimer(); else startHeroTimer(); });

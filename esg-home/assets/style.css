@@ -888,12 +888,25 @@ body{padding-bottom:0;background:#FFFFFF;color:var(--ink-2);font-size:16px}
 .arca-hero .hero-slider{position:relative;width:100%;max-width:1440px;margin:0 auto;aspect-ratio:16/9;overflow:hidden;background:#123A2A}
 @media (min-width:900px){.arca-hero .hero-slider{max-height:720px}}
 .arca-hero .hero-slides{position:absolute;inset:0;aspect-ratio:auto;height:100%}
-.arca-hero .hero-slide{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .8s ease;z-index:1;cursor:pointer}
-.arca-hero .hero-slide.is-active{opacity:1;visibility:visible;z-index:2}
+/* 2026-12-23 — 진정한 오버랩 크로스 디졸브 (사용자 확정: 2.0초 유지 + 1.2초 스르륵)
+   · 나가는 장 .is-leaving : z-index:1 · opacity:1 · visibility:visible · transition:none → 1.2초 내내 아래에 떠 있음
+   · 들어오는 장 .is-active: z-index:2 · opacity 0→1 · 1.2s cubic-bezier(0.25,0.1,0.25,1) → 앞 장 위로 겹쳐 녹아듦
+   · .is-leaving 제거(JS 1250ms) 뒤에만 기본 상태로 돌아가 opacity 1→0 / 1.2초 뒤 visibility:hidden (이미 가려진 아래층)
+   · 특이도: .arca-hero .hero-slide(0,2,0)보다 .arca-hero .hero-slide.is-leaving(0,3,0)이 높아야 오버랩이 유지된다.
+   · prefers-reduced-motion:reduce 는 전역 @media 규칙이 transition-duration을 .001ms로 줄여 즉시 전환된다. */
+.arca-hero .hero-slide{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.2s cubic-bezier(0.25,0.1,0.25,1),visibility 0s linear 1.2s;z-index:1;cursor:pointer}
+.arca-hero .hero-slide.is-leaving{z-index:1;opacity:1;visibility:visible;pointer-events:none;transition:none}
+.arca-hero .hero-slide.is-active{z-index:2;opacity:1;visibility:visible;pointer-events:auto;transition:opacity 1.2s cubic-bezier(0.25,0.1,0.25,1),visibility 0s linear 0s}
+.arca-hero .hero-slide.is-reset{opacity:0;visibility:hidden;transition:none}
 .arca-hero .hero-slide img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transform:none;transition:none}
 .arca-hero .hero-slide.is-active img,.arca-hero .hero-slide.is-leaving img{transform:none;transition:none}
 .arca-hero .hero-slide:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
 .arca-hero .hero-copy{padding:clamp(26px,3.4vw,44px) 0 0}
+/* 2026-12-23 — 하단 캡션도 이미지 1.2초 크로스페이드와 같은 박자로: 0.28초 페이드아웃 → 글자 교체 → 0.9초 페이드인 */
+.hero-copy [data-hero-en],.hero-copy [data-hero-title],.hero-copy [data-hero-desc]{transition:opacity .9s cubic-bezier(0.25,0.1,0.25,1)}
+.hero-copy [data-hero-cta]{transition:opacity .9s cubic-bezier(0.25,0.1,0.25,1),background .25s,color .25s,border-color .25s,box-shadow .25s,transform .25s}
+.hero-copy.is-text-out [data-hero-en],.hero-copy.is-text-out [data-hero-title],.hero-copy.is-text-out [data-hero-desc]{opacity:0;transition:opacity .28s ease}
+.hero-copy.is-text-out [data-hero-cta]{opacity:0;transition:opacity .28s ease,background .25s,color .25s,border-color .25s,box-shadow .25s,transform .25s}
 .hero-eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--font-sans);font-weight:700;font-size:clamp(12px,1vw,13.5px);letter-spacing:.2em;color:var(--brass-dark);text-transform:uppercase}
 .hero-eyebrow-line{display:block;width:4px;height:22px;background:var(--brass);flex:none}
 .hero-headline{margin-top:14px;font-family:var(--font-sans);font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.2;letter-spacing:-.045em;color:#1B5E3F}
